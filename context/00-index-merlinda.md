@@ -1,6 +1,6 @@
 # Indeks Konteks Portal Merlinda (K12-Agent Hub)
 
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:30 WIB
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:33 WIB
 - **Slot Jadwal Portal:** Slot Sore (16:00 WIB)
 - **Jadwal Harian Portal:** 08:00, 12:00, 16:00, 20:00 WIB
 - **Portal Web:** https://cakardewa.github.io/k12-merlinda-portal/
@@ -23,6 +23,6 @@
 
 ## Ringkasan Cepat untuk Pembacaan Suara
 
-- **Waktu dan Slot:** 04 Dec 2026 16:30 WIB, Slot Sore (16:00 WIB).
+- **Waktu dan Slot:** 04 Dec 2026 16:33 WIB, Slot Sore (16:00 WIB).
 - **Status K12 Bridge:** Mode sinkronisasi arsip K12 Drive.
 - **Agenda SASI Berikutnya:** 08:00, 12:00, 16:00, 20:00 WIB.
