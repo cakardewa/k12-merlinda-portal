@@ -4,7 +4,7 @@
 - **Kategori:** Keluarga & SASI
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:33 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 04 Dec 2026 20:05 WIB (Slot Malam (20:00 WIB))
 - **Tautan Modul Web:** ./modules/family-life-curator.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\k12-merlinda-portal\modules\family-life-curator.html`
 
