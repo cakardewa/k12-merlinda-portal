@@ -1,72 +1,54 @@
-<#
-.SYNOPSIS
-  Sinkronisasi modul AKTIF & STATIS dari K12 Drive dan K12-Agent Dashboard ke GitHub Pages.
-  Kompatibel dengan Windows 11 PowerShell 5.1 pada GMKtec NucBox K12.
-#>
 param(
-    [switch]$IncludeStatic = $false,
-    [string]$CommitMessage = ""
+    [switch]$IncludeStatic
 )
 
 $ErrorActionPreference = "Stop"
-$RepoRoot = Split-Path -Parent $PSScriptRoot
-Set-Location $RepoRoot
+$RepoDir = Split-Path -Parent $PSScriptRoot
+Set-Location $RepoDir
 
-Write-Host "=== K12-Agent -> GitHub Portal Sync ===" -ForegroundColor Cyan
+$K12Drive = "D:\K12 DRIVE"
+$ModulesDir = Join-Path $RepoDir "modules"
+New-Item -ItemType Directory -Force -Path $ModulesDir | Out-Null
 
-# 1. Salin modul AKTIF lokal dari D:\K12 DRIVE
+# 1. Salin modul AKTIF harian dari K12 Drive
 $ActiveCopies = @(
-    @{ Src = "D:\K12 DRIVE\K12 Health Sync\health_tracker.html"; Dst = "$RepoRoot\modules\health_tracker.html" },
-    @{ Src = "D:\K12 DRIVE\Smart Home - TT45\smart_home_tt45.html"; Dst = "$RepoRoot\modules\smart_home_tt45.html" }
+    @{ Src = "$K12Drive\K12 Health Sync\health_tracker.html"; Dst = "$ModulesDir\health_tracker.html" },
+    @{ Src = "$K12Drive\Smart Home - TT45\smart_home_tt45.html"; Dst = "$ModulesDir\smart_home_tt45.html" },
+    @{ Src = "$K12Drive\Peluang Penghasilan\paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html"; Dst = "$ModulesDir\paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html" }
 )
 
 foreach ($item in $ActiveCopies) {
     if (Test-Path $item.Src) {
-        $dstDir = Split-Path -Parent $item.Dst
-        if (-not (Test-Path $dstDir)) { New-Item -ItemType Directory -Path $dstDir -Force | Out-Null }
         Copy-Item -Path $item.Src -Destination $item.Dst -Force
-        Write-Host "[AKTIF] Disalin: $($item.Src)" -ForegroundColor Green
-    } else {
-        Write-Warning "[SKIP] File sumber tidak ditemukan: $($item.Src)"
     }
 }
 
-# 2. Salin modul STATIS jika diminta (-IncludeStatic) atau jika belum ada
-$StaticCopies = @(
-    @{ Src = "D:\K12 DRIVE\Perpustakaan Digital\index.html"; Dst = "$RepoRoot\modules\perpustakaan-digital\index.html" },
-    @{ Src = "D:\K12 DRIVE\SongList\songlist-hits-2020-2026.html"; Dst = "$RepoRoot\modules\songlist-hits-2020-2026.html" }
-)
-
-foreach ($item in $StaticCopies) {
-    if ($IncludeStatic -or -not (Test-Path $item.Dst)) {
-        if (Test-Path $item.Src) {
-            $dstDir = Split-Path -Parent $item.Dst
-            if (-not (Test-Path $dstDir)) { New-Item -ItemType Directory -Path $dstDir -Force | Out-Null }
-            Copy-Item -Path $item.Src -Destination $item.Dst -Force
-            Write-Host "[STATIS] Disalin: $($item.Src)" -ForegroundColor Yellow
-        } else {
-            Write-Warning "[SKIP] File statis tidak ditemukan: $($item.Src)"
-        }
+# 2. Salin modul STATIS jika -IncludeStatic dipakai
+if ($IncludeStatic) {
+    $PerpusSrc = "$K12Drive\Perpustakaan Digital\index.html"
+    if (Test-Path $PerpusSrc) {
+        New-Item -ItemType Directory -Force -Path "$ModulesDir\perpustakaan-digital" | Out-Null
+        Copy-Item -Path $PerpusSrc -Destination "$ModulesDir\perpustakaan-digital\index.html" -Force
+    }
+    $SongSrc = "$K12Drive\SongList\songlist-hits-2020-2026.html"
+    if (Test-Path $SongSrc) {
+        Copy-Item -Path $SongSrc -Destination "$ModulesDir\songlist-hits-2020-2026.html" -Force
     }
 }
 
-# 3. Perbarui data/daily-feed.json menggunakan Python
-python "$RepoRoot\scripts\build_daily_feed.py"
+# 3. Jalankan generator konteks Markdown (.md) + pembaruan daily-feed.json
+if (Test-Path ".\scripts\generate_merlinda_md_contexts.py") {
+    python .\scripts\generate_merlinda_md_contexts.py
+}
 
-# 4. Commit & Push ke GitHub jika ada perubahan
+# 4. Stage dan push perubahan ke GitHub Pages
+git add index.html data/daily-feed.json context/ modules/ scripts/
 $status = git status --porcelain
-if ([string]::IsNullOrWhiteSpace($status)) {
-    Write-Host "Tidak ada perubahan baru untuk di-push." -ForegroundColor Gray
-    exit 0
+if ($status) {
+    $ts = Get-Date -Format "yyyy-MM-dd HH:mm"
+    git commit -m "Sync portal & konteks .md Merlinda ($ts WIB)"
+    git push origin main
+    Write-Host "[OK] Sinkronisasi portal & konteks .md berhasil dipush ke GitHub Pages."
+} else {
+    Write-Host "[INFO] Tidak ada perubahan baru untuk dipush."
 }
-
-if ([string]::IsNullOrWhiteSpace($CommitMessage)) {
-    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $CommitMessage = "chore(k12-sync): auto update portal Merlinda ($timestamp WIB)"
-}
-
-git add .
-git commit -m $CommitMessage
-git push origin main
-
-Write-Host "[SUKSES] Portal GitHub berhasil diperbarui untuk Merlinda!" -ForegroundColor Green

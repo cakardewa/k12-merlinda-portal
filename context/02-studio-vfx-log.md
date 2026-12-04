@@ -1,13 +1,13 @@
-# Konteks Modul: Studio Content & VFX Log
+# Konteks Modul: Studio & VFX Log
 
 - **ID Modul:** `studio-vfx-log`
-- **Kategori:** mbur-bot Unified Automation Dashboard
+- **Kategori:** Produksi & AI
 - **Status:** AKTIF
-- **Jadwal Pembaruan:** Otomatis Harian (Sinkron ke Netlify Cakardewa)
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** Sesuai Sesi Kerja
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.netlify.app/
-- **Path Lokal K12:** `-`
+- **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris`
 
 ## Ringkasan Konteks
 
-Log produksi audio-visual, proyek musik/bass, dan sinkronisasi konten ke Netlify Cakardewa.
+Catatan produksi audio-visual, bass & musik, serta publikasi karya di MBUR Creative Studio / Paviliun Kasih dan kanal mb.studio.

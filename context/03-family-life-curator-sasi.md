@@ -1,19 +1,35 @@
-# Konteks Modul: @family-life-curator - SASI WhatsApp Feed
+# Konteks Modul: Family Life Curator & SASI Feed
 
 - **ID Modul:** `family-life-curator`
-- **Kategori:** mbur-bot Unified Automation Dashboard
+- **Kategori:** Keluarga & SASI
 - **Status:** AKTIF
-- **Jadwal Pembaruan:** 08:00 • 12:00 • 16:00 • 20:00 WIB
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/family-life-curator.html
-- **Path Lokal K12:** `-`
+- **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\k12-merlinda-portal\modules\family-life-curator.html`
 
 ## Ringkasan Konteks
 
-Kurasi wawasan harian terpadu untuk Ibu (67 th), Bapak (77 th), dan Adek (43 th) yang dikirim terjadwal via SASI WhatsApp.
+Kurasi topik dan informasi harian terjadwal (08:00, 12:00, 16:00, 20:00 WIB) untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun) melalui ekosistem SASI.
 
 ## Profil Keluarga SASI WhatsApp Feed
 
-- **Ibu (67 Tahun)**: Fokus pada Seni Senja & Fotografi, Fisioterapi & Kebugaran Alami, Gawai Harian, Manajemen Pensiun. Catatan terbaru: Sinkron dengan jadwal SASI harian.
-- **Bapak (77 Tahun)**: Fokus pada Kewirausahaan Senior, Kesehatan Rutin & Kognitif, Hobi Fotografi/Kuliner/Musik, Relasi Keluarga. Catatan terbaru: Sinkron dengan jadwal SASI harian.
-- **Adek Perempuan (43 Tahun)**: Fokus pada Karir & Personal Branding, Investasi & Edukasi, Kebugaran Terstruktur, Harmoni Keluarga. Catatan terbaru: Sinkron dengan jadwal SASI harian.
+- **Ibu (67 tahun)**: Fokus pada Kesehatan harian, kebugaran ringan, dan informasi praktis keluarga. Catatan terbaru: Mengikuti ritme briefing harian SASI tanpa membebani.
+- **Bapak (77 tahun)**: Fokus pada Kesehatan lansia, kenyamanan rumah, dan informasi umum yang ringkas. Catatan terbaru: Dipantau melalui ringkasan harian terjadwal.
+- **Adek (43 tahun)**: Fokus pada Aktivitas harian, informasi praktis, dan koordinasi grup keluarga. Catatan terbaru: Terhubung dalam alur informasi grup keluarga.
+
+## Cuplikan Data Lokal Terbaru dari K12 Drive
+
+- @family-life-curator — SASI WhatsApp Feed
+- ← Kembali ke Portal Merlinda
+- Jadwal SASI: 08:00 • 12:00 • 16:00 • 20:00 WIB
+- 🏡 @family-life-curator — SASI WhatsApp Feed
+- Kurasi informasi aktual, kesehatan, teknologi, keuangan, dan hobi lintas generasi untuk Ibu, Bapak, dan Adek.
+- Pembaruan terakhir:
+- Semua Sesi
+- 08:00 Pagi
+- 12:00 Siang
+- 16:00 Sore
+- 20:00 Malam
+- Catatan Kurasi:
+- Informasi kesehatan dan keuangan bersifat edukatif lintas usia. Untuk perubahan pola pengobatan, suplemen, atau instrumen investasi berisiko, tetap konsultasikan dengan dokter atau perencana keuangan profesional.

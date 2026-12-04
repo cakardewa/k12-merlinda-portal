@@ -1,16 +1,16 @@
 # Konteks Modul: Perpustakaan Digital Bass & Musik
 
 - **ID Modul:** `perpustakaan-digital`
-- **Kategori:** Arsip & Katalog Statis
+- **Kategori:** Arsip & Referensi
 - **Status:** STATIS
-- **Jadwal Pembaruan:** Statis / Sesuai Pembaruan
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** Saat Ada Penambahan Katalog
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/perpustakaan-digital/index.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Perpustakaan Digital\index.html`
 
 ## Ringkasan Konteks
 
-Katalog PDF buku dan metode latihan bass gitar dari K12 Drive.
+Katalog referensi buku PDF dan materi latihan bass (sumber PDF acuan di D:\K12 DRIVE\BassBooks, katalog di D:\K12 DRIVE\Perpustakaan Digital).
 
 ## Cuplikan Data Lokal Terbaru dari K12 Drive
 

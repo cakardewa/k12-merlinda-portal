@@ -1,13 +1,13 @@
-# Konteks Modul: Cakardewa Portfolio & Web Hub
+# Konteks Modul: Portofolio Publik Cakardewa
 
 - **ID Modul:** `cakardewa-netlify`
-- **Kategori:** Arsip & Katalog Statis
+- **Kategori:** Publikasi Web
 - **Status:** STATIS
-- **Jadwal Pembaruan:** Statis / Sesuai Pembaruan
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** Saat Ada Rilis
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.netlify.app/
-- **Path Lokal K12:** `-`
+- **Path Lokal K12:** `D:\K12 DRIVE\Portofolio\index.html`
 
 ## Ringkasan Konteks
 
-Halaman utama publik Cakardewa di Netlify.
+Halaman publik utama karya dan proyek kreatif pada https://cakardewa.netlify.app/.

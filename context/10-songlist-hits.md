@@ -1,16 +1,16 @@
-# Konteks Modul: Songlist Hits 5-String Bass (2020–2026)
+# Konteks Modul: Songlist Hits 2020-2026 (5-String Bass)
 
 - **ID Modul:** `songlist-hits`
-- **Kategori:** Arsip & Katalog Statis
+- **Kategori:** Musik & Bass
 - **Status:** STATIS
-- **Jadwal Pembaruan:** Statis / Sesuai Pembaruan
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** Saat Diperbarui
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/songlist-hits-2020-2026.html
 - **Path Lokal K12:** `D:\K12 DRIVE\SongList\songlist-hits-2020-2026.html`
 
 ## Ringkasan Konteks
 
-Daftar lagu populer siap ulik 5-string bass (Yamaha BB615 / Sire V5 + Zoom B6).
+Daftar lagu populer untuk kebutuhan ulik 5-string bass dan produksi cover.
 
 ## Cuplikan Data Lokal Terbaru dari K12 Drive
 

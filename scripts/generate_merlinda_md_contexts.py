@@ -51,7 +51,7 @@ class VisibleTextExtractor(HTMLParser):
 
 
 def extract_html_snippet(local_path_str: str | None, max_items: int = 25) -> list[str]:
-    """Membaca cuplikan teks terstruktur dari file HTML lokal di D:\\K12 DRIVE jika tersedia."""
+    """Membaca cuplikan teks terstruktur dari file HTML lokal di D:\K12 DRIVE jika tersedia."""
     if not local_path_str:
         return []
     path = Path(local_path_str)
@@ -162,7 +162,7 @@ def build_all() -> None:
 - **Pembaruan Terakhir:** {stamp}
 - **Slot Jadwal Berjalan:** {slot_label}
 - **Jadwal Sinkronisasi Harian:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sumber Utama:** GMKtec NucBox K12 (`D:\\K12 DRIVE\\Laporan Sekretaris`)
+- **Sumber Utama:** GMKtec NucBox K12 (`D:\K12 DRIVE\Laporan Sekretaris`)
 
 ## Struktur Laporan Sekretaris (SOP Merlinda)
 
@@ -232,8 +232,8 @@ def build_all() -> None:
                         "## Ringkasan Hub Terpadu Peluang Monetisasi & Audit YouTube (70 Referensi)",
                         "",
                         "- **Bagian A (Bank Peluang Eksekusi):** 7 peluang terkurasi berbasis CV 2026 (Content Rewards / Clipping & Sound Campaigns, Remote Session Bassist, Produksi Jingle/Musik AI & Voice Over, Video Pendek AI/Reels, Produk Digital Preset Zoom B6, Konsultasi Home Studio/Mini PC, dan Kanal YouTube `@mb.studio_45`).",
-                        "- **Alokasi Waktu & Evaluasi:** 1,5–2 jam/hari (1–2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
-                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1–7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
+                        "- **Alokasi Waktu & Evaluasi:** 1,5-2 jam/hari (1-2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
+                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1-7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
                     ]
                 )
 
@@ -287,7 +287,7 @@ def build_all() -> None:
     write_md("00-index-merlinda.md", index_md)
 
     feed["schema_version"] = "1.3"
-    feed["generated_at"] = now_wib.isoformat(timespec="seconds")
+    feed["generated_at"] = iso_now
     feed["schedule_slot"] = slot_label
     feed["context_index_md"] = "./context/00-index-merlinda.md"
     feed["laporan_sekretaris"] = laporan

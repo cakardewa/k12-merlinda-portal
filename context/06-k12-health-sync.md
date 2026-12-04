@@ -1,16 +1,16 @@
 # Konteks Modul: K12 Health Sync
 
 - **ID Modul:** `health-tracker`
-- **Kategori:** K12 Drive Sync
+- **Kategori:** Kesehatan
 - **Status:** AKTIF
-- **Jadwal Pembaruan:** Otomatis Harian
-- **Sinkronisasi Terakhir:** 04 Dec 2026 16:07 WIB (Slot Sore (16:00 WIB))
+- **Jadwal Pembaruan:** Sinkronisasi Berkala
+- **Sinkronisasi Terakhir:** 04 Dec 2026 16:27 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/health_tracker.html
-- **Path Lokal K12:** `D:/K12 DRIVE/K12 Health Sync/health_tracker.html`
+- **Path Lokal K12:** `D:\K12 DRIVE\K12 Health Sync\health_tracker.html`
 
 ## Ringkasan Konteks
 
-Sinkronisasi data biometrik Mi Body Composition Scale S400 & Redmi Watch 5 Active (Program Kesehatan Juli 2026 menuju target 85 kg).
+Pemantauan metrik kesehatan dan program kebugaran sejak Juli 2026 (fokus tubuh proporsional, pembakaran lemak, target awal 85 kg) dengan data Redmi Watch 5 Active / Mi Fitness / Zepp Life.
 
 ## Cuplikan Data Lokal Terbaru dari K12 Drive
 
