@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@family-life-curator — SASI WhatsApp Feed</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm font-medium text-sky-400 transition">
+        ← Kembali ke Portal Merlinda
+      </a>
+      <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+        Jadwal SASI: 08:00 • 12:00 • 16:00 • 20:00 WIB
+      </span>
+    </div>
+
+    <header class="rounded-2xl bg-slate-900 border border-slate-800 p-6 mb-6">
+      <h1 class="text-2xl font-bold text-white">🏡 @family-life-curator — SASI WhatsApp Feed</h1>
+      <p class="text-sm text-slate-400 mt-1">Kurasi informasi aktual, kesehatan, teknologi, keuangan, dan hobi lintas generasi untuk Ibu, Bapak, dan Adek.</p>
+      <p class="text-xs text-slate-500 mt-2">Pembaruan terakhir: <span id="feed-time" class="text-slate-300">-</span></p>
+    </header>
+
+    <!-- Slot Jadwal SASI -->
+    <div class="flex flex-wrap gap-2 mb-6" id="slot-tabs">
+      <button type="button" data-slot="all" class="slot-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-sky-600 text-white">Semua Sesi</button>
+      <button type="button" data-slot="08:00" class="slot-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">08:00 Pagi</button>
+      <button type="button" data-slot="12:00" class="slot-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">12:00 Siang</button>
+      <button type="button" data-slot="16:00" class="slot-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">16:00 Sore</button>
+      <button type="button" data-slot="20:00" class="slot-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">20:00 Malam</button>
+    </div>
+
+    <!-- Kartu Profil Keluarga -->
+    <section id="profiles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"></section>
+
+    <!-- Catatan Etika Informasi -->
+    <footer class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 text-xs text-slate-400 leading-relaxed">
+      <strong class="text-slate-200">Catatan Kurasi:</strong> Informasi kesehatan dan keuangan bersifat edukatif lintas usia. Untuk perubahan pola pengobatan, suplemen, atau instrumen investasi berisiko, tetap konsultasikan dengan dokter atau perencana keuangan profesional.
+    </footer>
+  </div>
+
+  <script>
+    const DEFAULT_PROFILES = [
+      {
+        member: "Ibu (67 Tahun)",
+        focus: "Seni Senja & Fotografi, Fisioterapi & Kebugaran Alami, Gawai Harian, Manajemen Pensiun",
+        latest_note: "Siap menerima ringkasan SASI terjadwal (08:00 • 12:00 • 16:00 • 20:00 WIB)."
+      },
+      {
+        member: "Bapak (77 Tahun)",
+        focus: "Kewirausahaan Senior, Kesehatan Rutin & Kognitif, Fotografi/Kuliner/Musik, Relasi Keluarga",
+        latest_note: "Siap menerima ringkasan SASI terjadwal (08:00 • 12:00 • 16:00 • 20:00 WIB)."
+      },
+      {
+        member: "Adek Perempuan (43 Tahun)",
+        focus: "Karir & Personal Branding, Investasi & Edukasi, Kebugaran Terstruktur, Harmoni Keluarga",
+        latest_note: "Siap menerima ringkasan SASI terjadwal (08:00 • 12:00 • 16:00 • 20:00 WIB)."
+      }
+    ];
+
+    let selectedSlot = "all";
+    let profilesData = DEFAULT_PROFILES;
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function renderProfiles() {
+      const slotInfo = selectedSlot === "all" ? "Semua Sesi (08:00–20:00 WIB)" : `Sesi ${selectedSlot} WIB`;
+      document.getElementById("profiles-grid").innerHTML = profilesData.map((p) => `
+        <article class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-sky-400 font-semibold mb-1">${esc(slotInfo)}</div>
+            <h2 class="text-lg font-bold text-white">${esc(p.member)}</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${esc(p.focus)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+            ${esc(p.latest_note)}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadFeed() {
+      try {
+        const res = await fetch("../data/daily-feed.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("not found");
+        const data = await res.json();
+        document.getElementById("feed-time").textContent = data.generated_at || "-";
+        const fam = (data.active_modules || []).find((m) => m.id === "family-life-curator");
+        if (fam && Array.isArray(fam.profiles) && fam.profiles.length) {
+          profilesData = fam.profiles;
+        }
+      } catch (_) {
+        document.getElementById("feed-time").textContent = "Template bawaan (siap sinkron)";
+      }
+      renderProfiles();
+    }
+
+    document.querySelectorAll(".slot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSlot = btn.dataset.slot;
+        document.querySelectorAll(".slot-btn").forEach((b) => {
+          b.className = b === btn
+            ? "slot-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-sky-600 text-white"
+            : "slot-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white";
+        });
+        renderProfiles();
+      });
+    });
+
+    loadFeed();
+  </script>
+</body>
+</html>
