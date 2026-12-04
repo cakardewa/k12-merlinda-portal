@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-12-04T14:17:22+07:00",
+  "source_host": "GMKtec NucBox K12",
+  "working_folder": "D:\\K12 DRIVE\\Laporan Sekretaris",
+  "dashboards": {
+    "local": "http://127.0.0.1:8765/",
+    "tailscale": "https://nucbox-k12.tail1dfdc8.ts.net/"
+  },
+  "laporan_sekretaris": {
+    "tanggal_dan_waktu": "04 Dec 2026 14:17 WIB",
+    "ringkasan_aktivitas": "Sinkronisasi portal GitHub harian untuk akses Merlinda (Gemini Live, ChatGPT, Grok, Claude).",
+    "informasi_baru": "Tersinkron dari K12 (http://127.0.0.1:8765) pada 04 Dec 2026 14:17 WIB",
+    "agenda_mendatang": "Jadwal SASI WhatsApp Feed: 08:00 • 12:00 • 16:00 • 20:00 WIB.",
+    "progres_proyek": "Portal web & feed JSON siap dipublish ke GitHub Pages.",
+    "pekerjaan_yang_tertunda": "Eksekusi perdana sync_k12_to_github.ps1 di PC GMKtec K12.",
+    "hal_yang_perlu_konfirmasi": "Konfirmasi nama repository GitHub tujuan untuk portal Merlinda.",
+    "tindak_lanjut_yang_disarankan": "Jalankan sync_k12_to_github.ps1 -IncludeStatic dari D:\\K12 DRIVE\\Laporan Sekretaris\\k12-merlinda-portal.",
+    "prioritas_berikutnya": "Aktifkan penjadwalan otomatis Windows Task Scheduler setelah sinkronisasi perdana berhasil."
+  },
+  "active_modules": [
+    {
+      "id": "studio-vfx-log",
+      "group": "mbur-bot Unified Automation Dashboard",
+      "title": "Studio Content & VFX Log",
+      "schedule": "Otomatis Harian (Sinkron ke Netlify Cakardewa)",
+      "status": "AKTIF",
+      "url": "https://cakardewa.netlify.app/",
+      "summary": "Log produksi audio-visual, proyek musik/bass, dan sinkronisasi konten ke Netlify Cakardewa."
+    },
+    {
+      "id": "family-life-curator",
+      "group": "mbur-bot Unified Automation Dashboard",
+      "title": "@family-life-curator - SASI WhatsApp Feed",
+      "schedule": "08:00 • 12:00 • 16:00 • 20:00 WIB",
+      "status": "AKTIF",
+      "url": "#sasi-feed",
+      "summary": "Kurasi wawasan harian terpadu untuk Ibu (67 th), Bapak (77 th), dan Adek (43 th) yang dikirim terjadwal via SASI WhatsApp.",
+      "profiles": [
+        {
+          "member": "Ibu (67 Tahun)",
+          "focus": "Seni Senja & Fotografi, Fisioterapi & Kebugaran Alami, Gawai Harian, Manajemen Pensiun",
+          "latest_note": "Menunggu sinkronisasi log SASI berikutnya dari K12."
+        },
+        {
+          "member": "Bapak (77 Tahun)",
+          "focus": "Kewirausahaan Senior, Kesehatan Rutin & Kognitif, Hobi Fotografi/Kuliner/Musik, Relasi Keluarga",
+          "latest_note": "Menunggu sinkronisasi log SASI berikutnya dari K12."
+        },
+        {
+          "member": "Adek Perempuan (43 Tahun)",
+          "focus": "Karir & Personal Branding, Investasi & Edukasi, Kebugaran Terstruktur, Harmoni Keluarga",
+          "latest_note": "Menunggu sinkronisasi log SASI berikutnya dari K12."
+        }
+      ]
+    },
+    {
+      "id": "berita-cv",
+      "group": "Ringkasan Harian (GitHub Pages)",
+      "title": "Berita CV (Edisi Terbaru)",
+      "schedule": "Otomatis Harian",
+      "status": "AKTIF",
+      "url": "https://cakardewa.github.io/ringkasan-harian/latest-career-news.html",
+      "fallback_url": "https://cakardewa.github.io/ringkasan-harian/",
+      "summary": "Kurasi berita industri musik & bass, audio-visual, AI kreatif, broadcasting, IT/hardware, dan kewirausahaan."
+    },
+    {
+      "id": "email-harian",
+      "group": "Ringkasan Harian (GitHub Pages)",
+      "title": "Email Harian (Edisi Terbaru)",
+      "schedule": "Otomatis Harian",
+      "status": "AKTIF",
+      "url": "https://cakardewa.github.io/ringkasan-harian/latest-inbox.html",
+      "fallback_url": "https://cakardewa.github.io/ringkasan-harian/",
+      "summary": "Rekap kotak masuk Gmail 24 jam terakhir berdasarkan prioritas, keuangan, keamanan akun, dan buletin."
+    },
+    {
+      "id": "health-tracker",
+      "group": "K12 Drive Sync",
+      "title": "K12 Health Sync",
+      "schedule": "Otomatis Harian",
+      "status": "AKTIF",
+      "url": "./modules/health_tracker.html",
+      "local_path": "D:/K12 DRIVE/K12 Health Sync/health_tracker.html",
+      "summary": "Sinkronisasi data biometrik Mi Body Composition Scale S400 & Redmi Watch 5 Active."
+    },
+    {
+      "id": "smart-home-tt45",
+      "group": "K12 Drive Sync",
+      "title": "Smart Home - TT45",
+      "schedule": "Otomatis Harian",
+      "status": "AKTIF",
+      "url": "./modules/smart_home_tt45.html",
+      "local_path": "D:\\K12 DRIVE\\Smart Home - TT45\\smart_home_tt45.html",
+      "summary": "Pantauan perangkat Smart Life, Tuya, dan Sonoff di rumah TT45."
+    }
+  ],
+  "static_modules": [
+    {
+      "id": "cakardewa-netlify",
+      "title": "Cakardewa Portfolio & Web Hub",
+      "status": "STATIS",
+      "url": "https://cakardewa.netlify.app/",
+      "summary": "Halaman utama publik Cakardewa di Netlify."
+    },
+    {
+      "id": "perpustakaan-digital",
+      "title": "Perpustakaan Digital Bass & Musik",
+      "status": "STATIS",
+      "url": "./modules/perpustakaan-digital/index.html",
+      "local_path": "D:\\K12 DRIVE\\Perpustakaan Digital\\index.html",
+      "summary": "Katalog PDF buku dan metode latihan bass gitar dari K12 Drive."
+    },
+    {
+      "id": "songlist-hits",
+      "title": "SongList Hits 2020-2026",
+      "status": "STATIS",
+      "url": "./modules/songlist-hits-2020-2026.html",
+      "local_path": "D:\\K12 DRIVE\\SongList\\songlist-hits-2020-2026.html",
+      "summary": "Daftar lagu populer siap ulik 5-string bass untuk latihan dan proyek cover."
+    }
+  ],
+  "k12_dashboard_reachable": true,
+  "last_sync_note": "Tersinkron dari K12 (http://127.0.0.1:8765) pada 04 Dec 2026 14:17 WIB"
+}
