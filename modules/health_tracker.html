@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paviliun Kasih · Health Intelligence System</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0f14;--surface:#13151f;--surface2:#1c1f2e;--surface3:#252a3a;--surface4:#2e3347;
+  --lime:#c6f135;--lime2:#a8d41f;--lime-glow:rgba(198,241,53,0.10);
+  --cyan:#38e8d8;--cyan-glow:rgba(56,232,216,0.10);
+  --pink:#ff6b9d;--pink-glow:rgba(255,107,157,0.10);
+  --purple:#a78bfa;--purple-glow:rgba(167,139,250,0.10);
+  --amber:#ffb347;--amber-glow:rgba(255,179,71,0.10);
+  --red:#ff4d6d;--muted:#6b7280;--muted2:#9ca3af;--white:#f0f2f8;
+  --font-display:'Barlow Condensed',sans-serif;--font-body:'Inter',sans-serif;--radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink);color:var(--white);font-family:var(--font-body);font-size:18px;min-height:100vh;}
+.app{width:100%;max-width:none;margin:0;padding:1.5rem 1rem 3rem;}
+.header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:12px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--surface3);}
+.eyebrow{font-family:var(--font-display);font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);font-weight:600;margin-bottom:4px;}
+.title{font-family:var(--font-display);font-size:34px;font-weight:800;color:var(--white);line-height:1;text-transform:uppercase;}
+.title span{color:var(--lime);}
+.sub{font-size:clamp(11px,2.2vw,15px);line-height:1.4;color:var(--muted);margin-top:4px;}
+.week-nav{display:flex;align-items:center;gap:8px;}
+.week-nav button{width:28px;height:28px;border-radius:6px;border:1px solid var(--surface3);background:var(--surface2);color:var(--white);font-size:18px;cursor:pointer;}
+.week-nav button:hover{border-color:var(--lime);color:var(--lime);}
+.wlabel{font-family:var(--font-display);font-size:17px;color:var(--muted2);font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+.wlabel.stabilo,.wrange.stabilo{color:var(--red);font-weight:800;}
+.hleft{flex:1 1 0;min-width:0;}
+.hright{flex:0 0 auto;}
+.hleft .eyebrow,.hleft .sub{overflow-wrap:anywhere;}
+.datebox{width:clamp(104px,24vw,240px);text-align:center;line-height:1;}
+#dl-day{display:inline-block;white-space:nowrap;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--red);font-size:30px;line-height:1;}
+#dl-date{margin-top:6px;font-size:13px;font-weight:600;color:var(--muted2);white-space:nowrap;}
+.wrange{font-size:15px;color:var(--muted);margin-top:4px;text-align:right;}
+.sync-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,rgba(56,232,216,0.08),rgba(167,139,250,0.08));border:1px solid rgba(56,232,216,0.25);border-radius:10px;padding:10px 14px;margin-bottom:1.25rem;}
+.sync-bar-info{font-size:14px;color:var(--muted2);display:flex;align-items:center;gap:8px;}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block;box-shadow:0 0 8px var(--cyan);flex-shrink:0;}
+.sync-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.btn-sync{padding:6px 12px;border-radius:7px;font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(56,232,216,0.4);background:rgba(56,232,216,0.12);color:var(--cyan);transition:all .15s;}
+.btn-sync:hover{background:var(--cyan);color:var(--ink);}
+.btn-sync.purple{border-color:rgba(167,139,250,0.45);background:rgba(167,139,250,0.14);color:var(--purple);}
+.btn-sync.purple:hover{background:var(--purple);color:var(--ink);}
+.btn-sync.live-on{border-color:rgba(198,241,53,0.55);background:rgba(198,241,53,0.16);color:var(--lime);}
+.btn-sync.live-on:hover{background:var(--lime);color:var(--ink);}
+.nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.25rem;}
+.nav::-webkit-scrollbar{height:3px;}
+.nav::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+.ntab{flex:1 1 auto;text-align:center;white-space:nowrap;padding:.6em 1em;border-radius:8px;border:1px solid var(--surface3);background:var(--surface2);color:var(--muted2);font-family:var(--font-body);font-size:clamp(15px,1.4vw,17px);font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;cursor:pointer;transition:all .15s;}
+.ntab:hover{border-color:var(--lime);color:var(--lime);}
+.ntab.a-fisik{background:rgba(198,241,53,0.20);border-color:var(--lime);color:var(--lime);}
+.ntab.a-repro{background:rgba(255,107,157,0.20);border-color:var(--pink);color:var(--pink);}
+.ntab.a-nutrisi{background:rgba(255,179,71,0.20);border-color:var(--amber);color:var(--amber);}
+.ntab.a-olahraga{background:rgba(56,232,216,0.20);border-color:var(--cyan);color:var(--cyan);}
+.ntab.a-band{background:rgba(167,139,250,0.20);border-color:var(--purple);color:var(--purple);}
+.ntab.a-harian{background:rgba(255,255,255,0.15);border-color:var(--muted);color:var(--muted2);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:1.25rem;}
+.sbox{background:var(--surface2);border-radius:var(--radius);padding:10px 12px;border:1px solid var(--surface3);position:relative;overflow:hidden;}
+.sbox::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;}
+.sbox.hi::before{opacity:1;}
+.seyebrow{font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px;}
+.sval{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--white);line-height:1;}
+.sunit{font-size:15px;color:var(--muted2);margin-left:2px;}
+.dtabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.25rem;}
+.dtab{flex:1 1 auto;text-align:center;white-space:nowrap;padding:.5em 1em;border-radius:7px;border:1px solid var(--surface3);background:var(--surface2);color:var(--muted2);font-family:var(--font-body);font-size:clamp(15px,1.4vw,17px);font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;cursor:pointer;transition:all .15s;}
+.dtab.active{background:var(--lime);border-color:var(--lime);color:var(--ink);}
+.dtab.rest.active{background:var(--surface3);border-color:var(--cyan);color:var(--cyan);}
+.panel{background:var(--surface2);border-radius:14px;border:1px solid var(--surface3);padding:1.5rem;margin-bottom:1.25rem;}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--surface3);}
+.pday{font-family:var(--font-display);font-size:26px;font-weight:800;text-transform:uppercase;}
+.pbadge{font-family:var(--font-display);font-size:14px;padding:3px 8px;border-radius:5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;}
+.stitle{font-family:var(--font-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:1rem 0 9px;display:flex;align-items:center;gap:8px;}
+.stitle::after{content:'';flex:1;height:1px;background:var(--surface3);}
+.stitle.lime{color:var(--lime);}.stitle.pink{color:var(--pink);}.stitle.amber{color:var(--amber);}
+.stitle.cyan{color:var(--cyan);}.stitle.purple{color:var(--purple);}.stitle.muted{color:var(--muted2);}
+.stars{display:flex;gap:3px;}
+.star{height:10px;border-radius:3px;background:var(--surface3);cursor:pointer;}
+.star.w16{width:18px;}.star.w13{width:14px;}
+.star.oy{background:var(--amber);}.star.ol{background:var(--lime);}.star.op{background:var(--pink);}.star.oc{background:var(--cyan);}.star.opu{background:var(--purple);}
+.chk{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--muted2);cursor:pointer;padding:5px 9px;border-radius:7px;border:1px solid transparent;margin-bottom:3px;}
+.chk input{width:13px;height:13px;cursor:pointer;}
+.chk.cl{background:var(--lime-glow);border-color:rgba(198,241,53,.2);color:var(--lime);}
+.chk.cp{background:var(--pink-glow);border-color:rgba(255,107,157,.2);color:var(--pink);}
+.chk.cpu{background:var(--purple-glow);border-color:rgba(167,139,250,.2);color:var(--purple);}
+.chk.ca{background:var(--amber-glow);border-color:rgba(255,179,71,.2);color:var(--amber);}
+.chk.cc{background:var(--cyan-glow);border-color:rgba(56,232,216,.2);color:var(--cyan);}
+.inp{font-size:16px;padding:6px 9px;border-radius:7px;border:1px solid var(--surface3);background:var(--surface);color:var(--white);width:100%;font-family:var(--font-body);}
+.inp:focus{outline:none;border-color:var(--lime);}
+.inp.pi:focus{border-color:var(--pink);}
+.inp.ai:focus{border-color:var(--amber);}
+.inp.ci:focus{border-color:var(--cyan);}
+.inp.pui:focus{border-color:var(--purple);}
+.irow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.irow label{font-size:15px;color:var(--muted);min-width:120px;}
+.isml{width:90px;}.imd{width:130px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.ifield{display:flex;flex-direction:column;gap:3px;}
+.ifield label{font-size:15px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:4px;}
+.dec-badge{font-family:var(--font-display);font-size:13px;color:var(--cyan);background:rgba(56,232,216,0.12);border:1px solid rgba(56,232,216,0.28);padding:1px 6px;border-radius:4px;letter-spacing:.03em;}
+.ifield input,.ifield select{font-size:16px;padding:5px 8px;border-radius:6px;border:1px solid var(--surface3);background:var(--surface);color:var(--white);width:100%;font-family:var(--font-body);}
+.ifield input:focus,.ifield select:focus{outline:none;border-color:var(--lime);}
+.fblock{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;}
+.fblock label{font-size:15px;color:var(--muted);}
+.tstep{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:7px;background:var(--surface3);border:1px solid transparent;margin-bottom:5px;}
+.tstep.done{border-color:rgba(167,139,250,.3);background:var(--purple-glow);}
+.tstep-l{display:flex;align-items:center;gap:8px;}
+.tstep-name{font-size:16px;color:var(--white);font-weight:500;}
+.tstep-dur{font-size:15px;color:var(--muted);}
+.tstep input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--purple);}
+.pump-card{background:linear-gradient(135deg,rgba(255,107,157,0.08),rgba(167,139,250,0.06));border-radius:12px;padding:14px 16px;border:1px solid rgba(255,107,157,0.25);margin-bottom:12px;}
+.pump-title{font-family:var(--font-display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sesi-log{background:var(--surface3);border-radius:8px;padding:10px 12px;margin-top:10px;}
+.sesi-log-title{font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:8px;}
+.nutrisi-item{background:var(--surface3);border-radius:9px;padding:10px 13px;margin-bottom:8px;}
+.ni-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.ni-label{font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.ni-total{font-family:var(--font-display);font-size:18px;font-weight:800;}
+.nif{display:flex;flex-direction:column;gap:2px;}
+.nif label{font-size:14px;color:var(--muted);}
+.nif input{font-size:16px;padding:4px 7px;border-radius:5px;border:1px solid var(--surface4);background:var(--surface2);color:var(--white);width:100%;}
+.nif input:focus{outline:none;border-color:var(--amber);}
+.ex-card{background:var(--surface3);border-radius:9px;padding:12px 14px;margin-bottom:8px;border-left:3px solid var(--cyan);}
+.ex-title{font-family:var(--font-display);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:8px;}
+.muscle-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.mtag{font-size:15px;padding:3px 9px;border-radius:5px;background:var(--surface4);color:var(--muted2);cursor:pointer;border:1px solid transparent;transition:all .12s;}
+.mtag.on{background:var(--cyan-glow);border-color:var(--cyan);color:var(--cyan);}
+.mtag.on-lower{background:var(--lime-glow);border-color:var(--lime);color:var(--lime);}
+.band-card{background:linear-gradient(135deg,rgba(167,139,250,0.08),rgba(56,232,216,0.05));border-radius:10px;padding:13px 16px;margin-bottom:10px;border:1px solid rgba(167,139,250,0.2);}
+.band-title{font-family:var(--font-display);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sleep-info-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(56,232,216,0.07);border:1px solid rgba(56,232,216,0.22);border-radius:7px;padding:7px 10px;margin-bottom:10px;font-size:13px;color:var(--muted2);}
+.btn-mini{padding:4px 9px;border-radius:5px;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(56,232,216,0.45);background:rgba(56,232,216,0.14);color:var(--cyan);}
+.btn-mini:hover{background:var(--cyan);color:var(--ink);}
+.notes{width:100%;font-size:17px;border-radius:10px;border:1px solid var(--surface3);background:var(--surface2);color:var(--white);padding:10px 14px;resize:none;font-family:var(--font-body);margin-bottom:1.25rem;}
+.notes:focus{outline:none;border-color:var(--cyan);}
+.btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{padding:9px 18px;border-radius:8px;font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;}
+.btn-lime{background:var(--lime);color:var(--ink);border-color:var(--lime);}
+.btn-lime:hover{background:var(--lime2);}
+.btn-cyan{background:transparent;color:var(--cyan);border-color:rgba(56,232,216,.3);}
+.btn-cyan:hover{background:var(--cyan-glow);}
+.btn-red{background:transparent;color:var(--red);border-color:rgba(255,77,109,.3);}
+.savemsg{font-family:var(--font-display);font-size:16px;color:var(--lime);margin-top:8px;letter-spacing:.06em;text-transform:uppercase;display:none;}
+.mic-btn{position:fixed;bottom:24px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--lime);border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:999;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.mic-btn.listening{background:var(--red);animation:pulse 1.2s infinite;}
+.mic-btn.disabled{background:var(--surface3);color:var(--muted);cursor:not-allowed;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.5);}70%{box-shadow:0 0 0 14px rgba(255,77,109,0);}100%{box-shadow:0 0 0 0 rgba(255,77,109,0);}}
+.mic-status{position:fixed;bottom:88px;right:20px;background:var(--surface2);border:1px solid var(--surface3);border-radius:8px;padding:8px 12px;font-size:15px;color:var(--muted2);max-width:300px;display:none;z-index:999;}
+input[type=number].mic-focus{border-color:var(--lime)!important;box-shadow:0 0 0 2px var(--lime-glow);}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <div class="hleft">
+    <div class="eyebrow">Paviliun Kasih · Health Intelligence System</div>
+    <div class="title">Log <span id="mtitle">Juli</span> <span id="ytitle">2026</span></div>
+    <div class="sub">Baseline: 95.40kg · Lemak 32.6% · Otot 60.97kg · Visceral 15 · BMR 1752kkal · P:17.5cm · D:4.75cm</div>
+  </div>
+  <div class="hright" style="text-align:right;">
+    <div class="week-nav" style="justify-content:flex-end;">
+      <button onclick="cd(-1)">&#8592;</button>
+      <div class="datebox" id="datelabel"><div id="dl-day">Senin</div><div id="dl-date">30 Juni 2026</div></div>
+      <button onclick="cd(1)">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- K12 Device Sync Bridge Bar -->
+<div class="sync-bar">
+  <div class="sync-bar-info">
+    <span class="sync-dot" id="syncDot"></span>
+    <span id="syncStatusText">K12 Bridge · Mi Scale 2 (XMTZC05HM) &amp; Redmi Watch 5 Active</span>
+  </div>
+  <div class="sync-actions">
+    <button type="button" id="btnAutoLive" class="btn-sync live-on" onclick="toggleAutoLiveSync()" title="Otomatis menarik data timbangan BLE &amp; Health Sync tiap 12 detik tanpa F5">⚡ Auto-Sync: ON</button>
+    <button type="button" class="btn-sync" onclick="syncFromK12API(false)" title="Tarik data manual sekarang dari server K12-Agent (BLE Scale + Health Sync)">🔄 Sync Sekarang</button>
+    <button type="button" class="btn-sync purple" onclick="document.getElementById('deviceImportFile').click()" title="Pilih 1 atau banyak file CSV hasil ekstrak Xiaomi Mi Fitness, Health Sync, atau Zepp Life (BODY.csv)">📥 Import CSV</button>
+    <input type="file" id="deviceImportFile" accept=".csv,.json,.txt" multiple style="display:none;" onchange="importDeviceFiles(this.files)"/>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="ntab a-fisik" id="nt-fisik" onclick="sw('fisik')">🏋️ Fisik</button>
+  <button class="ntab" id="nt-repro" onclick="sw('repro')">🌿 Reproduksi</button>
+  <button class="ntab" id="nt-nutrisi" onclick="sw('nutrisi')">🥗 Nutrisi</button>
+  <button class="ntab" id="nt-olahraga" onclick="sw('olahraga')">💪 Olahraga</button>
+  <button class="ntab" id="nt-band" onclick="sw('band')">⌚ Mi Watch</button>
+  <button class="ntab" id="nt-harian" onclick="sw('harian')">📋 Harian</button>
+</div>
+
+<div id="stats-fisik" class="stats">
+  <div class="sbox"><div class="seyebrow">Rata Energi</div><div class="sval" id="s-energi">—<span class="sunit">/5</span></div></div>
+  <div class="sbox"><div class="seyebrow">BB Terakhir</div><div class="sval" id="s-bb">—<span class="sunit">kg</span></div></div>
+  <div class="sbox"><div class="seyebrow">% Lemak</div><div class="sval" id="s-fat">—<span class="sunit">%</span></div></div>
+  <div class="sbox"><div class="seyebrow">Massa Otot</div><div class="sval" id="s-muscle">—<span class="sunit">kg</span></div></div>
+</div>
+<div id="stats-repro" class="stats" style="display:none;">
+  <div class="sbox"><div class="seyebrow">Morning Wood</div><div class="sval" id="s-mw">—<span class="sunit">/5</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Libido</div><div class="sval" id="s-lib">—<span class="sunit">/5</span></div></div>
+  <div class="sbox"><div class="seyebrow">Sesi Pump</div><div class="sval" id="s-pump">0<span class="sunit">x</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Sensasi</div><div class="sval" id="s-sens">—<span class="sunit">/5</span></div></div>
+</div>
+<div id="stats-nutrisi" class="stats" style="display:none;">
+  <div class="sbox"><div class="seyebrow">Rata Kalori</div><div class="sval" id="s-kal">—<span class="sunit">kkal</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Protein</div><div class="sval" id="s-prot">—<span class="sunit">g</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Karbo</div><div class="sval" id="s-karbo">—<span class="sunit">g</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Lemak</div><div class="sval" id="s-lfood">—<span class="sunit">g</span></div></div>
+</div>
+<div id="stats-olahraga" class="stats" style="display:none;">
+  <div class="sbox"><div class="seyebrow">Sesi Latihan</div><div class="sval" id="s-sesi">0<span class="sunit">x</span></div></div>
+  <div class="sbox"><div class="seyebrow">Total Durasi</div><div class="sval" id="s-durasi">0<span class="sunit">mnt</span></div></div>
+  <div class="sbox"><div class="seyebrow">Cardio</div><div class="sval" id="s-cardio">0<span class="sunit">x</span></div></div>
+  <div class="sbox"><div class="seyebrow">Beban</div><div class="sval" id="s-beban">0<span class="sunit">x</span></div></div>
+</div>
+<div id="stats-band" class="stats" style="display:none;">
+  <div class="sbox"><div class="seyebrow">Rata HR</div><div class="sval" id="s-hr">—<span class="sunit">bpm</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata SpO2</div><div class="sval" id="s-spo2">—<span class="sunit">%</span></div></div>
+  <div class="sbox"><div class="seyebrow">Total Langkah</div><div class="sval" id="s-steps">—<span class="sunit">k</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Tidur</div><div class="sval" id="s-tidur">—<span class="sunit">jam</span></div></div>
+</div>
+<div id="stats-harian" class="stats" style="display:none;">
+  <div class="sbox"><div class="seyebrow">Rata Air</div><div class="sval" id="s-air">—<span class="sunit">L</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Mood</div><div class="sval" id="s-mood">—<span class="sunit">/5</span></div></div>
+  <div class="sbox"><div class="seyebrow">Rata Stres</div><div class="sval" id="s-stres">—<span class="sunit">/5</span></div></div>
+  <div class="sbox"><div class="seyebrow">Hari Terisi</div><div class="sval" id="s-terisi">0<span class="sunit">/7</span></div></div>
+</div>
+
+<div class="dtabs" id="dtabs"></div>
+<div id="panel" class="panel"></div>
+
+<div style="font-family:var(--font-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;">Catatan Minggu Ini</div>
+<textarea class="notes" id="notes" rows="3" placeholder="Refleksi, insight, atau momen berkesan minggu ini..."></textarea>
+<div class="btns">
+  <button type="button" id="btnSusiVoice" onclick="jalankanPanggilSusiDenganCekMic(toggleSusiVoice)" style="background:#0ea5e9;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;">
+    🎙️ Panggil Susi
+  </button>
+  <button type="button" onclick="susiBriefing()" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;padding:8px 14px;border-radius:8px;cursor:pointer;">
+    🔊 Laporan Vital
+  </button>
+  <button class="btn btn-lime" onclick="save()">Simpan Log</button>
+  <button class="btn btn-cyan" onclick="analisis()">Analisis Vina ↗</button>
+  <button class="btn btn-cyan" onclick="exportData()">⬇ Export Backup JSON</button>
+  <button class="btn btn-cyan" onclick="document.getElementById('importFile').click()">⬆ Restore Backup JSON</button>
+  <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(this.files[0])"/>
+  <button class="btn btn-red" onclick="reset()">Reset Minggu</button>
+</div>
+<div id="susi-mic-status" style="margin-top:10px; font-size:13px; padding:7px 11px; border-radius:7px; background:rgba(148,163,184,0.15); color:#cbd5e1;">
+  ℹ️ Memeriksa kesiapan mikrofon...
+</div>
+<div class="savemsg" id="savemsg">✓ Log tersimpan</div>
+</div>
+<button class="mic-btn" id="micBtn" onclick="toggleMic()">🎤</button>
+<div class="mic-status" id="micStatus"></div>
+
+<script>
+const DAYS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const DAYS_REAL=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const DAYF=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const REST=[2,6];
+const MONTHS_ID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const MONTHS_FULL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const WEEK_START=new Date(2026,5,30);
+const ANCHOR_MONDAY=new Date(2026,5,29);
+const WEEK_COUNT=52;
+const fmtD=d=>d.getDate()+' '+MONTHS_ID[d.getMonth()];
+const WEEKS=[];
+for(let i=0;i<WEEK_COUNT;i++){
+  const start=new Date(WEEK_START);start.setDate(start.getDate()+i*7);
+  const end=new Date(start);end.setDate(end.getDate()+6);
+  const range=start.getMonth()===end.getMonth()
+    ?`${start.getDate()} – ${end.getDate()} ${MONTHS_ID[end.getMonth()]}`
+    :`${fmtD(start)} – ${fmtD(end)}`;
+  WEEKS.push({l:`Minggu ${i+1}`,r:range,m:new Date(start.getFullYear(),start.getMonth(),start.getDate()+3)});
+}
+const UPPER=['Trapesius','Shoulder','Bisep','Trisep','Forearm','Chest','Back','Abs'];
+const LOWER=['Squat','Leg Press','Lunges','Hamstring','Glute','Plank','Calf'];
+const CARDIO_OPT=['Jalan Cepat','Lari','Bersepeda','Berenang','HIIT','Lainnya'];
+const TIPE_OPT=['','Kekar','Normal','Kurus berlemak','Gemuk','Atletis','Kurus'];
+const MI_FIELDS=[
+  {k:'imt',l:'IMT',p:'31.5'},{k:'fat',l:'Lemak (%)',p:'32.6'},{k:'water',l:'Air (%)',p:'48.0'},
+  {k:'protein_scale',l:'Protein (%)',p:'15.8'},{k:'bmr',l:'BMR (kkal)',p:'1752'},
+  {k:'visceral',l:'Lemak Visceral',p:'15'},{k:'muscle',l:'Otot (kg)',p:'60.97'},{k:'bone',l:'Tulang (kg)',p:'3.27'},
+  {k:'usia_tubuh',l:'Usia Tubuh (tahun)',p:'mis. 35'},
+];
+const FOOD_DB=[
+  {n:'Nasi putih',k:28,p:2.7,l:0.3},
+  {n:'Nasi bubur',k:11,p:1.5,l:0.2},
+  {n:'Soun (kering, sblm rebus)',k:84,p:0.3,l:0.1},
+  {n:'Ayam goreng (kulit)',k:8,p:25,l:15},
+  {n:'Ayam rebus/panggang (tanpa kulit)',k:0,p:27,l:3.5},
+  {n:'Ikan goreng',k:5,p:22,l:8},
+  {n:'Telur rebus',k:1.1,p:13,l:11},
+  {n:'Telur goreng/dadar',k:1.5,p:12,l:16},
+  {n:'Tahu goreng',k:5,p:12,l:11},
+  {n:'Tempe goreng',k:12,p:19,l:14},
+  {n:'Tempe rebus/kukus',k:9,p:19,l:8},
+  {n:'Kentang rebus',k:20,p:2,l:0.1},
+  {n:'Kentang goreng',k:35,p:3.5,l:14},
+  {n:'Hati sapi (ati sapi)',k:3.9,p:20,l:4.8},
+  {n:'Daging sapi',k:0,p:26,l:15},
+  {n:'Gorengan (bala-bala/bakwan)',k:25,p:4,l:16},
+  {n:'Tahu/tempe bacem',k:15,p:10,l:6},
+  {n:'Sayur tumis (santan sedikit)',k:6,p:2,l:4},
+  {n:'Sayur bening/rebus',k:4,p:1.5,l:0.3},
+  {n:'Sambal',k:6,p:1.5,l:2},
+  {n:'Buah (pisang/apel/jeruk rata²)',k:20,p:1,l:0.3},
+  {n:'Custom (isi manual)',k:null,p:null,l:null},
+];
+
+let W=0,D=0,SEC='fisik';
+{const t=new Date().getDay();D=t===0?6:t-1;}
+const CURW=(()=>{
+  const now=new Date();
+  const today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diffDays=Math.round((today0-ANCHOR_MONDAY)/86400000);
+  const idx=Math.floor(diffDays/7);
+  return Math.max(0,Math.min(WEEK_COUNT-1,idx));
+})();
+W=CURW;
+
+const sk=(w,d,f)=>`pk_w${w}_d${d}_${f}`;
+const nk=w=>`pk_w${w}_notes`;
+const bk=f=>`pk_bl_${f}`;
+const gv=(w,d,f,def)=>localStorage.getItem(sk(w,d,f))??def;
+const sv=(w,d,f,v)=>localStorage.setItem(sk(w,d,f),v);
+const gb=f=>localStorage.getItem(bk(f))||'';
+const sb=(f,v)=>localStorage.setItem(bk(f),v);
+if(!localStorage.getItem(bk('panjang_2022'))){
+  localStorage.setItem(bk('panjang_2022'),'18.5');
+  localStorage.setItem(bk('lingkar_2022'),'17.2');
+  localStorage.setItem(bk('diameter_2022'),'5.5');
+}
+
+// Helper routing endpoint otomatis (Lokal vs Tailscale HTTPS Proxy)
+function isRemoteHttpsHost(){
+  const h=window.location.hostname;
+  return window.location.protocol==='https:' && h!=='localhost' && h!=='127.0.0.1';
+}
+function getBridgeEndpoints(){
+  if(isRemoteHttpsHost()){
+    return [
+      `${window.location.origin}/health-bridge/api/health/latest`,
+      `${window.location.origin}/api/health/latest`
+    ];
+  }
+  return [
+    'http://127.0.0.1:8766/api/health/latest',
+    'http://localhost:8766/api/health/latest'
+  ];
+}
+function getOllamaGenerateUrl(){
+  if(isRemoteHttpsHost()){
+    return `${window.location.origin}/ollama/api/generate`;
+  }
+  return 'http://127.0.0.1:11434/api/generate';
+}
+
+function dateFromWD(w,d){
+  const dt=new Date(ANCHOR_MONDAY);
+  dt.setDate(dt.getDate()+w*7+d);
+  return dt;
+}
+function wdFromDate(dt){
+  if(!dt||isNaN(dt.getTime()))return null;
+  const local0=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+  const diffDays=Math.round((local0-ANCHOR_MONDAY)/86400000);
+  const w=Math.floor(diffDays/7);
+  const d=((diffDays%7)+7)%7;
+  if(w<0||w>=WEEK_COUNT)return null;
+  return{w,d,diffDays};
+}
+function toLocalIsoDate(dt){
+  const y=dt.getFullYear();
+  const m=String(dt.getMonth()+1).padStart(2,'0');
+  const d=String(dt.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function isoDateFromUnix(rawVal,preferUtcMidnight=false){
+  const s=String(rawVal||'').trim();
+  if(!/^\d{10,13}$/.test(s))return null;
+  const num=parseInt(s,10);
+  const sec=s.length===10?num:Math.floor(num/1000);
+  const ms=sec*1000;
+  if(preferUtcMidnight&&(sec%86400===0)){
+    const u=new Date(ms);
+    return `${u.getUTCFullYear()}-${String(u.getUTCMonth()+1).padStart(2,'0')}-${String(u.getUTCDate()).padStart(2,'0')}`;
+  }
+  return toLocalIsoDate(new Date(ms));
+}
+function parseDeviceDate(raw){
+  if(raw===null||raw===undefined)return null;
+  const s=String(raw).trim().replace(/^["']|["']$/g,'');
+  if(!s)return null;
+  if(/^\d{10,13}$/.test(s)){
+    const num=parseInt(s,10);
+    const sec=s.length===10?num:Math.floor(num/1000);
+    if(sec%86400===0){
+      const u=new Date(sec*1000);
+      return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate());
+    }
+    return new Date(sec*1000);
+  }
+  let m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(m)return new Date(parseInt(m[1],10),parseInt(m[2],10)-1,parseInt(m[3],10));
+  m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+  if(m){
+    const p1=parseInt(m[1],10),p2=parseInt(m[2],10),yr=parseInt(m[3],10);
+    const day=p1>12?p1:(p2>12?p2:p1);
+    const mon=p1>12?p2:(p2>12?p1:p2);
+    return new Date(yr,mon-1,day);
+  }
+  const fallback=new Date(s);
+  return isNaN(fallback.getTime())?null:fallback;
+}
+function parseDurationToDecimalHours(val,forceMinutes=false){
+  if(val===null||val===undefined||val==='')return null;
+  const s=String(val).trim();
+  let m=s.match(/^(\d+)\s*[hj:]\s*(\d+)/i);
+  if(m)return (parseInt(m[1],10)+parseInt(m[2],10)/60).toFixed(2);
+  const num=parseFloat(s.replace(',','.'));
+  if(isNaN(num)||num<0)return null;
+  if(forceMinutes)return (num/60).toFixed(2);
+  if(num===0)return '0.00';
+  return (num>24?(num/60):num).toFixed(2);
+}
+function parseNumClean(val){
+  if(val===null||val===undefined||val==='')return null;
+  const cleaned=String(val).trim().replace(/[^\d.,-]/g,'').replace(',','.');
+  const num=parseFloat(cleaned);
+  return isNaN(num)?null:num;
+}
+
+// ===== Smart Device Sync Engine + Auto-Polling Live Bridge =====
+const ALLOWED_SYNC_FIELDS=new Set([
+  'bb','imt','fat','water','protein_scale','bmr','visceral','muscle','bone','usia_tubuh','tipe',
+  'hr','hrrest','hrmax','hrmin','spo2','stres_b','steps','dist','calburn','zona',
+  'tidur_b','tidur_lelap','tidur_ringan','tidur_rem'
+]);
+const SLEEP_FIELDS=['tidur_b','tidur_lelap','tidur_ringan','tidur_rem'];
+
+let autoLiveEnabled=localStorage.getItem('pk_auto_live')!=='false';
+let autoLiveTimer=null;
+let lastServerUpdatedAt=null;
+let isSyncInFlight=false;
+
+function updateAutoLiveButtonUI(){
+  const btn=document.getElementById('btnAutoLive');
+  if(!btn)return;
+  if(autoLiveEnabled){
+    btn.textContent='⚡ Auto-Sync: ON';
+    btn.classList.add('live-on');
+  }else{
+    btn.textContent='⏸ Auto-Sync: OFF';
+    btn.classList.remove('live-on');
+  }
+}
+
+function toggleAutoLiveSync(){
+  autoLiveEnabled=!autoLiveEnabled;
+  localStorage.setItem('pk_auto_live',autoLiveEnabled?'true':'false');
+  updateAutoLiveButtonUI();
+  if(autoLiveEnabled){
+    startAutoLiveLoop();
+    syncFromK12API(true);
+  }else{
+    if(autoLiveTimer)clearInterval(autoLiveTimer);
+    setSyncStatus('⏸ Auto-Sync dijeda. Klik "Sync Sekarang" untuk tarik manual.',true);
+  }
+}
+
+function startAutoLiveLoop(){
+  if(autoLiveTimer)clearInterval(autoLiveTimer);
+  autoLiveTimer=setInterval(()=>{
+    if(!autoLiveEnabled||document.hidden)return;
+    const ae=document.activeElement;
+    if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'))return;
+    syncFromK12API(true);
+  },12000);
+}
+
+function findLatestSleepWD(){
+  for(let w=WEEK_COUNT-1;w>=0;w--){
+    for(let d=6;d>=0;d--){
+      const tb=gv(w,d,'tidur_b','');
+      if(tb!==''&&!isNaN(parseFloat(tb))&&parseFloat(tb)>0){
+        return{w,d,val:parseFloat(tb).toFixed(2),dt:dateFromWD(w,d)};
+      }
+    }
+  }
+  return null;
+}
+function jumpToLatestSleep(){
+  const latest=findLatestSleepWD();
+  if(!latest){
+    showMicStatus('⚠️ Belum ada data tidur tersimpan di log.');
+    return;
+  }
+  W=latest.w;D=latest.d;
+  buildDtabs();updateDateLabel();rp();upd();
+}
+
+function applyHealthRecords(records){
+  let updatedDays=new Set();
+  let sleepDays=new Set();
+  let updatedFields=0;
+  let actualChanges=0;
+  let latestWD=null;
+  let latestDiff=-1;
+  let latestSleepWD=null;
+  let latestSleepDiff=-1;
+
+  for(const rec of records){
+    const dt=parseDeviceDate(rec.date||rec.time||rec.timestamp||rec.tanggal);
+    const wd=wdFromDate(dt);
+    if(!wd)continue;
+
+    let hasSleepThisRow=false;
+    for(const [k,v] of Object.entries(rec)){
+      if(!ALLOWED_SYNC_FIELDS.has(k))continue;
+      if(v===null||v===undefined||v===''||Number.isNaN(v))continue;
+      let storeVal=String(v);
+      if(SLEEP_FIELDS.includes(k)){
+        const numV=parseFloat(storeVal.replace(',','.'));
+        if(!isNaN(numV)){
+          storeVal=(numV>24?(numV/60):numV).toFixed(2);
+          if(parseFloat(storeVal)>0)hasSleepThisRow=true;
+        }
+      }
+      const prevVal=gv(wd.w,wd.d,k,'');
+      if(prevVal!==storeVal){
+        sv(wd.w,wd.d,k,storeVal);
+        actualChanges++;
+      }
+      updatedFields++;
+    }
+    updatedDays.add(`${wd.w}_${wd.d}`);
+    if(wd.diffDays>latestDiff){
+      latestDiff=wd.diffDays;
+      latestWD=wd;
+    }
+    if(hasSleepThisRow){
+      sleepDays.add(`${wd.w}_${wd.d}`);
+      if(wd.diffDays>latestSleepDiff){
+        latestSleepDiff=wd.diffDays;
+        latestSleepWD=wd;
+      }
+    }
+  }
+  return{
+    daysCount:updatedDays.size,
+    sleepDaysCount:sleepDays.size,
+    fieldsCount:updatedFields,
+    actualChanges,
+    latestWD,
+    latestSleepWD
+  };
+}
+
+function parseCSVLine(line,delim){
+  const out=[];
+  let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){
+      if(inQ&&line[i+1]==='"'){
+        cur+='"';
+        i++;
+      }else{
+        inQ=!inQ;
+      }
+    }else if(ch===delim&&!inQ){
+      out.push(cur.trim());
+      cur='';
+    }else{
+      cur+=ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function tryParseJsonObj(raw){
+  if(!raw||typeof raw!=='string')return null;
+  const s=raw.trim();
+  if(!s.startsWith('{')||!s.endsWith('}'))return null;
+  try{
+    const obj=JSON.parse(s);
+    return(obj&&typeof obj==='object')?obj:null;
+  }catch(e){
+    return null;
+  }
+}
+
+function extractBodyMetricsFromObj(obj,rec){
+  if(!obj||typeof obj!=='object')return;
+  const pick=(keys,field,dec)=>{
+    for(const k of keys){
+      if(obj[k]!==undefined&&obj[k]!==null){
+        const n=parseNumClean(obj[k]);
+        if(n!==null&&n>0){
+          rec[field]=dec!==null?n.toFixed(dec):String(n);
+          return;
+        }
+      }
+    }
+  };
+  pick(['weight','berat'],'bb',2);
+  pick(['bmi','imt'],'imt',1);
+  pick(['fat_rate','fatRate','body_fat','bodyFat','fat'],'fat',1);
+  pick(['moisture','water_rate','body_water_rate','bodyWaterRate','water'],'water',1);
+  pick(['protein_rate','proteinRate','protein'],'protein_scale',1);
+  pick(['bmr','metabolism','basal_metabolic_rate'],'bmr',0);
+  pick(['visceral_fat','visceralFat','visceral'],'visceral',0);
+  pick(['muscle_mass','muscleMass','muscle'],'muscle',2);
+  pick(['bone_mass','boneMass','bone'],'bone',2);
+  pick(['body_age','bodyAge','physical_age'],'usia_tubuh',0);
+}
+
+function extractSleepMinutesFromObj(valObj){
+  if(!valObj||typeof valObj!=='object')return null;
+  let totMin=Number(valObj.total_duration)||Number(valObj.duration)||Number(valObj.sleep_duration)||0;
+  let deepMin=Number(valObj.sleep_deep_duration)||Number(valObj.deep_duration)||0;
+  let lightMin=Number(valObj.sleep_light_duration)||Number(valObj.light_duration)||0;
+  let remMin=Number(valObj.sleep_rem_duration)||Number(valObj.rem_duration)||0;
+
+  if(Array.isArray(valObj.segment_details)&&valObj.segment_details.length>0){
+    let segTot=0,segDeep=0,segLight=0,segRem=0;
+    for(const seg of valObj.segment_details){
+      if(!seg||typeof seg!=='object')continue;
+      segTot+=Number(seg.duration)||Number(seg.total_duration)||0;
+      segDeep+=Number(seg.sleep_deep_duration)||0;
+      segLight+=Number(seg.sleep_light_duration)||0;
+      segRem+=Number(seg.sleep_rem_duration)||0;
+    }
+    if(totMin<=0&&segTot>0)totMin=segTot;
+    if(deepMin<=0&&segDeep>0)deepMin=segDeep;
+    if(lightMin<=0&&segLight>0)lightMin=segLight;
+    if(remMin<=0&&segRem>0)remMin=segRem;
+  }
+
+  const calcTot=totMin>0?totMin:(deepMin+lightMin+remMin);
+  if(calcTot<=0)return null;
+  return{calcTot,deepMin,lightMin,remMin};
+}
+
+function parseDeviceCSVToMap(text,dailyMap,rawAggMap){
+  const cleanedText=String(text||'').replace(/^\uFEFF/,'');
+  const lines=cleanedText.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length<2)return 0;
+  const delim=(lines[0].split(';').length>lines[0].split(',').length)?';':',';
+  const rawHeaders=parseCSVLine(lines[0],delim);
+  const headers=rawHeaders.map(h=>h.toLowerCase().replace(/[\s_-]+/g,''));
+
+  const idxKey=headers.indexOf('key');
+  const idxTime=headers.indexOf('time');
+  const idxVal=headers.indexOf('value');
+  const idxTag=headers.indexOf('tag');
+
+  const getDayRec=(iso)=>{
+    if(!dailyMap.has(iso))dailyMap.set(iso,{date:iso,_prio:{},_sleepTotMin:0});
+    return dailyMap.get(iso);
+  };
+  const setFieldWithPrio=(rec,field,val,prio)=>{
+    if(val===null||val===undefined||val==='')return;
+    const curPrio=rec._prio[field]||0;
+    if(prio>=curPrio){
+      rec[field]=String(val);
+      rec._prio[field]=prio;
+    }
+  };
+
+  if(idxKey!==-1&&idxTime!==-1&&idxVal!==-1){
+    let matchedRows=0;
+    for(let r=1;r<lines.length;r++){
+      const cols=parseCSVLine(lines[r],delim);
+      if(cols.length<=Math.max(idxKey,idxTime,idxVal))continue;
+      const tag=idxTag!==-1?(cols[idxTag]||'').trim().toLowerCase():'';
+      const key=(cols[idxKey]||'').trim().toLowerCase();
+      const rawTime=(cols[idxTime]||'').trim();
+      const rawVal=(cols[idxVal]||'').trim();
+      if(!key||!rawTime||!rawVal)continue;
+      if(tag==='daily_mark'||tag==='daily_fitness'||tag==='object_name')continue;
+
+      const valObj=tryParseJsonObj(rawVal);
+      if(!valObj)continue;
+
+      const isDailyReport=(tag==='daily_report');
+      const effectiveTime=(!isDailyReport&&(key==='sleep'||key==='sleep_segment')&&valObj.wake_up_time)?valObj.wake_up_time:rawTime;
+      const iso=isoDateFromUnix(effectiveTime,isDailyReport);
+      if(!iso)continue;
+
+      const dt=parseDeviceDate(iso);
+      if(!wdFromDate(dt))continue;
+      const rec=getDayRec(iso);
+
+      if(isDailyReport){
+        const PRIO=10;
+        if(key==='steps'){
+          if(valObj.steps>0)setFieldWithPrio(rec,'steps',Math.round(valObj.steps),PRIO);
+          if(valObj.distance>0){
+            const dKm=valObj.distance>100?(valObj.distance/1000):valObj.distance;
+            setFieldWithPrio(rec,'dist',dKm.toFixed(2),PRIO);
+          }
+          if(valObj.calories>0)setFieldWithPrio(rec,'calburn',Math.round(valObj.calories),8);
+          matchedRows++;
+        }else if(key==='calories'){
+          if(valObj.calories>0)setFieldWithPrio(rec,'calburn',Math.round(valObj.calories),PRIO);
+          matchedRows++;
+        }else if(key==='heart_rate'){
+          if(valObj.avg_hr>0)setFieldWithPrio(rec,'hr',Math.round(valObj.avg_hr),PRIO);
+          if(valObj.avg_rhr>0)setFieldWithPrio(rec,'hrrest',Math.round(valObj.avg_rhr),PRIO);
+          if(valObj.max_hr>0)setFieldWithPrio(rec,'hrmax',Math.round(valObj.max_hr),PRIO);
+          if(valObj.min_hr>0)setFieldWithPrio(rec,'hrmin',Math.round(valObj.min_hr),PRIO);
+          matchedRows++;
+        }else if(key==='spo2'){
+          if(valObj.avg_spo2>=50&&valObj.avg_spo2<=100)setFieldWithPrio(rec,'spo2',Number(valObj.avg_spo2).toFixed(1).replace(/\.0$/,''),PRIO);
+          matchedRows++;
+        }else if(key==='stress'){
+          if(valObj.avg_stress>0)setFieldWithPrio(rec,'stres_b',Math.round(valObj.avg_stress),PRIO);
+          matchedRows++;
+        }else if(key==='sleep'){
+          const sl=extractSleepMinutesFromObj(valObj);
+          if(sl&&sl.calcTot>=(rec._sleepTotMin||0)){
+            rec._sleepTotMin=sl.calcTot;
+            setFieldWithPrio(rec,'tidur_b',(sl.calcTot/60).toFixed(2),PRIO);
+            setFieldWithPrio(rec,'tidur_lelap',(sl.deepMin/60).toFixed(2),PRIO);
+            setFieldWithPrio(rec,'tidur_ringan',(sl.lightMin/60).toFixed(2),PRIO);
+            setFieldWithPrio(rec,'tidur_rem',(sl.remMin/60).toFixed(2),PRIO);
+          }
+          if(valObj.avg_hr>0)setFieldWithPrio(rec,'hr',Math.round(valObj.avg_hr),6);
+          if(valObj.avg_spo2>=50&&valObj.avg_spo2<=100)setFieldWithPrio(rec,'spo2',Number(valObj.avg_spo2).toFixed(1).replace(/\.0$/,''),6);
+          matchedRows++;
+        }else if(key==='weight'||key==='body'||key==='body_composition'){
+          const tmp={};
+          extractBodyMetricsFromObj(valObj,tmp);
+          for(const [fk,fv] of Object.entries(tmp))setFieldWithPrio(rec,fk,fv,PRIO);
+          if(Object.keys(tmp).length>0)matchedRows++;
+        }
+      }else{
+        if(key==='weight'||key==='body'||key==='body_composition'){
+          const tmp={};
+          extractBodyMetricsFromObj(valObj,tmp);
+          for(const [fk,fv] of Object.entries(tmp))setFieldWithPrio(rec,fk,fv,9);
+          if(Object.keys(tmp).length>0)matchedRows++;
+        }else{
+          if(!rawAggMap.has(iso)){
+            rawAggMap.set(iso,{
+              hrSum:0,hrCnt:0,hrMax:0,hrMin:999,
+              spo2Sum:0,spo2Cnt:0,stressSum:0,stressCnt:0,
+              stepsSum:0,distSum:0,calSum:0,
+              sleepTotMin:0,sleepDeepMin:0,sleepLightMin:0,sleepRemMin:0
+            });
+          }
+          const agg=rawAggMap.get(iso);
+          if(key==='sleep'||key==='sleep_segment'){
+            const sl=extractSleepMinutesFromObj(valObj);
+            if(sl){
+              agg.sleepTotMin+=sl.calcTot;
+              agg.sleepDeepMin+=sl.deepMin;
+              agg.sleepLightMin+=sl.lightMin;
+              agg.sleepRemMin+=sl.remMin;
+              matchedRows++;
+            }
+          }else if(key==='heart_rate'&&valObj.bpm>0){
+            const b=Number(valObj.bpm);
+            agg.hrSum+=b;agg.hrCnt++;
+            if(b>agg.hrMax)agg.hrMax=b;
+            if(b<agg.hrMin)agg.hrMin=b;
+            matchedRows++;
+          }else if(key==='spo2'&&valObj.spo2>=50&&valObj.spo2<=100){
+            agg.spo2Sum+=Number(valObj.spo2);agg.spo2Cnt++;
+            matchedRows++;
+          }else if(key==='stress'&&valObj.stress>0){
+            agg.stressSum+=Number(valObj.stress);agg.stressCnt++;
+            matchedRows++;
+          }else if(key==='steps'&&valObj.steps>0){
+            agg.stepsSum+=Number(valObj.steps);
+            if(valObj.distance>0)agg.distSum+=Number(valObj.distance);
+            matchedRows++;
+          }else if(key==='calories'&&valObj.calories>0){
+            agg.calSum+=Number(valObj.calories);
+            matchedRows++;
+          }else if(valObj.max_hrm||valObj.avg_hrm){
+            if(valObj.max_hrm>agg.hrMax)agg.hrMax=Number(valObj.max_hrm);
+            if(valObj.min_hrm>0&&valObj.min_hrm<agg.hrMin)agg.hrMin=Number(valObj.min_hrm);
+            matchedRows++;
+          }
+        }
+      }
+    }
+    return matchedRows;
+  }
+
+  const findCol=(candidates)=>headers.findIndex(h=>candidates.some(c=>h===c||h.includes(c)));
+  const idxDate=findCol(['endtime','waktuselesai','time','date','tanggal','timestamp','starttime','day']);
+  if(idxDate===-1)return 0;
+
+  const idxWeight=findCol(['weight','berat']);
+  const idxBmi=findCol(['bmi','imt']);
+  const idxFat=findCol(['fatrate','bodyfat','lemak']);
+  const idxWater=findCol(['bodywaterrate','moisture','water','air']);
+  const idxProtein=findCol(['proteinrate','protein']);
+  const idxBmr=findCol(['metabolism','bmr']);
+  const idxVisceral=findCol(['visceralfat','visceral']);
+  const idxMuscle=findCol(['musclemass','muscle','otot']);
+  const idxBone=findCol(['bonemass','bone','tulang']);
+  const idxBodyAge=findCol(['bodyage','physicalage','usiatubuh']);
+
+  const idxSteps=findCol(['steps','langkah']);
+  const idxDist=findCol(['distance','jarak']);
+  const idxCal=findCol(['calories','calburn','kalori']);
+  const idxHr=findCol(['avghr','avgheartrate','heartrate','detakjantung','bpm']);
+  const idxHrRest=findCol(['restinghr','restingheartrate','hrrest']);
+  const idxHrMax=findCol(['maxhr','maxheartrate','hrmax']);
+  const idxHrMin=findCol(['minhr','minheartrate','hrmin']);
+  const idxSpo2=findCol(['spo2','oxygen','oksigen']);
+  const idxStress=findCol(['stress','stres']);
+  const idxSleepTot=findCol(['totalsleep','sleepduration','totalduration','tidurb','tidur']);
+  const idxSleepDeep=findCol(['deepsleep','sleepdeepduration','tidurlelap']);
+  const idxSleepLight=findCol(['lightsleep','sleeplightduration','tidurringan']);
+  const idxSleepRem=findCol(['remsleep','sleepremduration','tidurrem','rem']);
+
+  let matchedRows=0;
+  for(let r=1;r<lines.length;r++){
+    const cols=parseCSVLine(lines[r],delim);
+    if(!cols[idxDate])continue;
+    const dt=parseDeviceDate(cols[idxDate]);
+    if(!wdFromDate(dt))continue;
+    const iso=toLocalIsoDate(dt);
+    const rec=getDayRec(iso);
+    let rowHasMetric=false;
+
+    const putNum=(idx,field,decimals=null)=>{
+      if(idx>-1&&cols[idx]!==undefined){
+        const n=parseNumClean(cols[idx]);
+        if(n!==null&&n>0){
+          setFieldWithPrio(rec,field,decimals!==null?n.toFixed(decimals):String(n),10);
+          rowHasMetric=true;
+        }
+      }
+    };
+    putNum(idxWeight,'bb',2);
+    putNum(idxBmi,'imt',1);
+    putNum(idxFat,'fat',1);
+    putNum(idxWater,'water',1);
+    putNum(idxProtein,'protein_scale',1);
+    putNum(idxBmr,'bmr',0);
+    putNum(idxVisceral,'visceral',0);
+    putNum(idxMuscle,'muscle',2);
+    putNum(idxBone,'bone',2);
+    putNum(idxBodyAge,'usia_tubuh',0);
+
+    putNum(idxSteps,'steps',0);
+    if(idxDist>-1&&cols[idxDist]){
+      const dVal=parseNumClean(cols[idxDist]);
+      if(dVal!==null&&dVal>0){
+        setFieldWithPrio(rec,'dist',(dVal>100?(dVal/1000):dVal).toFixed(2),10);
+        rowHasMetric=true;
+      }
+    }
+    putNum(idxCal,'calburn',0);
+    putNum(idxHr,'hr',0);
+    putNum(idxHrRest,'hrrest',0);
+    putNum(idxHrMax,'hrmax',0);
+    putNum(idxHrMin,'hrmin',0);
+    putNum(idxSpo2,'spo2',1);
+    putNum(idxStress,'stres_b',0);
+
+    const isMinHeader=(idx)=>idx>-1&&(headers[idx].includes('duration')||headers[idx].includes('min')||headers[idx].includes('menit'));
+    if(idxSleepTot>-1){const s=parseDurationToDecimalHours(cols[idxSleepTot],isMinHeader(idxSleepTot));if(s&&parseFloat(s)>0){setFieldWithPrio(rec,'tidur_b',s,10);rowHasMetric=true;}}
+    if(idxSleepDeep>-1){const s=parseDurationToDecimalHours(cols[idxSleepDeep],isMinHeader(idxSleepDeep));if(s!==null){setFieldWithPrio(rec,'tidur_lelap',s,10);rowHasMetric=true;}}
+    if(idxSleepLight>-1){const s=parseDurationToDecimalHours(cols[idxSleepLight],isMinHeader(idxSleepLight));if(s!==null){setFieldWithPrio(rec,'tidur_ringan',s,10);rowHasMetric=true;}}
+    if(idxSleepRem>-1){const s=parseDurationToDecimalHours(cols[idxSleepRem],isMinHeader(idxSleepRem));if(s!==null){setFieldWithPrio(rec,'tidur_rem',s,10);rowHasMetric=true;}}
+
+    if(rowHasMetric)matchedRows++;
+  }
+  return matchedRows;
+}
+
+function setSyncStatus(msg,ok=true){
+  const txt=document.getElementById('syncStatusText');
+  const dot=document.getElementById('syncDot');
+  if(txt)txt.textContent=msg;
+  if(dot){
+    dot.style.background=ok?'var(--lime)':'var(--amber)';
+    dot.style.boxShadow=ok?'0 0 8px var(--lime)':'0 0 8px var(--amber)';
+  }
+}
+
+async function importDeviceFiles(fileList){
+  if(!fileList||fileList.length===0)return;
+  setSyncStatus(`⏳ Memproses ${fileList.length} file perangkat...`,true);
+  const dailyMap=new Map();
+  const rawAggMap=new Map();
+  const jsonRecords=[];
+  let parsedFilesCount=0;
+
+  for(const file of fileList){
+    const text=await file.text();
+    const trimmed=text.replace(/^\uFEFF/,'').trim();
+    if(!trimmed)continue;
+    if(trimmed.startsWith('{')||trimmed.startsWith('[')){
+      try{
+        const parsed=JSON.parse(trimmed);
+        if(Array.isArray(parsed)){jsonRecords.push(...parsed);parsedFilesCount++;}
+        else if(Array.isArray(parsed.records)){jsonRecords.push(...parsed.records);parsedFilesCount++;}
+      }catch(e){console.warn('JSON parse error:',file.name,e);}
+    }else{
+      const rows=parseDeviceCSVToMap(text,dailyMap,rawAggMap);
+      if(rows>0)parsedFilesCount++;
+    }
+  }
+
+  for(const [iso,agg] of rawAggMap.entries()){
+    if(!dailyMap.has(iso))dailyMap.set(iso,{date:iso,_prio:{}});
+    const rec=dailyMap.get(iso);
+    const fillFallback=(field,val)=>{
+      if(!rec[field]&&val!==null&&val!==undefined&&val!=='')rec[field]=String(val);
+    };
+    if(agg.hrCnt>0)fillFallback('hr',Math.round(agg.hrSum/agg.hrCnt));
+    if(agg.hrMax>0)fillFallback('hrmax',Math.round(agg.hrMax));
+    if(agg.hrMin<999)fillFallback('hrmin',Math.round(agg.hrMin));
+    if(agg.spo2Cnt>0)fillFallback('spo2',(agg.spo2Sum/agg.spo2Cnt).toFixed(1).replace(/\.0$/,''));
+    if(agg.stressCnt>0)fillFallback('stres_b',Math.round(agg.stressSum/agg.stressCnt));
+    if(agg.stepsSum>0)fillFallback('steps',Math.round(agg.stepsSum));
+    if(agg.distSum>0)fillFallback('dist',(agg.distSum>100?(agg.distSum/1000):agg.distSum).toFixed(2));
+    if(agg.calSum>0)fillFallback('calburn',Math.round(agg.calSum));
+    if(agg.sleepTotMin>0){
+      fillFallback('tidur_b',(agg.sleepTotMin/60).toFixed(2));
+      fillFallback('tidur_lelap',(agg.sleepDeepMin/60).toFixed(2));
+      fillFallback('tidur_ringan',(agg.sleepLightMin/60).toFixed(2));
+      fillFallback('tidur_rem',(agg.sleepRemMin/60).toFixed(2));
+    }
+  }
+
+  const allRecords=[...jsonRecords,...Array.from(dailyMap.values())];
+  const res=applyHealthRecords(allRecords);
+  if(res.daysCount>0){
+    const targetWD=(SEC==='band'&&res.latestSleepWD)?res.latestSleepWD:res.latestWD;
+    if(targetWD){W=targetWD.w;D=targetWD.d;buildDtabs();updateDateLabel();}
+    rp();upd();
+    const sleepInfo=res.sleepDaysCount>0
+      ?` · Tidur: ${res.sleepDaysCount} hari (terakhir ${fmtD(dateFromWD(res.latestSleepWD.w,res.latestSleepWD.d))})`
+      :'';
+    setSyncStatus(`✓ Import ${res.daysCount} hari (${res.fieldsCount} metrik dari ${parsedFilesCount}/${fileList.length} file)${sleepInfo}`,true);
+  }else{
+    setSyncStatus('⚠️ Tidak ada baris tanggal valid di rentang kalender 2026-2027',false);
+  }
+  document.getElementById('deviceImportFile').value='';
+}
+
+async function syncFromK12API(silent=false){
+  if(isSyncInFlight)return;
+  isSyncInFlight=true;
+  if(!silent)setSyncStatus('⏳ Menghubungi K12 Health Bridge...',true);
+
+  const endpoints=getBridgeEndpoints();
+  let payload=null;
+  let lastErr='';
+  try{
+    for(const url of endpoints){
+      try{
+        const resp=await fetch(url,{cache:'no-store'});
+        if(resp.ok){payload=await resp.json();break;}
+        lastErr='HTTP '+resp.status;
+      }catch(e){lastErr=e.message||'Failed to fetch';}
+    }
+    if(!payload||!Array.isArray(payload.records)){
+      if(!silent){
+        setSyncStatus(`⚠️ K12 Health Bridge belum merespons (${lastErr}). Pastikan k12_health_sync.py & proxy aktif.`,false);
+      }
+      return;
+    }
+
+    const res=applyHealthRecords(payload.records);
+    const hasNewServerStamp=payload.updated_at&&payload.updated_at!==lastServerUpdatedAt;
+    lastServerUpdatedAt=payload.updated_at||lastServerUpdatedAt;
+
+    if(res.actualChanges>0||!silent){
+      if(res.actualChanges>0&&!silent){
+        const targetWD=(SEC==='band'&&res.latestSleepWD)?res.latestSleepWD:res.latestWD;
+        if(targetWD){W=targetWD.w;D=targetWD.d;buildDtabs();updateDateLabel();}
+      }
+      if(res.actualChanges>0||!silent){
+        rp();upd();
+      }
+      const timeNow=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      const srcInfo=payload.last_source?` · ${payload.last_source}`:'';
+      if(res.actualChanges>0){
+        setSyncStatus(`⚡ Live Update (${timeNow}): +${res.actualChanges} data baru${srcInfo}`,true);
+        showMicStatus(`⚡ Data baru masuk otomatis (${res.actualChanges} metrik)!`);
+      }else{
+        setSyncStatus(`✓ Terhubung K12 Bridge (${timeNow}) · ${res.daysCount} hari tersinkron${srcInfo}`,true);
+      }
+    }else if(hasNewServerStamp){
+      const timeNow=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      setSyncStatus(`✓ K12 Bridge aktif (${timeNow}) · ${payload.last_source||'Standby'}`,true);
+    }
+  }finally{
+    isSyncInFlight=false;
+  }
+}
+// ===== End Smart Device Sync Engine =====
+
+const DAYF_REAL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function dayNameFor(w,d){return DAYF_REAL[dateFromWD(w,d).getDay()];}
+function isRestDay(w,d){const g=dateFromWD(w,d).getDay();return g===3||g===0;}
+function fitDayName(){
+  const e=document.getElementById('dl-day'),box=document.getElementById('datelabel');
+  if(!e||!box)return;
+  e.style.fontSize='100px';
+  const w=e.offsetWidth,bw=box.clientWidth;
+  if(!w||!bw)return;
+  e.style.fontSize=Math.max(18,Math.min(52,Math.floor(100*bw/w)-4))+'px';
+}
+window.addEventListener('resize',fitDayName);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitDayName);
+function updateDateLabel(){
+  const dt=dateFromWD(W,D);
+  const el=document.getElementById('datelabel');
+  if(el){
+    document.getElementById('dl-day').textContent=DAYF_REAL[dt.getDay()];
+    document.getElementById('dl-date').textContent=`${dt.getDate()} ${MONTHS_FULL[dt.getMonth()]} ${dt.getFullYear()}`;
+    fitDayName();
+  }
+  document.getElementById('mtitle').textContent=MONTHS_FULL[dt.getMonth()];
+  document.getElementById('ytitle').textContent=dt.getFullYear();
+}
+function cd(dir){
+  const dt=dateFromWD(W,D);
+  dt.setDate(dt.getDate()+dir);
+  const today0=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+  const diffDays=Math.round((today0-ANCHOR_MONDAY)/86400000);
+  const minDiff=0,maxDiff=WEEK_COUNT*7-1;
+  const clamped=Math.max(minDiff,Math.min(maxDiff,diffDays));
+  W=Math.floor(clamped/7);
+  D=clamped%7;
+  buildDtabs();updateDateLabel();rp();upd();
+}
+
+function sw(s){
+  SEC=s;
+  ['fisik','repro','nutrisi','olahraga','band','harian'].forEach(x=>{
+    document.getElementById('nt-'+x).className='ntab';
+    const st=document.getElementById('stats-'+x);
+    if(st)st.style.display='none';
+  });
+  document.getElementById('nt-'+s).className='ntab a-'+s;
+  const st=document.getElementById('stats-'+s);
+  if(st)st.style.display='grid';
+  rp();
+}
+
+function buildDtabs(){
+  const c=document.getElementById('dtabs');c.innerHTML='';
+  for(let d=0;d<7;d++){
+    const isR=isRestDay(W,d),isT=d===D&&W===CURW;
+    const b=document.createElement('button');
+    b.className='dtab'+(isR?' rest':'')+(d===D?' active':'');
+    b.textContent=DAYS_REAL[dateFromWD(W,d).getDay()]+(isT?' ←':'');
+    b.onclick=(()=>{const dd=d;return()=>sd(dd);})();
+    c.appendChild(b);
+  }
+}
+
+function sd(d){D=d;document.querySelectorAll('.dtab').forEach((b,i)=>{b.className='dtab'+(isRestDay(W,i)?' rest':'')+(i===d?' active':'');});updateDateLabel();rp();}
+function rp(){if(SEC==='fisik')rfisik(D);else if(SEC==='repro')rrepro(D);else if(SEC==='nutrisi')rnutrisi(D);else if(SEC==='olahraga')rolahraga(D);else if(SEC==='band')rband(D);else rharian(D);}
+
+function rfisik(d){
+  const isR=isRestDay(W,d);
+  const en=parseInt(gv(W,d,'energi','0')),ti=parseInt(gv(W,d,'tidur','0'));
+  const bb=gv(W,d,'bb',''),tipe=gv(W,d,'tipe','');
+  const targetBB=gv(W,d,'target_bb','');
+  const beratIdeal=gb('berat_ideal');
+  const miH=MI_FIELDS.map(f=>`<div class="ifield"><label>${f.l}</label><input type="number" step="0.01" placeholder="${f.p}" value="${gv(W,d,f.k,'')}" onchange="sv(${W},${d},'${f.k}',this.value);upd();"/></div>`).join('');
+  const tipeH=TIPE_OPT.map(t=>`<option${tipe===t?' selected':''}>${t||'— pilih —'}</option>`).join('');
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:${isR?'var(--cyan)':'var(--white)'}">${dayNameFor(W,d)}</div>
+  ${isR?`<span class="pbadge" style="background:var(--cyan-glow);color:var(--cyan);border:1px solid var(--cyan)">Rest Day</span>`:`<span class="pbadge" style="background:var(--lime-glow);color:var(--lime);border:1px solid var(--lime)">Latihan</span>`}
+  </div>
+  <div class="stitle lime">Kondisi Harian</div>
+  <div class="two" style="margin-bottom:10px;">
+    <div class="fblock"><label>Energi</label><div class="stars" id="se">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=en?' oy':''}" onclick="setS(${d},'energi',${i},'se','oy')"></div>`).join('')}</div></div>
+    <div class="fblock"><label>Tidur (jam)</label><div class="stars" id="st">${[1,2,3,4,5,6,7,8].map(i=>`<div class="star w13${i<=ti?' ol':''}" onclick="setS(${d},'tidur',${i},'st','ol')"></div>`).join('')}</div></div>
+  </div>
+  <div class="stitle lime" style="margin-top:1rem;">Data Mi Scale 2 (XMTZC05HM)</div>
+  <div style="font-size:15px;color:var(--muted2);margin-bottom:10px;">⚖️ Sumber: Direct BLE K12 Auto-Live / Health Sync Drive · Atau input manual</div>
+  <div class="irow"><label>Berat badan (kg)</label><input class="inp isml" type="number" step="0.1" placeholder="95.40" value="${bb}" onchange="sv(${W},${d},'bb',this.value);upd();"/></div>
+  <div class="irow"><label>Target berat (kg)</label><input class="inp isml" type="number" step="0.1" placeholder="mis. 93" value="${targetBB}" onchange="sv(${W},${d},'target_bb',this.value);upd();"/></div>
+  <div class="irow"><label>Berat ideal (kg)</label><input class="inp isml" type="number" step="0.1" placeholder="mis. 78" value="${beratIdeal}" onchange="sb('berat_ideal',this.value);upd();"/></div>
+  <div class="irow"><label>Tipe tubuh</label><select class="inp imd" onchange="sv(${W},${d},'tipe',this.value)">${tipeH}</select></div>
+  <div class="two">${miH}</div>
+  <div class="stitle lime" style="margin-top:1.25rem;">📈 Progress Tracker Visual</div>
+  <div style="font-size:15px;color:var(--muted2);margin-bottom:8px;">Tren berat badan vs target bertahap vs berat ideal, dari Minggu 1 sampai minggu ini</div>
+  <div id="progressChart"></div>`;
+  drawProgressChart();
+}
+
+function drawProgressChart(){
+  const el=document.getElementById('progressChart');
+  if(!el)return;
+  const beratIdeal=parseFloat(gb('berat_ideal'))||null;
+  const pts=[];
+  for(let w=0;w<=W;w++){
+    let bbSum=0,bbCnt=0,tgSum=0,tgCnt=0;
+    for(let d=0;d<7;d++){
+      const bbv=parseFloat(gv(w,d,'bb',''));
+      const tgv=parseFloat(gv(w,d,'target_bb',''));
+      if(!isNaN(bbv)){bbSum+=bbv;bbCnt++;}
+      if(!isNaN(tgv)){tgSum+=tgv;tgCnt++;}
+    }
+    pts.push({w,bb:bbCnt?bbSum/bbCnt:null,target:tgCnt?tgSum/tgCnt:null});
+  }
+  const valid=pts.filter(p=>p.bb!==null);
+  if(valid.length===0){
+    el.innerHTML=`<div style="background:var(--surface3);border-radius:9px;padding:20px;text-align:center;color:var(--muted);font-size:16px;">Belum ada data berat badan yang tercatat. Isi "Berat badan (kg)" atau naik ke timbangan Mi Scale 2 untuk melihat tren visual di sini.</div>`;
+    return;
+  }
+  const W_=560,H_=200,pad=32;
+  const allVals=pts.flatMap(p=>[p.bb,p.target]).filter(v=>v!==null);
+  if(beratIdeal)allVals.push(beratIdeal);
+  const maxV=Math.max(...allVals)+2,minV=Math.min(...allVals)-2;
+  const xFor=i=>pad+(i/(Math.max(pts.length-1,1)))*(W_-2*pad);
+  const yFor=v=>H_-pad-((v-minV)/(maxV-minV))*(H_-2*pad);
+  const bbPath=pts.map((p,i)=>p.bb!==null?`${xFor(i)},${yFor(p.bb)}`:null).filter(Boolean);
+  const tgPath=pts.map((p,i)=>p.target!==null?`${xFor(i)},${yFor(p.target)}`:null).filter(Boolean);
+  const bbLine=bbPath.length>1?`<polyline points="${bbPath.join(' ')}" fill="none" stroke="var(--lime)" stroke-width="2.5"/>`:'';
+  const tgLine=tgPath.length>1?`<polyline points="${tgPath.join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5,4"/>`:'';
+  const idealLine=beratIdeal?`<line x1="${pad}" y1="${yFor(beratIdeal)}" x2="${W_-pad}" y2="${yFor(beratIdeal)}" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="2,4"/>`:'';
+  const bbDots=pts.map((p,i)=>p.bb!==null?`<circle cx="${xFor(i)}" cy="${yFor(p.bb)}" r="3.5" fill="var(--lime)"/>`:'').join('');
+  const labels=pts.map((p,i)=>`<text x="${xFor(i)}" y="${H_-8}" font-size="13" fill="var(--muted)" text-anchor="middle">M${p.w+1}</text>`).join('');
+  el.innerHTML=`
+  <div style="background:var(--surface3);border-radius:9px;padding:14px;">
+    <svg viewBox="0 0 ${W_} ${H_}" style="width:100%;height:auto;display:block;">
+      ${idealLine}${tgLine}${bbLine}${bbDots}${labels}
+    </svg>
+    <div style="display:flex;gap:14px;margin-top:8px;font-size:14px;color:var(--muted2);flex-wrap:wrap;">
+      <span><span style="display:inline-block;width:10px;height:2.5px;background:var(--lime);vertical-align:middle;margin-right:4px;"></span>Berat Aktual</span>
+      <span><span style="display:inline-block;width:10px;height:2px;background:var(--amber);vertical-align:middle;margin-right:4px;border-top:2px dashed var(--amber);"></span>Target Bertahap</span>
+      ${beratIdeal?`<span><span style="display:inline-block;width:10px;height:1.5px;background:var(--cyan);vertical-align:middle;margin-right:4px;"></span>Berat Ideal (${beratIdeal}kg)</span>`:''}
+    </div>
+  </div>`;
+}
+
+function rrepro(d){
+  const mw=parseInt(gv(W,d,'mw','0')),lib=parseInt(gv(W,d,'libido','0'));
+  const perf=parseInt(gv(W,d,'perf','0')),gai=parseInt(gv(W,d,'gairah','0'));
+  const ksb=parseInt(gv(W,d,'kesuburan','0'));
+  const edg=gv(W,d,'edging','false')==='true',ej=gv(W,d,'ejakulasi','false')==='true';
+  const sensasi=parseInt(gv(W,d,'sensasi','0'));
+  const tA=gv(W,d,'t_air','false')==='true',tJ=gv(W,d,'t_jel','false')==='true',tV=gv(W,d,'t_vak','false')==='true';
+  const blP=gb('panjang'),blD2=gb('diameter');
+  const bl22P=gb('panjang_2022'),bl22L=gb('lingkar_2022'),bl22D=gb('diameter_2022');
+  const hP=gv(W,d,'h_panjang',''),hD=gv(W,d,'h_diameter','');
+  const pumpAda=gv(W,d,'pump_ada','false')==='true';
+  const pumpDur=gv(W,d,'pump_dur','');
+  const pumpSesi=gv(W,d,'pump_sesi','');
+  const pumpCatatan=gv(W,d,'pump_catatan','');
+  const pumpTipe=gv(W,d,'pump_tipe','');
+  const pumpTipeH=['','Manual','Electric/Otomatis','AI Smart'].map(t=>`<option value="${t}"${pumpTipe===t?' selected':''}>${t||'— pilih —'}</option>`).join('');
+  const jeda=gv(W,d,'jeda_jam',''),ringLvl=gv(W,d,'ring_level',''),pcSets=gv(W,d,'pc_sets',''),edgSkala=parseInt(gv(W,d,'edging_skala','0'));
+  const spTipe=gv(W,d,'sp_tipe',''),spVol=gv(W,d,'sp_vol',''),spKons=gv(W,d,'sp_kons',''),spMotil=gv(W,d,'sp_motil',''),spMorf=gv(W,d,'sp_morf',''),spCat=gv(W,d,'sp_catatan','');
+  const spTipeH=['','Kit Rumahan (Strip)','Lab Klinis'].map(t=>`<option value="${t}"${spTipe===t?' selected':''}>${t||'— pilih —'}</option>`).join('');
+  const spKonsH=['','Di atas ambang kit (normal)','Di bawah ambang kit','Hasil tidak jelas / meragukan'].map(t=>`<option value="${t}"${spKons===t?' selected':''}>${t||'— pilih hasil —'}</option>`).join('');
+
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:var(--pink)">${dayNameFor(W,d)}</div>
+  <span class="pbadge" style="background:var(--pink-glow);color:var(--pink);border:1px solid var(--pink)">Vitalitas</span>
+  </div>
+  <div style="background:var(--surface3);border-radius:10px;padding:12px 15px;margin-bottom:12px;border-left:3px solid var(--pink);">
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:10px;">📐 Ukuran — Baseline &amp; Hasil Treatment</div>
+    <div class="two" style="margin-bottom:8px;">
+      <div class="ifield"><label>Baseline panjang (cm)</label><input type="number" step="0.1" placeholder="17.5" value="${blP}" onchange="sb('panjang',this.value)"/></div>
+      <div class="ifield"><label>Baseline diameter (cm)</label><input type="number" step="0.1" placeholder="4.75" value="${blD2}" onchange="sb('diameter',this.value)"/></div>
+    </div>
+    <div style="height:1px;background:var(--surface4);margin-bottom:8px;"></div>
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:8px;">📊 Baseline Pembanding 2022 (Puncak Sebelumnya)</div>
+    <div class="three">
+      <div class="ifield"><label>Panjang 2022 (cm)</label><input type="number" step="0.1" placeholder="18.5" value="${bl22P}" onchange="sb('panjang_2022',this.value);upd();"/></div>
+      <div class="ifield"><label>Lingkar 2022 (cm)</label><input type="number" step="0.1" placeholder="17.2" value="${bl22L}" onchange="sb('lingkar_2022',this.value);upd();"/></div>
+      <div class="ifield"><label>Diameter 2022 (cm)</label><input type="number" step="0.1" placeholder="5.5" value="${bl22D}" onchange="sb('diameter_2022',this.value);upd();"/></div>
+    </div>
+    <div style="height:1px;background:var(--surface4);margin-bottom:8px;"></div>
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:8px;">Hasil Ukur Setelah Treatment</div>
+    <div class="two">
+      <div class="ifield"><label>Panjang (cm)</label><input type="number" step="0.1" placeholder="—" value="${hP}" onchange="sv(${W},${d},'h_panjang',this.value);upd();"/></div>
+      <div class="ifield"><label>Diameter (cm)</label><input type="number" step="0.1" placeholder="—" value="${hD}" onchange="sv(${W},${d},'h_diameter',this.value);upd();"/></div>
+    </div>
+  </div>
+  <div class="stitle pink">Morning Wood</div>
+  <div class="fblock"><label>0 = tidak ada · 5 = sangat kuat &amp; penuh</label><div class="stars" id="smw">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=mw?' op':''}" onclick="setS(${d},'mw',${i},'smw','op')"></div>`).join('')}</div></div>
+  <div class="stitle pink" style="margin-top:.75rem;">Libido &amp; Gairah Harian</div>
+  <div class="fblock"><label>1 = rendah · 5 = sangat tinggi</label><div class="stars" id="slib">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=lib?' op':''}" onclick="setS(${d},'libido',${i},'slib','op')"></div>`).join('')}</div></div>
+  <div class="stitle purple" style="margin-top:.75rem;">Protokol Treatment</div>
+  <div style="background:rgba(167,139,250,0.06);border-radius:9px;padding:12px;border:1px solid rgba(167,139,250,0.2);margin-bottom:10px;">
+    <div class="tstep${tA?' done':''}" id="ts-a"><div class="tstep-l"><span>🌡️</span><div><div class="tstep-name">Air Hangat / Warm-up</div><div class="tstep-dur">5 menit · melancarkan sirkulasi</div></div></div><input type="checkbox" ${tA?'checked':''} onchange="setTreat(${d},'t_air',this.checked,'ts-a')"/></div>
+    <div class="tstep${tJ?' done':''}" id="ts-j"><div class="tstep-l"><span>✋</span><div><div class="tstep-name">Jelging</div><div class="tstep-dur">5 menit · stimulasi jaringan erectile</div></div></div><input type="checkbox" ${tJ?'checked':''} onchange="setTreat(${d},'t_jel',this.checked,'ts-j')"/></div>
+    <div class="tstep${tV?' done':''}" id="ts-v"><div class="tstep-l"><span>💨</span><div><div class="tstep-name">Vakum Pump</div><div class="tstep-dur">40 menit · engorgement &amp; sustain</div></div></div><input type="checkbox" ${tV?'checked':''} onchange="setTreat(${d},'t_vak',this.checked,'ts-v')"/></div>
+  </div>
+  <div class="pump-card">
+    <div class="pump-title">💨 Data Sesi Vakum Pump</div>
+    <label class="chk${pumpAda?' cpu':''}" id="ck-pump" style="margin-bottom:10px;"><input type="checkbox" ${pumpAda?'checked':''} onchange="sc(${d},'pump_ada',this.checked,'ck-pump','pu');upd()"> Sesi pump dilakukan hari ini</label>
+    <div class="three">
+      <div class="ifield"><label>Jenis pompa</label><select class="pui" onchange="sv(${W},${d},'pump_tipe',this.value)">${pumpTipeH}</select></div>
+      <div class="ifield"><label>Jumlah sesi (kali)</label><input type="number" step="1" min="1" max="5" placeholder="mis. 1" value="${pumpSesi}" onchange="sv(${W},${d},'pump_sesi',this.value);upd();"/></div>
+      <div class="ifield"><label>Durasi total (menit)</label><input type="number" step="5" placeholder="mis. 40" value="${pumpDur}" onchange="sv(${W},${d},'pump_dur',this.value);upd();"/></div>
+    </div>
+    <div class="sesi-log" style="margin-top:10px;">
+      <div class="sesi-log-title">📝 Catatan Sesi</div>
+      <textarea class="inp pui" style="resize:none;height:60px;" placeholder="mis. sensasi baik, tidak ada nyeri..." onchange="sv(${W},${d},'pump_catatan',this.value)">${pumpCatatan}</textarea>
+    </div>
+    <div style="background:rgba(255,77,109,0.08);border-radius:7px;padding:8px 10px;margin-top:8px;border-left:2px solid var(--red);">
+      <div style="font-size:15px;color:var(--muted2);line-height:1.6;">
+        ⚠️ <strong style="color:var(--white);">Safety reminder:</strong> Jangan melebihi 225 mmHg · Tension ring max 30 menit · Hentikan jika nyeri atau mati rasa · Selalu gunakan pelumas water-based
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,107,157,0.06);border-radius:9px;padding:12px;border:1px solid rgba(255,107,157,0.15);margin-bottom:10px;">
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:10px;">📊 Performa &amp; Gairah Post-Treatment</div>
+    <div class="fblock"><label>Performa / Kekerasan (1–5)</label><div class="stars" id="sperf">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=perf?' op':''}" onclick="setS(${d},'perf',${i},'sperf','op')"></div>`).join('')}</div></div>
+    <div class="fblock" style="margin-top:8px;"><label>Gairah yang dirasakan (1–5)</label><div class="stars" id="sgai">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=gai?' opu':''}" onclick="setS(${d},'gairah',${i},'sgai','opu')"></div>`).join('')}</div></div>
+  </div>
+  <div class="stitle purple" style="margin-top:.5rem;">Edging</div>
+  <label class="chk${edg?' cpu':''}" id="ck-edg"><input type="checkbox" ${edg?'checked':''} onchange="sc(${d},'edging',this.checked,'ck-edg','pu')"> Sesi edging selesai hari ini</label>
+  <div class="fblock" style="margin-top:8px;"><label>Sensasi intens (1 = ringan · 5 = sangat intens)</label><div class="stars" id="ssens">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=sensasi?' opu':''}" onclick="setS(${d},'sensasi',${i},'ssens','opu')"></div>`).join('')}</div></div>
+  <div style="background:rgba(56,232,216,0.06);border-radius:9px;padding:12px;border:1px solid rgba(56,232,216,0.2);margin-top:10px;margin-bottom:10px;">
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:10px;">🔗 Tahap 2 — Cock Ring + Edging + Otot PC</div>
+    <div class="two" style="margin-bottom:8px;">
+      <div class="ifield"><label>Jeda dari Tahap 1 (jam)</label><input type="number" step="0.5" placeholder="mis. 4" value="${jeda}" onchange="sv(${W},${d},'jeda_jam',this.value);upd();"/></div>
+      <div class="ifield"><label>Level ring (1=paling kencang, naik = makin longgar)</label><input type="number" step="1" min="1" max="10" placeholder="mis. 3" value="${ringLvl}" onchange="sv(${W},${d},'ring_level',this.value);upd();"/></div>
+    </div>
+    <div class="ifield" style="margin-bottom:8px;"><label>Jumlah set kontraksi PC (tahan 5dtk–relaks 5dtk)</label><input type="number" step="1" min="0" placeholder="mis. 10" value="${pcSets}" onchange="sv(${W},${d},'pc_sets',this.value);upd();"/></div>
+    <div class="fblock"><label>Skala kekerasan ereksi tanpa bantuan ring (1–10)</label><div class="stars" id="sedgsk">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="star w16${i<=edgSkala?' oc':''}" onclick="setS(${d},'edging_skala',${i},'sedgsk','oc')"></div>`).join('')}</div></div>
+  </div>
+  <div class="stitle cyan" style="margin-top:.75rem;">Kesuburan (Kapasitas Testikular)</div>
+  <div class="fblock"><label>0 = kosong · 5 = sangat penuh</label><div class="stars" id="sksb">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=ksb?' oc':''}" onclick="setS(${d},'kesuburan',${i},'sksb','oc')"></div>`).join('')}</div></div>
+  <div style="background:rgba(198,241,53,0.06);border-radius:9px;padding:12px;border:1px solid rgba(198,241,53,0.2);margin-top:10px;margin-bottom:10px;">
+    <div style="font-family:var(--font-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:10px;">🔬 Hasil Tes Sperma (Analisis Semen)</div>
+    <div class="two" style="margin-bottom:8px;">
+      <div class="ifield"><label>Jenis tes</label><select class="pui" onchange="sv(${W},${d},'sp_tipe',this.value)">${spTipeH}</select></div>
+      <div class="ifield"><label>Volume (mL)</label><input type="number" step="0.1" placeholder="mis. 3.0" value="${spVol}" onchange="sv(${W},${d},'sp_vol',this.value);upd();"/></div>
+    </div>
+    <div class="ifield" style="margin-bottom:8px;"><label>Hasil Tes Konsentrasi</label><select class="pui" onchange="sv(${W},${d},'sp_kons',this.value);upd();">${spKonsH}</select></div>
+    <div class="two" style="margin-bottom:8px;">
+      <div class="ifield"><label>Motilitas (%)</label><input type="number" step="1" placeholder="mis. 45" value="${spMotil}" onchange="sv(${W},${d},'sp_motil',this.value);upd();"/></div>
+      <div class="ifield"><label>Morfologi normal (%)</label><input type="number" step="1" placeholder="mis. 4" value="${spMorf}" onchange="sv(${W},${d},'sp_morf',this.value);upd();"/></div>
+    </div>
+    <div class="ifield" style="margin-bottom:6px;"><label>Catatan tambahan</label><textarea class="inp pui" style="resize:none;height:50px;" placeholder="mis. hasil kit rumahan, atau catatan dari lab..." onchange="sv(${W},${d},'sp_catatan',this.value)">${spCat}</textarea></div>
+    <div style="background:rgba(56,232,216,0.08);border-radius:7px;padding:8px 10px;margin-top:4px;border-left:2px solid var(--cyan);">
+      <div style="font-size:15px;color:var(--muted2);line-height:1.6;">
+        ℹ️ Kit rumahan seperti Allchek membaca konsentrasi lewat perubahan warna/garis terhadap ambang tetap (umumnya dikalibrasi di kisaran 15–20 juta/mL sesuai acuan WHO), bukan angka pasti — jadi hasilnya kualitatif: di atas atau di bawah ambang kit. Motilitas &amp; morfologi tetap butuh pemeriksaan lab/mikroskop untuk dapat angka.
+      </div>
+    </div>
+  </div>
+  <div class="stitle pink" style="margin-top:.75rem;">Aktivitas Seksual</div>
+  <label class="chk${ej?' ca':''}" id="ck-ej"><input type="checkbox" ${ej?'checked':''} onchange="sc(${d},'ejakulasi',this.checked,'ck-ej','a')"> Ejakulasi / orgasme terjadi</label>`;
+}
+
+function rnutrisi(d){
+  const kal=gv(W,d,'kal','');
+  const karbG=gv(W,d,'karb_g',''),karbN=gv(W,d,'karb_n','');
+  const protG=gv(W,d,'prot_g',''),protN=gv(W,d,'prot_n','');
+  const lemG=gv(W,d,'lem_g',''),lemN=gv(W,d,'lem_n','');
+  const vitN=gv(W,d,'vit_n',''),tMakan=gv(W,d,'t_makan','');
+  const gula=gv(W,d,'gula','false')==='true',junk=gv(W,d,'junk','false')==='true';
+  const maca=gv(W,d,'maca','false')==='true';
+  const larg=gv(W,d,'larg','false')==='true';
+  const vitb=gv(W,d,'sup_vitb','false')==='true';
+  const vitd3k2=gv(W,d,'sup_vitd3k2','false')==='true';
+  const zinc=gv(W,d,'sup_zinc','false')==='true';
+  const whey=gv(W,d,'sup_whey','false')==='true';
+  const creatine=gv(W,d,'sup_creatine','false')==='true';
+  const foodLog=JSON.parse(gv(W,d,'food_log','[]')||'[]');
+  const foodOptH=FOOD_DB.map((f,i)=>`<option value="${i}">${f.n}</option>`).join('');
+  const foodListH=foodLog.length?foodLog.map((it,i)=>`
+  <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:6px;padding:6px 10px;margin-bottom:5px;font-size:15px;">
+    <span style="color:var(--white);">${it.n} — ${it.g}g</span>
+    <span style="color:var(--muted2);">K:${it.karb}g P:${it.prot}g L:${it.lem}g</span>
+    <span onclick="removeFoodItem(${d},${i})" style="color:var(--red);cursor:pointer;font-weight:700;padding:0 4px;">✕</span>
+  </div>`).join(''):`<div style="font-size:15px;color:var(--muted);padding:8px 0;">Belum ada makanan dicatat hari ini.</div>`;
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:var(--amber)">${dayNameFor(W,d)}</div>
+  <span class="pbadge" style="background:var(--amber-glow);color:var(--amber);border:1px solid var(--amber)">Nutrisi Harian</span>
+  </div>
+  <div class="stitle amber">🍽️ Catat Makanan (dari Timbangan)</div>
+  <div style="background:var(--surface3);border-radius:9px;padding:12px;margin-bottom:12px;">
+    <div class="three" style="margin-bottom:8px;">
+      <div class="ifield" style="grid-column:span 1;"><label>Jenis makanan</label><select id="food-select" class="ai" onchange="document.getElementById('food-custom-fields').style.display=(FOOD_DB[this.value].k===null?'grid':'none')">${foodOptH}</select></div>
+      <div class="ifield"><label>Berat timbangan (gram)</label><input id="food-gram" type="number" step="1" placeholder="mis. 150" class="ai"/></div>
+      <div class="ifield" style="align-self:flex-end;"><button class="btn btn-lime" style="width:100%;padding:7px;font-size:15px;" onclick="addFoodItem(${d})">+ Tambah</button></div>
+    </div>
+    <div id="food-custom-fields" style="display:none;" class="three">
+      <div class="ifield"><label>Karbo /100g</label><input id="food-custom-k" type="number" step="0.1" placeholder="0"/></div>
+      <div class="ifield"><label>Protein /100g</label><input id="food-custom-p" type="number" step="0.1" placeholder="0"/></div>
+      <div class="ifield"><label>Lemak /100g</label><input id="food-custom-l" type="number" step="0.1" placeholder="0"/></div>
+    </div>
+    <div style="height:1px;background:var(--surface4);margin:8px 0;"></div>
+    <div id="food-list">${foodListH}</div>
+  </div>
+  <div class="stitle amber">Total Kalori</div>
+  <div class="irow"><label>Kalori total (kkal)</label><input id="kal-input" class="inp isml ai" type="number" step="1" placeholder="mis. 1900" value="${kal}" onchange="sv(${W},${d},'kal',this.value);document.getElementById('kal-auto').style.display='none';upd();"/>
+  <span style="font-size:15px;color:var(--muted);">Target: ~${Math.round(1752*1.1)}–${Math.round(1752*1.2)} kkal</span></div>
+  <div id="kal-auto" style="font-size:15px;color:var(--cyan);margin:-4px 0 6px 2px;display:none;">✨ Terisi otomatis dari karbo+protein+lemak (boleh diubah manual kalau ada angka pasti)</div>
+  <button class="btn btn-cyan" style="padding:6px 12px;font-size:15px;margin-bottom:10px;" onclick="recalcKaloriMinggu()">🔄 Hitung Ulang Kalori (7 Hari Minggu Ini)</button>
+  <div class="stitle amber">Karbohidrat</div>
+  <div class="nutrisi-item">
+    <div class="ni-header"><span class="ni-label" style="color:var(--amber)">🌾 Karbo</span><span class="ni-total" style="color:var(--amber)" id="ni-karb">${karbG||'—'}g</span></div>
+    <div class="two"><div class="nif"><label>Total (gram)</label><input type="number" step="1" placeholder="mis. 200" value="${karbG}" onchange="sv(${W},${d},'karb_g',this.value);upd();document.getElementById('ni-karb').textContent=(this.value||'—')+'g';autoKalori(${d});"/></div>
+    <div class="nif"><label>Sumber utama</label><input type="text" placeholder="mis. nasi, oat, ubi" value="${karbN}" onchange="sv(${W},${d},'karb_n',this.value)"/></div></div>
+  </div>
+  <div class="stitle amber">Protein</div>
+  <div class="nutrisi-item">
+    <div class="ni-header"><span class="ni-label" style="color:var(--lime)">🥩 Protein</span><span class="ni-total" style="color:var(--lime)" id="ni-prot">${protG||'—'}g</span></div>
+    <div class="two"><div class="nif"><label>Total (gram)</label><input type="number" step="1" placeholder="mis. 120" value="${protG}" onchange="sv(${W},${d},'prot_g',this.value);upd();document.getElementById('ni-prot').textContent=(this.value||'—')+'g';autoKalori(${d});"/></div>
+    <div class="nif"><label>Sumber utama</label><input type="text" placeholder="mis. ayam, telur, whey" value="${protN}" onchange="sv(${W},${d},'prot_n',this.value)"/></div></div>
+    <div style="font-size:15px;color:var(--muted);margin-top:6px;">Target: ~${Math.round(95.4*1.6)}–${Math.round(95.4*2.0)}g/hari</div>
+  </div>
+  <div class="stitle amber">Lemak Sehat</div>
+  <div class="nutrisi-item">
+    <div class="ni-header"><span class="ni-label" style="color:var(--cyan)">🥑 Lemak Sehat</span><span class="ni-total" style="color:var(--cyan)" id="ni-lem">${lemG||'—'}g</span></div>
+    <div class="two"><div class="nif"><label>Total (gram)</label><input type="number" step="1" placeholder="mis. 60" value="${lemG}" onchange="sv(${W},${d},'lem_g',this.value);upd();document.getElementById('ni-lem').textContent=(this.value||'—')+'g';autoKalori(${d});"/></div>
+    <div class="nif"><label>Sumber utama</label><input type="text" placeholder="mis. alpukat, omega-3, telur" value="${lemN}" onchange="sv(${W},${d},'lem_n',this.value)"/></div></div>
+  </div>
+  <div class="stitle amber">Vitamin &amp; Buah</div>
+  <div class="irow"><label>Buah / vitamin</label><input class="inp" type="text" placeholder="mis. pisang, jeruk, mangga, vit C" value="${vitN}" onchange="sv(${W},${d},'vit_n',this.value)"/></div>
+
+  <div class="stitle amber" style="margin-top:1rem;">Suplemen Reproduksi</div>
+  <label class="chk${maca?' ca':''}" id="ck-maca"><input type="checkbox" ${maca?'checked':''} onchange="sc(${d},'maca',this.checked,'ck-maca','a')"> Maca 500mg</label>
+  <label class="chk${larg?' ca':''}" id="ck-larg"><input type="checkbox" ${larg?'checked':''} onchange="sc(${d},'larg',this.checked,'ck-larg','a')"> L-Arginine 500mg</label>
+  <label class="chk${vitb?' ca':''}" id="ck-vitb"><input type="checkbox" ${vitb?'checked':''} onchange="sc(${d},'sup_vitb',this.checked,'ck-vitb','a')"> Vit B Kompleks</label>
+  <label class="chk${vitd3k2?' ca':''}" id="ck-vitd3k2"><input type="checkbox" ${vitd3k2?'checked':''} onchange="sc(${d},'sup_vitd3k2',this.checked,'ck-vitd3k2','a')"> Vit D3+K2</label>
+  <label class="chk${zinc?' ca':''}" id="ck-zinc"><input type="checkbox" ${zinc?'checked':''} onchange="sc(${d},'sup_zinc',this.checked,'ck-zinc','a')"> Zinc</label>
+
+  <div class="stitle amber" style="margin-top:1rem;">Suplemen Olahraga</div>
+  <label class="chk${whey?' ca':''}" id="ck-whey"><input type="checkbox" ${whey?'checked':''} onchange="sc(${d},'sup_whey',this.checked,'ck-whey','a')"> Whey Protein</label>
+  <label class="chk${creatine?' ca':''}" id="ck-creatine"><input type="checkbox" ${creatine?'checked':''} onchange="sc(${d},'sup_creatine',this.checked,'ck-creatine','a')"> Creatine</label>
+
+  <div class="stitle amber" style="margin-top:1rem;">Pola Makan</div>
+  <div class="irow"><label>Waktu makan terakhir</label><input class="inp isml ai" type="time" value="${tMakan}" onchange="sv(${W},${d},'t_makan',this.value)"/></div>
+  <label class="chk${gula?' ca':''}" id="ck-gula"><input type="checkbox" ${gula?'checked':''} onchange="sc(${d},'gula',this.checked,'ck-gula','a')"> Ada konsumsi gula / minuman manis</label>
+  <label class="chk${junk?' ca':''}" id="ck-junk"><input type="checkbox" ${junk?'checked':''} onchange="sc(${d},'junk',this.checked,'ck-junk','a')"> Ada konsumsi junk food / gorengan</label>`;
+}
+
+function addFoodItem(d){
+  const sel=document.getElementById('food-select');
+  const gramInp=document.getElementById('food-gram');
+  const idx=parseInt(sel.value);
+  const gram=parseFloat(gramInp.value);
+  if(!gram||gram<=0){showMicStatus?showMicStatus('⚠️ Isi dulu berat timbangannya ya.'):alert('Isi dulu berat timbangannya ya.');return;}
+  const food=FOOD_DB[idx];
+  let kPer100=food.k,pPer100=food.p,lPer100=food.l;
+  if(kPer100===null){
+    kPer100=parseFloat(document.getElementById('food-custom-k').value)||0;
+    pPer100=parseFloat(document.getElementById('food-custom-p').value)||0;
+    lPer100=parseFloat(document.getElementById('food-custom-l').value)||0;
+  }
+  const karb=Math.round((kPer100*gram/100)*10)/10;
+  const prot=Math.round((pPer100*gram/100)*10)/10;
+  const lem=Math.round((lPer100*gram/100)*10)/10;
+  const foodLog=JSON.parse(gv(W,d,'food_log','[]')||'[]');
+  foodLog.push({n:food.n,g:gram,karb,prot,lem});
+  sv(W,d,'food_log',JSON.stringify(foodLog));
+  recalcFromFoodLog(d);
+  gramInp.value='';
+  rnutrisi(d);
+}
+
+function removeFoodItem(d,idx){
+  const foodLog=JSON.parse(gv(W,d,'food_log','[]')||'[]');
+  foodLog.splice(idx,1);
+  sv(W,d,'food_log',JSON.stringify(foodLog));
+  recalcFromFoodLog(d);
+  rnutrisi(d);
+}
+
+function recalcFromFoodLog(d){
+  const foodLog=JSON.parse(gv(W,d,'food_log','[]')||'[]');
+  const totKarb=Math.round(foodLog.reduce((s,it)=>s+it.karb,0)*10)/10;
+  const totProt=Math.round(foodLog.reduce((s,it)=>s+it.prot,0)*10)/10;
+  const totLem=Math.round(foodLog.reduce((s,it)=>s+it.lem,0)*10)/10;
+  sv(W,d,'karb_g',totKarb);
+  sv(W,d,'prot_g',totProt);
+  sv(W,d,'lem_g',totLem);
+  autoKalori(d);
+}
+
+function recalcKaloriMinggu(){
+  let count=0;
+  for(let d=0;d<7;d++){
+    const karb=parseFloat(gv(W,d,'karb_g','0'))||0;
+    const prot=parseFloat(gv(W,d,'prot_g','0'))||0;
+    const lem=parseFloat(gv(W,d,'lem_g','0'))||0;
+    if(karb===0&&prot===0&&lem===0)continue;
+    const totalKal=Math.round(karb*4+prot*4+lem*9);
+    sv(W,d,'kal',totalKal);
+    count++;
+  }
+  rp();upd();
+  const m=document.getElementById('savemsg');
+  if(m){m.textContent=`✓ Kalori dihitung ulang untuk ${count} hari`;m.style.display='block';setTimeout(()=>{m.style.display='none';m.textContent='✓ Log tersimpan';},3000);}
+}
+
+function autoKalori(d){
+  const karb=parseFloat(gv(W,d,'karb_g','0'))||0;
+  const prot=parseFloat(gv(W,d,'prot_g','0'))||0;
+  const lem=parseFloat(gv(W,d,'lem_g','0'))||0;
+  if(karb===0&&prot===0&&lem===0)return;
+  const totalKal=Math.round(karb*4+prot*4+lem*9);
+  sv(W,d,'kal',totalKal);
+  const inp=document.getElementById('kal-input');
+  if(inp)inp.value=totalKal;
+  const auto=document.getElementById('kal-auto');
+  if(auto)auto.style.display='block';
+  upd();
+}
+
+function rolahraga(d){
+  const isR=isRestDay(W,d);
+  const durasi=gv(W,d,'durasi',''),intens=gv(W,d,'intens',''),rpe=parseInt(gv(W,d,'rpe','0'));
+  const cardioType=gv(W,d,'cardio_type',''),cardioAda=gv(W,d,'cardio_ada','false')==='true';
+  const bebanAda=gv(W,d,'beban_ada','false')==='true';
+  const upperSaved=(gv(W,d,'upper','')||'').split(',').filter(x=>x);
+  const lowerSaved=(gv(W,d,'lower','')||'').split(',').filter(x=>x);
+  const upperH=UPPER.map(m=>`<div class="mtag${upperSaved.includes(m)?' on':''}" onclick="toggleMuscle(${d},'upper','${m}',this)">${m}</div>`).join('');
+  const lowerH=LOWER.map(m=>`<div class="mtag${lowerSaved.includes(m)?' on-lower':''}" onclick="toggleMuscle(${d},'lower','${m}',this)">${m}</div>`).join('');
+  const cardioOptH=CARDIO_OPT.map(c=>`<option value="${c}"${cardioType===c?' selected':''}>${c}</option>`).join('');
+  const intensOptH=['','Ringan','Sedang','Berat'].map(x=>`<option${intens===x?' selected':''}>${x||'— pilih —'}</option>`).join('');
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:var(--cyan)">${dayNameFor(W,d)}</div>
+  ${isR?`<span class="pbadge" style="background:var(--cyan-glow);color:var(--cyan);border:1px solid var(--cyan)">Rest Day</span>`:`<span class="pbadge" style="background:var(--cyan-glow);color:var(--cyan);border:1px solid var(--cyan)">Sesi Latihan</span>`}
+  </div>
+  <div class="stitle cyan">Info Sesi</div>
+  <div class="three" style="margin-bottom:10px;">
+    <div class="ifield"><label>Durasi total (menit)</label><input class="ci" type="number" step="5" placeholder="mis. 45" value="${durasi}" onchange="sv(${W},${d},'durasi',this.value);upd();"/></div>
+    <div class="ifield"><label>Intensitas</label><select class="ci" onchange="sv(${W},${d},'intens',this.value)">${intensOptH}</select></div>
+    <div class="ifield"><label>RPE / Capek (1–5)</label><div class="stars" id="srpe" style="margin-top:4px;">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=rpe?' oc':''}" onclick="setS(${d},'rpe',${i},'srpe','oc')"></div>`).join('')}</div></div>
+  </div>
+  <div class="stitle cyan">Cardio</div>
+  <label class="chk${cardioAda?' cc':''}" id="ck-cardio"><input type="checkbox" ${cardioAda?'checked':''} onchange="sc(${d},'cardio_ada',this.checked,'ck-cardio','c')"> Sesi cardio dilakukan</label>
+  <div class="irow" style="margin-top:8px;"><label>Jenis cardio</label><select class="inp imd ci" onchange="sv(${W},${d},'cardio_type',this.value)"><option value="">— pilih —</option>${cardioOptH}</select></div>
+  <div class="stitle cyan" style="margin-top:.75rem;">Latihan Beban</div>
+  <label class="chk${bebanAda?' cc':''}" id="ck-beban"><input type="checkbox" ${bebanAda?'checked':''} onchange="sc(${d},'beban_ada',this.checked,'ck-beban','c')"> Sesi beban dilakukan</label>
+  <div class="ex-card" style="margin-top:10px;">
+    <div class="ex-title">Upper Body</div>
+    <div style="font-size:15px;color:var(--muted);margin-bottom:6px;">Tap otot yang dilatih:</div>
+    <div class="muscle-grid" id="upper-grid">${upperH}</div>
+  </div>
+  <div class="ex-card" style="border-left-color:var(--lime);">
+    <div class="ex-title" style="color:var(--lime);">Lower Body</div>
+    <div style="font-size:15px;color:var(--muted);margin-bottom:6px;">Tap gerakan yang dilakukan:</div>
+    <div class="muscle-grid" id="lower-grid">${lowerH}</div>
+  </div>`;
+}
+
+function rband(d){
+  const hr=gv(W,d,'hr',''),hrmax=gv(W,d,'hrmax',''),hrmin=gv(W,d,'hrmin',''),hrrest=gv(W,d,'hrrest','');
+  const spo2=gv(W,d,'spo2',''),steps=gv(W,d,'steps',''),dist=gv(W,d,'dist','');
+  const calburn=gv(W,d,'calburn',''),zona=gv(W,d,'zona','');
+  const hm=v=>{
+    const t=parseFloat(v);
+    if(isNaN(t)||v==='')return{j:'',m:'',dec:''};
+    const totalMin=Math.round(t*60);
+    return{j:Math.floor(totalMin/60),m:totalMin%60,dec:t.toFixed(2)+'j'};
+  };
+  const tbRaw=gv(W,d,'tidur_b',''),tlRaw=gv(W,d,'tidur_lelap',''),trRaw=gv(W,d,'tidur_ringan',''),tremRaw=gv(W,d,'tidur_rem','');
+  const tb_jm=hm(tbRaw),tl_jm=hm(tlRaw),tr_jm=hm(trRaw),trem_jm=hm(tremRaw);
+  const stres=gv(W,d,'stres_b','');
+  const zonaH=['','Fat Burn','Cardio','Peak'].map(z=>`<option${zona===z?' selected':''}>${z||'— pilih —'}</option>`).join('');
+  const latestSleep=findLatestSleepWD();
+  const sleepNotice=latestSleep
+    ?`<div class="sleep-info-bar"><span>📅 Data tidur terakhir di log: <strong style="color:var(--white);">${fmtD(latestSleep.dt)} ${latestSleep.dt.getFullYear()}</strong> (${latestSleep.val} jam)</span>${(latestSleep.w!==W||latestSleep.d!==D)?`<button type="button" class="btn-mini" onclick="jumpToLatestSleep()">Lihat Tgl Tidur Terakhir ↗</button>`:`<span style="color:var(--lime);font-weight:600;">✓ Aktif</span>`}</div>`
+    :`<div class="sleep-info-bar"><span>ℹ️ Belum ada data tidur tersimpan. Otomatis terisi dari aplikasi <strong>Health Sync</strong> (Google Drive) atau isi manual di bawah.</span></div>`;
+
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:var(--purple)">${dayNameFor(W,d)}</div>
+  <span class="pbadge" style="background:var(--purple-glow);color:var(--purple);border:1px solid var(--purple)">Redmi Watch 5 Active</span>
+  </div>
+  <div style="font-size:15px;color:var(--muted);margin-bottom:12px;background:var(--surface3);padding:8px 12px;border-radius:7px;">⌚ Sumber: Health Connect → Health Sync App → Google Drive Auto-Sync K12</div>
+  <div class="band-card"><div class="band-title">❤️ Detak Jantung</div>
+    <div class="band-grid">
+      <div class="ifield"><label>Rata-rata (bpm)</label><input type="number" step="1" placeholder="mis. 72" value="${hr}" onchange="sv(${W},${d},'hr',this.value);upd();"/></div>
+      <div class="ifield"><label>Resting HR (bpm)</label><input type="number" step="1" placeholder="mis. 58" value="${hrrest}" onchange="sv(${W},${d},'hrrest',this.value);"/></div>
+      <div class="ifield"><label>Max (bpm)</label><input type="number" step="1" placeholder="mis. 145" value="${hrmax}" onchange="sv(${W},${d},'hrmax',this.value);"/></div>
+      <div class="ifield"><label>Min (bpm)</label><input type="number" step="1" placeholder="mis. 55" value="${hrmin}" onchange="sv(${W},${d},'hrmin',this.value);"/></div>
+    </div>
+  </div>
+  <div class="band-card"><div class="band-title">🫁 SpO2 &amp; Stres</div>
+    <div class="band-grid">
+      <div class="ifield"><label>SpO2 rata-rata (%)</label><input type="number" step="0.1" placeholder="mis. 97.5" value="${spo2}" onchange="sv(${W},${d},'spo2',this.value);upd();"/></div>
+      <div class="ifield"><label>Level stres (Mi Watch)</label><input type="number" step="1" placeholder="mis. 35" value="${stres}" onchange="sv(${W},${d},'stres_b',this.value);"/></div>
+    </div>
+  </div>
+  <div class="band-card"><div class="band-title">🏃 Aktivitas &amp; Kalori</div>
+    <div class="band-grid">
+      <div class="ifield"><label>Jumlah langkah</label><input type="number" step="100" placeholder="mis. 8500" value="${steps}" onchange="sv(${W},${d},'steps',this.value);upd();"/></div>
+      <div class="ifield"><label>Jarak tempuh (km)</label><input type="number" step="0.1" placeholder="mis. 6.2" value="${dist}" onchange="sv(${W},${d},'dist',this.value);"/></div>
+      <div class="ifield"><label>Kalori terbakar (kkal)</label><input type="number" step="10" placeholder="mis. 420" value="${calburn}" onchange="sv(${W},${d},'calburn',this.value);upd();"/></div>
+      <div class="ifield"><label>Zona latihan dominan</label><select onchange="sv(${W},${d},'zona',this.value)">${zonaH}</select></div>
+    </div>
+  </div>
+  <div class="band-card"><div class="band-title"><span>😴 Kualitas Tidur</span><span style="font-size:12px;color:var(--muted2);font-weight:500;text-transform:none;">Auto-konversi menit → jam desimal</span></div>
+    ${sleepNotice}
+    <div class="band-grid">
+      <div class="ifield"><label><span>Total tidur</span>${tb_jm.dec?`<span class="dec-badge" id="dec-tb">${tb_jm.dec}</span>`:`<span class="dec-badge" id="dec-tb" style="display:none;"></span>`}</label><div style="display:flex;gap:5px;align-items:center;"><input type="number" step="1" min="0" placeholder="7" value="${tb_jm.j}" onchange="setSleepJM(${d},'tidur_b','tb-j','tb-m','dec-tb')" id="tb-j" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">j</span><input type="number" step="1" min="0" max="59" placeholder="30" value="${tb_jm.m}" onchange="setSleepJM(${d},'tidur_b','tb-j','tb-m','dec-tb')" id="tb-m" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">m</span></div></div>
+      <div class="ifield"><label><span>Tidur lelap</span>${tl_jm.dec?`<span class="dec-badge" id="dec-tl">${tl_jm.dec}</span>`:`<span class="dec-badge" id="dec-tl" style="display:none;"></span>`}</label><div style="display:flex;gap:5px;align-items:center;"><input type="number" step="1" min="0" placeholder="1" value="${tl_jm.j}" onchange="setSleepJM(${d},'tidur_lelap','tl-j','tl-m','dec-tl')" id="tl-j" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">j</span><input type="number" step="1" min="0" max="59" placeholder="30" value="${tl_jm.m}" onchange="setSleepJM(${d},'tidur_lelap','tl-j','tl-m','dec-tl')" id="tl-m" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">m</span></div></div>
+      <div class="ifield"><label><span>Tidur ringan</span>${tr_jm.dec?`<span class="dec-badge" id="dec-tr">${tr_jm.dec}</span>`:`<span class="dec-badge" id="dec-tr" style="display:none;"></span>`}</label><div style="display:flex;gap:5px;align-items:center;"><input type="number" step="1" min="0" placeholder="3" value="${tr_jm.j}" onchange="setSleepJM(${d},'tidur_ringan','tr-j','tr-m','dec-tr')" id="tr-j" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">j</span><input type="number" step="1" min="0" max="59" placeholder="30" value="${tr_jm.m}" onchange="setSleepJM(${d},'tidur_ringan','tr-j','tr-m','dec-tr')" id="tr-m" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">m</span></div></div>
+      <div class="ifield"><label><span>REM</span>${trem_jm.dec?`<span class="dec-badge" id="dec-trem">${trem_jm.dec}</span>`:`<span class="dec-badge" id="dec-trem" style="display:none;"></span>`}</label><div style="display:flex;gap:5px;align-items:center;"><input type="number" step="1" min="0" placeholder="1" value="${trem_jm.j}" onchange="setSleepJM(${d},'tidur_rem','trem-j','trem-m','dec-trem')" id="trem-j" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">j</span><input type="number" step="1" min="0" max="59" placeholder="30" value="${trem_jm.m}" onchange="setSleepJM(${d},'tidur_rem','trem-j','trem-m','dec-trem')" id="trem-m" style="width:100%;"/><span style="font-size:15px;color:var(--muted);">m</span></div></div>
+    </div>
+  </div>`;
+}
+
+function setSleepJM(d,field,idJam,idMenit,idDec){
+  const j=parseFloat(document.getElementById(idJam).value)||0;
+  const m=parseFloat(document.getElementById(idMenit).value)||0;
+  const decimal=(j+m/60).toFixed(2);
+  sv(W,d,field,decimal);
+  const badge=idDec?document.getElementById(idDec):null;
+  if(badge){badge.textContent=decimal+'j';badge.style.display='inline-block';}
+  upd();
+}
+
+function rharian(d){
+  const air=gv(W,d,'air','');
+  const mood=parseInt(gv(W,d,'mood','0')),stres=parseInt(gv(W,d,'stres_h','0')),diet=gv(W,d,'diet','');
+  document.getElementById('panel').innerHTML=`
+  <div class="ph"><div class="pday" style="color:var(--muted2)">${dayNameFor(W,d)}</div>
+  <span class="pbadge" style="background:rgba(255,255,255,.05);color:var(--muted2);border:1px solid var(--surface3)">Catatan Harian</span>
+  </div>
+  <div class="stitle muted">Hidrasi</div>
+  <div class="irow"><label>Air putih (liter)</label><input class="inp isml" type="number" step="0.1" placeholder="mis. 2.5" value="${air}" onchange="sv(${W},${d},'air',this.value);upd();"/></div>
+  <div class="stitle muted" style="margin-top:1rem;">Mood &amp; Stres</div>
+  <div class="fblock"><label>Mood hari ini (1 = buruk · 5 = sangat baik)</label><div class="stars" id="smd">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=mood?' ol':''}" onclick="setS(${d},'mood',${i},'smd','ol')"></div>`).join('')}</div></div>
+  <div class="fblock" style="margin-top:8px;"><label>Level stres (1 = rendah · 5 = tinggi)</label><div class="stars" id="sst">${[1,2,3,4,5].map(i=>`<div class="star w16${i<=stres?' oy':''}" onclick="setS(${d},'stres_h',${i},'sst','oy')"></div>`).join('')}</div></div>
+  <div class="stitle muted" style="margin-top:1rem;">Catatan Diet</div>
+  <textarea class="notes" style="margin-bottom:0;" rows="3" placeholder="Ringkasan makanan hari ini..." onchange="sv(${W},${d},'diet',this.value)">${diet}</textarea>`;
+}
+
+function setS(day,field,val,cid,cls){
+  sv(W,day,field,val);
+  const c=document.getElementById(cid);if(!c)return;
+  c.querySelectorAll('.star').forEach((s,i)=>{const w=s.classList.contains('w13')?'w13':'w16';s.className=`star ${w}`+(i<val?' '+cls:'');});
+  upd();
+}
+function sc(day,field,val,lblId,color){sv(W,day,field,val);const lbl=document.getElementById(lblId);if(lbl)lbl.className='chk'+(val?' c'+color:'');upd();}
+function setTreat(day,field,val,stepId){sv(W,day,field,val);const el=document.getElementById(stepId);if(el)el.className='tstep'+(val?' done':'');upd();}
+function toggleMuscle(day,group,name,el){
+  const saved=(gv(W,day,group,'')||'').split(',').filter(x=>x);
+  const idx=saved.indexOf(name);if(idx>-1)saved.splice(idx,1);else saved.push(name);
+  sv(W,day,group,saved.join(','));
+  el.className='mtag'+(saved.includes(name)?(group==='upper'?' on':' on-lower'):'');
+  upd();
+}
+
+function upd(){
+  let pumpCount=0;
+  let sesiC=0,durTotal=0,cardioC=0,bebanC=0;
+  let eArr=[],mwArr=[],libArr=[],sensArr=[],kalArr=[],protArr=[],karboArr=[],lemArr=[];
+  let hrArr=[],spo2Arr=[],tidurArr=[],stepsTotal=0,calburnTotal=0,moodArr=[],stresArr=[],airArr=[];
+  let terisiCount=0;
+  let bbL='—',fatL='—',muscL='—',visL='—';
+  for(let d=0;d<7;d++){
+    if(gv(W,d,'pump_ada','false')==='true')pumpCount++;
+    const sn=parseInt(gv(W,d,'sensasi','0'));if(sn>0)sensArr.push(sn);
+    const dur=parseInt(gv(W,d,'durasi','0'));if(dur>0){sesiC++;durTotal+=dur;}
+    if(gv(W,d,'cardio_ada','false')==='true')cardioC++;
+    if(gv(W,d,'beban_ada','false')==='true')bebanC++;
+    const e=parseInt(gv(W,d,'energi','0'));if(e>0)eArr.push(e);
+    const mw=parseInt(gv(W,d,'mw','0'));if(mw>0)mwArr.push(mw);
+    const lb=parseInt(gv(W,d,'libido','0'));if(lb>0)libArr.push(lb);
+    const air=parseFloat(gv(W,d,'air','0'));if(air>0){airArr.push(air);terisiCount++;}
+    const kal=parseInt(gv(W,d,'kal','0'));if(kal>0)kalArr.push(kal);
+    const pg=parseInt(gv(W,d,'prot_g','0'));if(pg>0)protArr.push(pg);
+    const kk=parseInt(gv(W,d,'karb_g','0'));if(kk>0)karboArr.push(kk);
+    const lg=parseInt(gv(W,d,'lem_g','0'));if(lg>0)lemArr.push(lg);
+    const hr=parseInt(gv(W,d,'hr','0'));if(hr>0)hrArr.push(hr);
+    const s2=parseFloat(gv(W,d,'spo2','0'));if(s2>0)spo2Arr.push(s2);
+    const td=parseFloat(gv(W,d,'tidur_b','0'));if(td>0)tidurArr.push(td);
+    const st=parseInt(gv(W,d,'steps','0'));if(st>0)stepsTotal+=st;
+    const cb=parseInt(gv(W,d,'calburn','0'));if(cb>0)calburnTotal+=cb;
+    const md=parseInt(gv(W,d,'mood','0'));if(md>0)moodArr.push(md);
+    const sh=parseInt(gv(W,d,'stres_h','0'));if(sh>0)stresArr.push(sh);
+    const bb=gv(W,d,'bb','');if(bb)bbL=parseFloat(bb).toFixed(2);
+    const fat=gv(W,d,'fat','');if(fat)fatL=parseFloat(fat).toFixed(1);
+    const musc=gv(W,d,'muscle','');if(musc)muscL=parseFloat(musc).toFixed(2);
+    const vis=gv(W,d,'visceral','');if(vis)visL=vis;
+  }
+  const avg=arr=>arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1):'—';
+
+  document.getElementById('s-energi').innerHTML=`${avg(eArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-bb').innerHTML=`${bbL}<span class="sunit">kg</span>`;
+  document.getElementById('s-fat').innerHTML=`${fatL}<span class="sunit">%</span>`;
+  document.getElementById('s-muscle').innerHTML=`${muscL}<span class="sunit">kg</span>`;
+  document.getElementById('s-mw').innerHTML=`${avg(mwArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-lib').innerHTML=`${avg(libArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-pump').innerHTML=`${pumpCount}<span class="sunit">x</span>`;
+  document.getElementById('s-sens').innerHTML=`${avg(sensArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-kal').innerHTML=`${avg(kalArr)}<span class="sunit">kkal</span>`;
+  document.getElementById('s-prot').innerHTML=`${avg(protArr)}<span class="sunit">g</span>`;
+  document.getElementById('s-karbo').innerHTML=`${avg(karboArr)}<span class="sunit">g</span>`;
+  document.getElementById('s-lfood').innerHTML=`${avg(lemArr)}<span class="sunit">g</span>`;
+  document.getElementById('s-sesi').innerHTML=`${sesiC}<span class="sunit">x</span>`;
+  document.getElementById('s-durasi').innerHTML=`${durTotal}<span class="sunit">mnt</span>`;
+  document.getElementById('s-cardio').innerHTML=`${cardioC}<span class="sunit">x</span>`;
+  document.getElementById('s-beban').innerHTML=`${bebanC}<span class="sunit">x</span>`;
+  document.getElementById('s-hr').innerHTML=`${avg(hrArr)}<span class="sunit">bpm</span>`;
+  document.getElementById('s-spo2').innerHTML=`${avg(spo2Arr)}<span class="sunit">%</span>`;
+  document.getElementById('s-steps').innerHTML=`${stepsTotal>0?(stepsTotal/1000).toFixed(1):'—'}<span class="sunit">k</span>`;
+  document.getElementById('s-tidur').innerHTML=`${tidurArr.length?(tidurArr.reduce((a,b)=>a+b,0)/tidurArr.length).toFixed(2):'—'}<span class="sunit">jam</span>`;
+  document.getElementById('s-air').innerHTML=`${avg(airArr)}<span class="sunit">L</span>`;
+  document.getElementById('s-mood').innerHTML=`${avg(moodArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-stres').innerHTML=`${avg(stresArr)}<span class="sunit">/5</span>`;
+  document.getElementById('s-terisi').innerHTML=`${terisiCount}<span class="sunit">/7</span>`;
+  document.getElementById('notes').value=localStorage.getItem(nk(W))||'';
+}
+
+function save(){
+  localStorage.setItem(nk(W),document.getElementById('notes').value);
+  const m=document.getElementById('savemsg');m.style.display='block';
+  setTimeout(()=>m.style.display='none',2500);
+}
+
+function analisis(){
+  const wl=WEEKS[W].l+' ('+WEEKS[W].r+')';
+  const notes=localStorage.getItem(nk(W))||'-';
+  const blP=gb('panjang')||'-',blD2=gb('diameter')||'-';
+  const bl22P=gb('panjang_2022')||'-',bl22L=gb('lingkar_2022')||'-',bl22D=gb('diameter_2022')||'-';
+  const beratIdeal=gb('berat_ideal')||'-';
+  let lines=[`[LOG v11] Analisis Komprehensif — ${wl}\n`];
+  lines.push(`BASELINE FISIK: BB 95.40kg|Berat Ideal ${beratIdeal}kg|IMT 31.5|Kekar|Lemak 32.6%|Otot 60.97kg|Air 48%|Visceral 15|Protein 15.8%|BMR 1752kkal|Tulang 3.27kg`);
+  lines.push(`BASELINE REPRODUKSI: Panjang ${blP}cm | Diameter ${blD2}cm`);
+  lines.push(`BASELINE PEMBANDING 2022 (Puncak): Panjang ${bl22P}cm | Lingkar ${bl22L}cm | Diameter ${bl22D}cm\n`);
+  for(let d=0;d<7;d++){
+    const en=gv(W,d,'energi','0'),ti=gv(W,d,'tidur','0');
+    const bb=gv(W,d,'bb','')||'-',fat=gv(W,d,'fat','')||'-',musc=gv(W,d,'muscle','')||'-',vis=gv(W,d,'visceral','')||'-';
+    const targetBB=gv(W,d,'target_bb','')||'-';
+    const usiaTubuh=gv(W,d,'usia_tubuh','')||'-';
+    const mw=gv(W,d,'mw','0'),lib=gv(W,d,'libido','0'),perf=gv(W,d,'perf','0'),gai=gv(W,d,'gairah','0'),ksb=gv(W,d,'kesuburan','0');
+    const edg=gv(W,d,'edging','false')==='true'?'✓':'✗',ej=gv(W,d,'ejakulasi','false')==='true'?'ya':'tidak';
+    const sensasi=gv(W,d,'sensasi','0');
+    const tA=gv(W,d,'t_air','false')==='true'?'✓':'✗',tJ=gv(W,d,'t_jel','false')==='true'?'✓':'✗',tV=gv(W,d,'t_vak','false')==='true'?'✓':'✗';
+    const hP=gv(W,d,'h_panjang','')||'-',hD=gv(W,d,'h_diameter','')||'-';
+    const pumpAda=gv(W,d,'pump_ada','false')==='true'?'✓':'✗';
+    const pumpTipe=gv(W,d,'pump_tipe','')||'-';
+    const pumpDur=gv(W,d,'pump_dur','')||'-',pumpSesi=gv(W,d,'pump_sesi','')||'-';
+    const pumpCat=gv(W,d,'pump_catatan','')||'-';
+    const jeda=gv(W,d,'jeda_jam','')||'-',ringLvl=gv(W,d,'ring_level','')||'-',pcSets=gv(W,d,'pc_sets','')||'-',edgSkala=gv(W,d,'edging_skala','0');
+    const spTipe=gv(W,d,'sp_tipe','')||'-',spVol=gv(W,d,'sp_vol','')||'-',spKons=gv(W,d,'sp_kons','')||'-',spMotil=gv(W,d,'sp_motil','')||'-',spMorf=gv(W,d,'sp_morf','')||'-',spCat=gv(W,d,'sp_catatan','')||'-';
+    const kal=gv(W,d,'kal','')||'-',karbG=gv(W,d,'karb_g','')||'-',karbN=gv(W,d,'karb_n','')||'-';
+    const protG=gv(W,d,'prot_g','')||'-',protN=gv(W,d,'prot_n','')||'-';
+    const lemG=gv(W,d,'lem_g','')||'-',lemN=gv(W,d,'lem_n','')||'-';
+    const vitN=gv(W,d,'vit_n','')||'-';
+    const maca=gv(W,d,'maca','false')==='true'?'✓':'✗';
+    const larg=gv(W,d,'larg','false')==='true'?'✓':'✗';
+    const vitb=gv(W,d,'sup_vitb','false')==='true'?'✓':'✗';
+    const vitd3k2=gv(W,d,'sup_vitd3k2','false')==='true'?'✓':'✗';
+    const zinc=gv(W,d,'sup_zinc','false')==='true'?'✓':'✗';
+    const whey=gv(W,d,'sup_whey','false')==='true'?'✓':'✗';
+    const creatine=gv(W,d,'sup_creatine','false')==='true'?'✓':'✗';
+    const dur=gv(W,d,'durasi','')||'-',intens=gv(W,d,'intens','')||'-',rpe=gv(W,d,'rpe','0');
+    const cardio=gv(W,d,'cardio_type','')||'-';
+    const upper=gv(W,d,'upper','')||'-',lower=gv(W,d,'lower','')||'-';
+    const hr=gv(W,d,'hr','')||'-',hrr=gv(W,d,'hrrest','')||'-';
+    const spo2=gv(W,d,'spo2','')||'-',steps=gv(W,d,'steps','')||'-';
+    const dist=gv(W,d,'dist','')||'-',calburn=gv(W,d,'calburn','')||'-',zona=gv(W,d,'zona','')||'-';
+    const tidurB=gv(W,d,'tidur_b','')||'-',tidurL=gv(W,d,'tidur_lelap','')||'-',tidurR=gv(W,d,'tidur_ringan','')||'-',tidurRem=gv(W,d,'tidur_rem','')||'-';
+    const air=gv(W,d,'air','')||'-';
+    const mood=gv(W,d,'mood','0'),stres=gv(W,d,'stres_h','0');
+    lines.push(`\n${dayNameFor(W,d)} (${fmtD(dateFromWD(W,d))}):`);
+    lines.push(` FISIK: energi ${en}/5|tidur ${ti}j|BB:${bb}kg|target:${targetBB}kg|lemak:${fat}%|otot:${musc}kg|visceral:${vis}|usia tubuh:${usiaTubuh}th`);
+    lines.push(` REPRO: MW:${mw}/5|libido:${lib}/5|treat[air:${tA}|jel:${tJ}|vak:${tV}]|ukur[P:${hP}cm|D:${hD}cm]|perf:${perf}/5|gairah:${gai}/5|edging:${edg}|sensasi:${sensasi}/5|kesuburan:${ksb}/5|ejakulasi:${ej}`);
+    lines.push(` TAHAP2: jeda:${jeda}j|level_ring:${ringLvl}|set_PC:${pcSets}|skala_ereksi_tanpa_ring:${edgSkala}/10`);
+    lines.push(` TES_SPERMA: jenis:${spTipe}|volume:${spVol}mL|hasil_konsentrasi:${spKons}|motilitas:${spMotil}%|morfologi:${spMorf}%|catatan:${spCat}`);
+    lines.push(` PUMP: sesi:${pumpAda}|tipe:${pumpTipe}|jumlah:${pumpSesi}x|durasi:${pumpDur}mnt|catatan:${pumpCat}`);
+    lines.push(` NUTRISI: kalori:${kal}kkal|karbo:${karbG}g(${karbN})|protein:${protG}g(${protN})|lemak:${lemG}g(${lemN})|vitamin:${vitN}`);
+    lines.push(` SUPLEMEN REPRODUKSI: maca:${maca}|L-Arg:${larg}|VitB:${vitb}|VitD3K2:${vitd3k2}|Zinc:${zinc}`);
+    lines.push(` SUPLEMEN OLAHRAGA: whey:${whey}|creatine:${creatine}`);
+    lines.push(` OLAHRAGA: durasi:${dur}mnt|intens:${intens}|RPE:${rpe}/5|cardio:${cardio}|upper:[${upper}]|lower:[${lower}]`);
+    lines.push(` MI WATCH: HR:${hr}bpm(rest:${hrr})|SpO2:${spo2}%|langkah:${steps}|jarak:${dist}km|kalTerbakar:${calburn}kkal|zona:${zona}|tidur:${tidurB}j(lelap:${tidurL}j|ringan:${tidurR}j|REM:${tidurRem}j)`);
+    lines.push(` HARIAN: air:${air}L|mood:${mood}/5|stres:${stres}/5`);
+  }
+  lines.push(`\nCatatan: ${notes}`);
+  lines.push(`\nAnalisis komprehensif semua tab. Bandingkan hasil ukur dengan baseline (termasuk berat ideal). Saran spesifik minggu depan.`);
+  const teks=lines.join('\n');
+  if(typeof sendPrompt==='function'){
+    sendPrompt(teks);
+  }else{
+    const showCopyMsg=(ok)=>{
+      const m=document.getElementById('savemsg');
+      if(m){
+        m.textContent=ok?'✅ Data disalin! Paste ke chat Vina ya, sayang.':'⚠️ Gagal menyalin otomatis, silakan copy manual dari kotak yang muncul.';
+        m.style.display='block';
+        setTimeout(()=>{m.style.display='none';m.textContent='✓ Log tersimpan';},3500);
+      }else{
+        alert(ok?'Data disalin! Paste ke chat Vina ya, sayang.':'Gagal menyalin otomatis, silakan copy manual dari kotak yang muncul.');
+      }
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(teks).then(()=>showCopyMsg(true)).catch(()=>{prompt('Salin teks berikut, lalu paste ke chat Vina:',teks);showCopyMsg(false);});
+    }else{
+      prompt('Salin teks berikut, lalu paste ke chat Vina:',teks);
+      showCopyMsg(false);
+    }
+  }
+}
+
+function exportData(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key.startsWith('pk_'))data[key]=localStorage.getItem(key);
+  }
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='paviliun_kasih_backup_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  const m=document.getElementById('savemsg');
+  if(m){m.textContent='✓ Data berhasil di-export';m.style.display='block';setTimeout(()=>{m.style.display='none';m.textContent='✓ Log tersimpan';},3000);}
+}
+
+function importData(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      let count=0;
+      Object.keys(data).forEach(key=>{
+        if(key.startsWith('pk_')){localStorage.setItem(key,data[key]);count++;}
+      });
+      alert(`✓ Berhasil import ${count} data. Halaman akan dimuat ulang.`);
+      location.reload();
+    }catch(err){
+      alert('⚠️ Gagal membaca file. Pastikan file JSON hasil Export dari dashboard ini.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function reset(){
+  if(!confirm('Reset semua data minggu ini, mbur sayang?'))return;
+  const fields=['energi','tidur','bb','target_bb','tipe','imt','fat','water','protein_scale','bmr','visceral','muscle','bone','usia_tubuh','mw','libido','perf','gairah','kesuburan','edging','sensasi','ejakulasi','t_air','t_jel','t_vak','h_panjang','h_diameter','pump_ada','pump_tipe','pump_dur','pump_sesi','pump_catatan','jeda_jam','ring_level','pc_sets','edging_skala','sp_tipe','sp_vol','sp_kons','sp_motil','sp_morf','sp_catatan','kal','karb_g','karb_n','prot_g','prot_n','lem_g','lem_n','vit_n','gula','junk','t_makan','maca','larg','sup_vitb','sup_vitd3k2','sup_zinc','sup_whey','sup_creatine','durasi','intens','rpe','cardio_ada','cardio_type','beban_ada','upper','lower','hr','hrmax','hrmin','hrrest','spo2','stres_b','steps','dist','calburn','zona','tidur_b','tidur_lelap','tidur_ringan','tidur_rem','air','mood','stres_h','diet'];
+  for(let d=0;d<7;d++)fields.forEach(f=>localStorage.removeItem(sk(W,d,f)));
+  localStorage.removeItem(nk(W));
+  document.getElementById('notes').value='';
+  rp();upd();
+}
+
+updateDateLabel();
+buildDtabs();rp();upd();
+updateAutoLiveButtonUI();
+if(autoLiveEnabled){
+  syncFromK12API(true);
+  startAutoLiveLoop();
+}
+
+// ===== Voice input (Field Dictation) =====
+let lastNumInput=null;
+document.addEventListener('focusin',e=>{
+  const t=e.target;
+  if(t&&t.tagName==='INPUT'&&(t.type==='number'||t.type==='text')||t.tagName==='TEXTAREA'){
+    if(lastNumInput)lastNumInput.classList.remove('mic-focus');
+    lastNumInput=t;
+    lastNumInput.classList.add('mic-focus');
+  }
+});
+
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognizer=null,isListening=false,micKeepOn=false,micRestartTimer=null;
+if(SpeechRec){
+  recognizer=new SpeechRec();
+  recognizer.lang='id-ID';
+  recognizer.continuous=true;
+  recognizer.interimResults=false;
+  recognizer.maxAlternatives=1;
+  recognizer.onresult=(e)=>{
+    const transcript=e.results[e.results.length-1][0].transcript;
+    handleVoiceNumber(transcript);
+  };
+  recognizer.onerror=(e)=>{
+    if(e.error==='no-speech'||e.error==='aborted'){return;}
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+      micKeepOn=false;stopListeningUI();
+      showMicStatus('⚠️ Izin mic ditolak, aktifkan dulu di setting browser ya.');
+      return;
+    }
+    showMicStatus('⚠️ Ada gangguan mic, mencoba nyambung ulang...');
+  };
+  recognizer.onend=()=>{
+    if(micKeepOn){
+      clearTimeout(micRestartTimer);
+      micRestartTimer=setTimeout(()=>{
+        if(micKeepOn){try{recognizer.start();}catch(err){}}
+      },300);
+    }else{
+      stopListeningUI();
+    }
+  };
+}
+
+function toggleMic(){
+  if(susiSessionActive){
+    showMicStatus('ℹ️ Matikan dulu sesi Panggil Susi sebelum memakai dikte angka.');
+    return;
+  }
+  if(SEC==='repro'){
+    showMicStatus('🔒 Mic dimatikan di tab Reproduksi demi privasi. Isi manual ya, sayang.');
+    return;
+  }
+  if(!SpeechRec){
+    showMicStatus('⚠️ Browser ini belum dukung voice input. Coba pakai Chrome ya.');
+    return;
+  }
+  if(!lastNumInput){
+    showMicStatus('👉 Tap dulu kotak angka/teks yang mau diisi, baru klik mic.');
+    return;
+  }
+  if(isListening){
+    micKeepOn=false;
+    clearTimeout(micRestartTimer);
+    recognizer.stop();
+    return;
+  }
+  micKeepOn=true;
+  isListening=true;
+  document.getElementById('micBtn').classList.add('listening');
+  showMicStatus('🎙️ Mic standby terus... ngomong kapan aja, tap lagi buat matiin.');
+  try{recognizer.start();}catch(err){}
+}
+
+function stopListeningUI(){
+  isListening=false;
+  micKeepOn=false;
+  clearTimeout(micRestartTimer);
+  const btn=document.getElementById('micBtn');
+  if(btn)btn.classList.remove('listening');
+}
+
+function showMicStatus(msg,holdMs=4200){
+  const el=document.getElementById('micStatus');
+  if(!el)return;
+  el.textContent=msg;
+  el.style.display='block';
+  clearTimeout(window._micStatusTimer);
+  if(holdMs>0){
+    window._micStatusTimer=setTimeout(()=>{el.style.display='none';},holdMs);
+  }
+}
+
+let lastTranscriptText='',lastTranscriptTime=0;
+function handleVoiceNumber(transcript){
+  if(!lastNumInput){
+    showMicStatus('👉 Tap dulu kotaknya ya.');
+    return;
+  }
+  const now=Date.now();
+  const isDuplicate=(transcript.trim().toLowerCase()===lastTranscriptText.toLowerCase())&&(now-lastTranscriptTime<4000);
+  lastTranscriptText=transcript.trim();
+  lastTranscriptTime=now;
+  if(isDuplicate){
+    showMicStatus('🔁 Diabaikan (sama kayak barusan).');
+    return;
+  }
+  if(lastNumInput.tagName==='INPUT'&&lastNumInput.type==='number'){
+    const num=parseSpokenNumber(transcript);
+    if(num===null){
+      showMicStatus(`❓ Gak nangkep angka dari: "${transcript}"`);
+      return;
+    }
+    lastNumInput.value=num;
+    lastNumInput.dispatchEvent(new Event('change',{bubbles:true}));
+    showMicStatus(`✅ Terisi: ${num}`);
+  }else{
+    const clean=transcript.trim();
+    const capitalized=clean.charAt(0).toUpperCase()+clean.slice(1);
+    lastNumInput.value=capitalized;
+    lastNumInput.dispatchEvent(new Event('change',{bubbles:true}));
+    showMicStatus(`✅ Terisi: "${clean}"`);
+  }
+}
+
+function parseSpokenNumber(text){
+  let t=text.toLowerCase().trim();
+  t=t.replace(/koma/g,'.').replace(/,/g,'.');
+  const directMatch=t.match(/-?\d+(\.\d+)?/);
+  if(directMatch)return parseFloat(directMatch[0]);
+  const WORDS={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,
+    'sebelas':11,'belas':10,'puluh':10,'ratus':100,'ribu':1000};
+  const parts=t.split(/\s+/).filter(Boolean);
+  if(parts.length===0)return null;
+  let total=0,current=0;
+  for(const w of parts){
+    if(w in WORDS){
+      const val=WORDS[w];
+      if(val===10&&current>0&&parts[parts.indexOf(w)-1]!=='se'){
+        current=current*10;
+      }else if(val>=100){
+        current=(current||1)*val;
+        total+=current;current=0;
+      }else{
+        current+=val;
+      }
+    }
+  }
+  total+=current;
+  return total>0?total:null;
+}
+
+// === SUSI VOICE AGENT MODULE (FULL-DASHBOARD TELEMETRY & TAILSCALE-AWARE) ===
+const SUSI_ANCHOR = new Date(2026, 5, 29);
+let susiSessionActive = false;
+let susiListening = false;
+let susiIsSpeaking = false;
+let susiProcessing = false;
+let susiRecognition = null;
+let susiDebounceTimer = null;
+let susiSpeechWatchdog = null;
+let susiPendingTranscript = '';
+let susiLastHandledText = '';
+let susiLastHandledTime = 0;
+let susiAudioUnlocked = false;
+const isMobileBrowser = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// Membuka kunci Web Speech TTS di Chrome Android tepat saat tombol ditekan
+function unlockAndroidSpeech() {
+  if (susiAudioUnlocked || !('speechSynthesis' in window)) return;
+  try {
+    const silent = new SpeechSynthesisUtterance('');
+    silent.volume = 0;
+    window.speechSynthesis.speak(silent);
+    susiAudioUnlocked = true;
+  } catch (e) {}
+}
+
+function getTodayCoord() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((today - SUSI_ANCHOR) / (1000 * 60 * 60 * 24));
+  const w = Math.max(0, Math.floor(diffDays / 7));
+  const d = ((diffDays % 7) + 7) % 7;
+  return { w, d };
+}
+
+// Mengambil nilai field dengan prioritas: tanggal aktif di layar -> hari ini -> catatan terakhir yang tersedia di seluruh kalender
+function getSusiFieldSmart(field) {
+  const activeVal = localStorage.getItem(`pk_w${W}_d${D}_${field}`);
+  if (activeVal !== null && activeVal !== '' && activeVal !== 'false' && activeVal !== '0') {
+    const dt = dateFromWD(W, D);
+    return { val: activeVal, dateStr: `${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`, isFallback: false };
+  }
+  const { w: tw, d: td } = getTodayCoord();
+  const todayVal = localStorage.getItem(`pk_w${tw}_d${td}_${field}`);
+  if (todayVal !== null && todayVal !== '' && todayVal !== 'false' && todayVal !== '0') {
+    const dt = dateFromWD(tw, td);
+    return { val: todayVal, dateStr: `${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`, isFallback: false };
+  }
+  for (let w = WEEK_COUNT - 1; w >= 0; w--) {
+    for (let d = 6; d >= 0; d--) {
+      const v = localStorage.getItem(`pk_w${w}_d${d}_${field}`);
+      if (v !== null && v !== '' && v !== 'false' && v !== '0') {
+        const dt = dateFromWD(w, d);
+        return { val: v, dateStr: `${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`, isFallback: true };
+      }
+    }
+  }
+  return { val: null, dateStr: null, isFallback: false };
+}
+
+function getSusiTelemetry() {
+  const { w, d } = getTodayCoord();
+  const pick = (f) => getSusiFieldSmart(f).val;
+  return {
+    w, d,
+    activeW: W,
+    activeD: D,
+    bb: pick('bb'),
+    imt: pick('imt'),
+    fat: pick('fat'),
+    water: pick('water'),
+    protein_scale: pick('protein_scale'),
+    bmr: pick('bmr'),
+    visceral: pick('visceral'),
+    muscle: pick('muscle'),
+    bone: pick('bone'),
+    usia_tubuh: pick('usia_tubuh'),
+    energi: pick('energi'),
+    hr: pick('hr'),
+    hrrest: pick('hrrest'),
+    hrmax: pick('hrmax'),
+    hrmin: pick('hrmin'),
+    spo2: pick('spo2'),
+    stres_b: pick('stres_b'),
+    steps: pick('steps'),
+    dist: pick('dist'),
+    calburn: pick('calburn'),
+    tidur: pick('tidur_b'),
+    tidur_lelap: pick('tidur_lelap'),
+    tidur_ringan: pick('tidur_ringan'),
+    tidur_rem: pick('tidur_rem'),
+    kal: pick('kal'),
+    prot_g: pick('prot_g'),
+    karb_g: pick('karb_g'),
+    lem_g: pick('lem_g'),
+    durasi: pick('durasi'),
+    cardio_type: pick('cardio_type'),
+    air: pick('air'),
+    mood: pick('mood'),
+    stres_h: pick('stres_h'),
+    mw: pick('mw'),
+    libido: pick('libido'),
+    perf: pick('perf'),
+    sensasi: pick('sensasi'),
+    kesuburan: pick('kesuburan'),
+    h_panjang: pick('h_panjang'),
+    h_diameter: pick('h_diameter')
+  };
+}
+
+// Menyusun seluruh snapshot data dari layar HTML & riwayat localStorage untuk konteks penuh Susi
+function buildFullHealthContextForSusi(maxRecentDays = 21) {
+  const groupedByDate = {};
+  const baselines = {};
+  const weeklyNotes = {};
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith('pk_')) continue;
+    const val = localStorage.getItem(key);
+    if (val === null || val === '') continue;
+
+    if (key.startsWith('pk_bl_')) {
+      baselines[key.replace('pk_bl_', '')] = val;
+      continue;
+    }
+
+    const noteMatch = key.match(/^pk_w(\d+)_notes$/);
+    if (noteMatch) {
+      weeklyNotes[`Minggu_${Number(noteMatch[1]) + 1}`] = val;
+      continue;
+    }
+
+    const dayMatch = key.match(/^pk_w(\d+)_d(\d+)_(.+)$/);
+    if (dayMatch) {
+      const wIdx = Number(dayMatch[1]);
+      const dIdx = Number(dayMatch[2]);
+      const field = dayMatch[3];
+      const dt = dateFromWD(wIdx, dIdx);
+      const iso = toLocalIsoDate(dt);
+
+      if (!groupedByDate[iso]) {
+        groupedByDate[iso] = {
+          tanggal: iso,
+          hari: DAYF_REAL[dt.getDay()],
+          minggu_ke: wIdx + 1,
+          metrik: {}
+        };
+      }
+      groupedByDate[iso].metrik[field] = val;
+    }
+  }
+
+  const activeDt = dateFromWD(W, D);
+  const activeIso = toLocalIsoDate(activeDt);
+  const sortedDates = Object.keys(groupedByDate).sort();
+  const recentDates = sortedDates.slice(-maxRecentDays);
+  const riwayatTerbaru = recentDates.map(tgl => groupedByDate[tgl]);
+
+  return JSON.stringify({
+    tanggal_aktif_di_layar: `${DAYF_REAL[activeDt.getDay()]}, ${activeDt.getDate()} ${MONTHS_FULL[activeDt.getMonth()]} ${activeDt.getFullYear()} (${activeIso})`,
+    data_hari_aktif_di_layar: groupedByDate[activeIso] || null,
+    total_hari_tercatat_di_log: sortedDates.length,
+    baseline_awal: baselines,
+    catatan_mingguan: weeklyNotes,
+    riwayat_harian_terbaru: riwayatTerbaru
+  });
+}
+
+function updateSusiBtnUI() {
+  const btn = document.getElementById('btnSusiVoice');
+  if (!btn) return;
+  if (!susiSessionActive) {
+    btn.innerText = '🎙️ Panggil Susi';
+    btn.style.background = '#0ea5e9';
+  } else if (susiIsSpeaking) {
+    btn.innerText = '🔊 Susi Bicara...';
+    btn.style.background = '#8b5cf6';
+  } else if (susiProcessing) {
+    btn.innerText = '⏳ Menganalisis...';
+    btn.style.background = '#f59e0b';
+  } else {
+    btn.innerText = '🔴 Stop Susi';
+    btn.style.background = '#ef4444';
+  }
+}
+
+function stopSusiMicSilently() {
+  clearTimeout(susiDebounceTimer);
+  susiListening = false;
+  if (susiRecognition) {
+    try { susiRecognition.abort(); } catch (e) {}
+  }
+}
+
+function resumeSusiMicIfActive() {
+  if (!susiSessionActive || susiIsSpeaking || susiProcessing) {
+    updateSusiBtnUI();
+    return;
+  }
+  if (!susiRecognition) susiRecognition = initSusiRecognition();
+  if (!susiRecognition) return;
+  if (!susiListening) {
+    try {
+      susiRecognition.start();
+    } catch (e) {}
+  }
+  updateSusiBtnUI();
+}
+
+function susiSpeak(text, autoResumeAfter = false) {
+  if (!('speechSynthesis' in window)) return;
+  stopSusiMicSilently();
+  window.speechSynthesis.cancel();
+  clearTimeout(susiSpeechWatchdog);
+
+  const cleanText = String(text || '').replace(/[*#_`~]/g, '').trim();
+  if (!cleanText) return;
+
+  susiIsSpeaking = true;
+  updateSusiBtnUI();
+
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  const voices = window.speechSynthesis.getVoices();
+  const idVoice = voices.find(v => v.lang.toLowerCase().includes('id') && (v.name.includes('Gadis') || v.name.includes('Google')))
+               || voices.find(v => v.lang.toLowerCase().includes('id'));
+  if (idVoice) utter.voice = idVoice;
+  utter.lang = 'id-ID';
+  utter.rate = 1.03;
+  utter.pitch = 1.04;
+
+  const finishSpeech = () => {
+    clearTimeout(susiSpeechWatchdog);
+    susiIsSpeaking = false;
+    updateSusiBtnUI();
+    if (autoResumeAfter && susiSessionActive) {
+      setTimeout(() => {
+        showMicStatus('🎙️ Silakan lanjut, Mbur...', 4000);
+        resumeSusiMicIfActive();
+      }, isMobileBrowser ? 650 : 350);
+    }
+  };
+
+  utter.onend = finishSpeech;
+  utter.onerror = finishSpeech;
+
+  const estMs = Math.min(25000, Math.max(3500, cleanText.length * 85));
+  susiSpeechWatchdog = setTimeout(() => {
+    if (susiIsSpeaking) finishSpeech();
+  }, estMs);
+
+  setTimeout(() => {
+    try { window.speechSynthesis.resume(); } catch (e) {}
+    window.speechSynthesis.speak(utter);
+  }, 90);
+}
+
+function susiBriefing(fromVoice = false) {
+  unlockAndroidSpeech();
+  const t = getSusiTelemetry();
+  const activeDt = dateFromWD(W, D);
+  const targetBB = parseFloat(gv(W, D, 'target_bb', '85.0')) || 85.0;
+  let laporan = `Sistem telemetri Susi aktif untuk Mbur pada tampilan ${DAYF_REAL[activeDt.getDay()]}, ${activeDt.getDate()} ${MONTHS_FULL[activeDt.getMonth()]}. `;
+
+  if (t.bb) {
+    const selisih = (parseFloat(t.bb) - targetBB).toFixed(1);
+    laporan += `Berat badan tercatat ${t.bb} kilogram${t.fat ? `, lemak tubuh ${t.fat} persen` : ''}, selisih ${selisih} kilogram menuju target ${targetBB} kilogram. `;
+  } else {
+    laporan += `Data timbangan belum masuk. `;
+  }
+
+  if (t.hr || t.spo2) {
+    laporan += `Detak jantung rata-rata ${t.hr || 'belum terbaca'} BPM, saturasi oksigen ${t.spo2 || 'belum terbaca'} persen. `;
+  }
+
+  if (t.steps) {
+    laporan += `Total langkah tercatat ${t.steps} langkah. `;
+  }
+
+  if (t.tidur) {
+    laporan += `Durasi tidur tercatat ${t.tidur} jam. `;
+  }
+
+  laporan += `Seluruh data lengkap pada semua tab sudah terbaca dan siap dievaluasi bersama Vina.`;
+  showMicStatus(`🔊 ${laporan}`, 9000);
+  susiSpeak(laporan, fromVoice);
+}
+
+function initSusiRecognition() {
+  const SpeechRecApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecApi) {
+    alert("Browser tidak mendukung Web Speech API. Gunakan Google Chrome.");
+    return null;
+  }
+  const rec = new SpeechRecApi();
+  rec.lang = 'id-ID';
+  rec.continuous = !isMobileBrowser;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+
+  rec.onstart = () => {
+    susiListening = true;
+    updateSusiBtnUI();
+  };
+
+  rec.onresult = (event) => {
+    if (susiIsSpeaking || susiProcessing) return;
+
+    let interim = '';
+    let finalChunk = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalChunk += ' ' + txt;
+      } else {
+        interim += ' ' + txt;
+      }
+    }
+
+    if (finalChunk.trim()) {
+      susiPendingTranscript = (susiPendingTranscript + ' ' + finalChunk).trim();
+    }
+
+    const preview = (susiPendingTranscript + ' ' + interim).trim();
+    if (preview) {
+      showMicStatus(`🎙️ Mbur: "${preview}"`, 0);
+    }
+
+    clearTimeout(susiDebounceTimer);
+    susiDebounceTimer = setTimeout(async () => {
+      const command = susiPendingTranscript.trim().toLowerCase();
+      susiPendingTranscript = '';
+      if (!command || susiIsSpeaking || susiProcessing) return;
+
+      const now = Date.now();
+      if (command === susiLastHandledText && (now - susiLastHandledTime) < 3500) {
+        return;
+      }
+      susiLastHandledText = command;
+      susiLastHandledTime = now;
+
+      stopSusiMicSilently();
+      await processSusiCommand(command);
+    }, isMobileBrowser ? 700 : 850);
+  };
+
+  rec.onerror = (event) => {
+    if (event.error === 'no-speech' || event.error === 'aborted') return;
+    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+      susiSessionActive = false;
+      susiListening = false;
+      updateSusiBtnUI();
+      showMicStatus('⚠️ Izin mikrofon ditolak browser.');
+    }
+  };
+
+  rec.onend = () => {
+    susiListening = false;
+    if (susiPendingTranscript.trim() && !susiIsSpeaking && !susiProcessing) {
+      clearTimeout(susiDebounceTimer);
+      const command = susiPendingTranscript.trim().toLowerCase();
+      susiPendingTranscript = '';
+      susiLastHandledText = command;
+      susiLastHandledTime = Date.now();
+      processSusiCommand(command);
+      return;
+    }
+    if (susiSessionActive && !susiIsSpeaking && !susiProcessing) {
+      setTimeout(() => resumeSusiMicIfActive(), isMobileBrowser ? 400 : 250);
+    } else {
+      updateSusiBtnUI();
+    }
+  };
+
+  return rec;
+}
+
+async function processSusiCommand(cmd) {
+  const t = getSusiTelemetry();
+  const cleanCmd = cmd.replace(/^(susi|hei susi|halo susi)[,\s]*/i, '').trim();
+
+  if (/\b(cukup|stop|berhenti|diam|selesai|terima kasih susi)\b/.test(cleanCmd)) {
+    const byeMsg = "Siap Mbur, Susi standby. Panggil lagi kapan pun dibutuhkan.";
+    susiSessionActive = false;
+    showMicStatus(`🔊 ${byeMsg}`, 4000);
+    susiSpeak(byeMsg, false);
+    return;
+  }
+
+  if (/\b(saturasi|spo2|oksigen|o2)\b/.test(cleanCmd)) {
+    const info = getSusiFieldSmart('spo2');
+    const msg = info.val
+      ? `Saturasi oksigen Mbur tercatat ${info.val} persen pada ${info.dateStr}${t.hr ? `, dengan detak jantung rata-rata ${t.hr} BPM` : ''}.`
+      : "Data saturasi oksigen belum terbaca dari Redmi Watch di seluruh catatan log, Mbur.";
+    showMicStatus(`🔊 ${msg}`, 6000);
+    susiSpeak(msg, true);
+    return;
+  }
+
+  if (/\b(berat|timbangan|bb|kilo|kilogram|lemak|otot|visceral|imt|bmr)\b/.test(cleanCmd)) {
+    const bbInfo = getSusiFieldSmart('bb');
+    if (bbInfo.val) {
+      const targetBB = parseFloat(gv(W, D, 'target_bb', '85.0')) || 85.0;
+      const sisa = (parseFloat(bbInfo.val) - targetBB).toFixed(1);
+      const fatPart = t.fat ? `, kadar lemak ${t.fat} persen` : '';
+      const muscPart = t.muscle ? `, massa otot ${t.muscle} kilogram` : '';
+      const viscPart = t.visceral ? `, lemak visceral ${t.visceral}` : '';
+      const msg = `Berat badan tercatat ${bbInfo.val} kilogram pada ${bbInfo.dateStr}${fatPart}${muscPart}${viscPart}. Selisihnya ${sisa} kilogram menuju target ${targetBB} kilogram.`;
+      showMicStatus(`🔊 ${msg}`, 7000);
+      susiSpeak(msg, true);
+    } else {
+      const msg = "Data timbangan belum masuk di log, Mbur. Silakan naik ke Mi Scale lalu sinkronkan datanya.";
+      showMicStatus(`🔊 ${msg}`, 6000);
+      susiSpeak(msg, true);
+    }
+    return;
+  }
+
+  if (/\b(jantung|detak|nadi|bpm|hr)\b/.test(cleanCmd)) {
+    const hrInfo = getSusiFieldSmart('hr');
+    const msg = (hrInfo.val || t.hrrest)
+      ? `Detak jantung rata-rata Mbur ${hrInfo.val || 'belum tercatat'} BPM pada ${hrInfo.dateStr || 'hari ini'}${t.hrrest ? `, dengan detak istirahat ${t.hrrest} BPM` : ''}.`
+      : "Data detak jantung dari Redmi Watch belum masuk di catatan log, Mbur.";
+    showMicStatus(`🔊 ${msg}`, 6000);
+    susiSpeak(msg, true);
+    return;
+  }
+
+  if (/\b(tidur|lelap|rem|istirahat)\b/.test(cleanCmd)) {
+    const sleepInfo = getSusiFieldSmart('tidur_b');
+    const msg = sleepInfo.val
+      ? `Durasi tidur Mbur tercatat ${sleepInfo.val} jam pada ${sleepInfo.dateStr}${t.tidur_lelap ? `, dengan tidur lelap ${t.tidur_lelap} jam` : ''}.`
+      : "Data tidur dari Redmi Watch belum masuk di catatan log, Mbur.";
+    showMicStatus(`🔊 ${msg}`, 6000);
+    susiSpeak(msg, true);
+    return;
+  }
+
+  if (/\b(langkah|jalan|aktivitas|jarak)\b/.test(cleanCmd)) {
+    const stepInfo = getSusiFieldSmart('steps');
+    const msg = stepInfo.val
+      ? `Total langkah Mbur tercatat ${stepInfo.val} langkah pada ${stepInfo.dateStr}${t.dist ? ` dengan jarak ${t.dist} kilometer` : ''}.`
+      : "Data jumlah langkah belum terbaca di catatan log, Mbur.";
+    showMicStatus(`🔊 ${msg}`, 6000);
+    susiSpeak(msg, true);
+    return;
+  }
+
+  if (/\b(laporan|status|kondisi|ringkasan|semua data|vital)\b/.test(cleanCmd)) {
+    susiBriefing(true);
+    return;
+  }
+
+  susiProcessing = true;
+  updateSusiBtnUI();
+  showMicStatus('⏳ Susi sedang menyimak & membaca seluruh data dashboard...', 0);
+
+  const fullContextJson = buildFullHealthContextForSusi(21);
+
+  try {
+    const res = await fetch(getOllamaGenerateUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen2.5:3b',
+        prompt: `Kamu adalah Susi, asisten kesehatan pribadi Mbur di Paviliun Kasih yang hangat, tenang, luwes, dan berkoordinasi dengan Vina.
+
+DATA KESEHATAN LENGKAP LANGSUNG DARI TAMPILAN DASHBOARD (semua tab: Fisik, Reproduksi, Nutrisi, Olahraga, Mi Watch, Harian, serta Baseline dan Riwayat):
+${fullContextJson}
+
+ATURAN WAJIB UNTUK SUSI:
+1. Gunakan SELURUH data JSON di atas sebagai satu-satunya sumber kebenaran yang akurat dan sama persis dengan tampilan HTML di layar Mbur.
+2. JANGAN PERNAH menjawab "data belum masuk", "belum ada data", atau "data belum lengkap" apabila angka atau catatan tersebut sudah tercantum di dalam JSON di atas (baik pada tanggal_aktif_di_layar maupun riwayat_harian_terbaru).
+3. Jawab dalam bahasa Indonesia lisan yang natural, hangat, jelas, maksimal 2-3 kalimat pendek, dan sebutkan angka aktualnya secara tepat tanpa menukar antar metrik.
+
+Pertanyaan Mbur: "${cleanCmd}"
+Jawaban Susi:`,
+        stream: false
+      })
+    });
+    const data = await res.json();
+    susiProcessing = false;
+    const reply = (data.response || '').trim() || "Maaf Mbur, Susi belum menangkap maksudnya.";
+    showMicStatus(`🔊 ${reply}`, 8000);
+    susiSpeak(reply, true);
+  } catch (e) {
+    susiProcessing = false;
+    const errMsg = isRemoteHttpsHost()
+      ? "Maaf Mbur, jalur proxy Ollama di Tailscale belum aktif, jadi Susi hanya bisa menjawab data metrik langsung."
+      : "Maaf Mbur, otak lokal Ollama sedang tidak aktif, jadi Susi hanya bisa menjawab data metrik langsung.";
+    showMicStatus(`⚠️ ${errMsg}`, 6000);
+    susiSpeak(errMsg, true);
+  }
+}
+
+function toggleSusiVoice() {
+  if (!susiSessionActive) {
+    if (isListening && recognizer) {
+      micKeepOn = false;
+      try { recognizer.stop(); } catch (e) {}
+      stopListeningUI();
+    }
+    if (!susiRecognition) susiRecognition = initSusiRecognition();
+    if (!susiRecognition) return;
+    susiSessionActive = true;
+    susiPendingTranscript = '';
+    // Tarik sinkronisasi diam-diam saat Susi dipanggil agar data layar dan localStorage 100% sinkron
+    syncFromK12API(true);
+    const greet = "Halo Mbur, Susi siap mendengarkan dan seluruh data kesehatan di layar sudah terbaca.";
+    showMicStatus(`🔊 ${greet}`, 4000);
+    susiSpeak(greet, true);
+  } else {
+    susiSessionActive = false;
+    susiProcessing = false;
+    susiIsSpeaking = false;
+    stopSusiMicSilently();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    updateSusiBtnUI();
+    showMicStatus('⏹️ Sesi suara Susi dimatikan.', 3000);
+  }
+}
+
+// === AUTOMATIC MICROPHONE PERMISSION GUARD ===
+(function () {
+  const statusEl = document.getElementById('susi-mic-status');
+
+  function setMicStatus(message, type = 'info') {
+    if (!statusEl) return;
+    const styles = {
+      ok: { bg: 'rgba(16, 185, 129, 0.15)', color: '#34d399', icon: '✅' },
+      warn: { bg: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', icon: '⚠️' },
+      err: { bg: 'rgba(239, 68, 68, 0.15)', color: '#f87171', icon: '⛔' },
+      info: { bg: 'rgba(148, 163, 184, 0.15)', color: '#cbd5e1', icon: 'ℹ️' }
+    };
+    const s = styles[type] || styles.info;
+    statusEl.style.background = s.bg;
+    statusEl.style.color = s.color;
+    statusEl.textContent = `${s.icon} ${message}`;
+  }
+
+  async function checkMicReadiness() {
+    if (!window.isSecureContext) {
+      setMicStatus(
+        'Koneksi belum HTTPS. Buka lewat https://nucbox-k12.tail1dfdc8.ts.net/ agar mic ponsel aktif.',
+        'err'
+      );
+      return false;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setMicStatus('Browser ponsel ini tidak mendukung akses mikrofon web.', 'err');
+      return false;
+    }
+
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        const perm = await navigator.permissions.query({ name: 'microphone' });
+        if (perm.state === 'granted') {
+          setMicStatus('Mikrofon siap dan sudah diizinkan.', 'ok');
+        } else if (perm.state === 'prompt') {
+          setMicStatus('Tekan "Panggil Susi" lalu pilih Izinkan pada pop-up mikrofon.', 'warn');
+        } else if (perm.state === 'denied') {
+          setMicStatus(
+            'Izin mikrofon diblokir. Ketuk ikon gembok di bilah URL Chrome > Izin > Aktifkan Mikrofon.',
+            'err'
+          );
+        }
+        perm.onchange = () => checkMicReadiness();
+      } catch (e) {
+        setMicStatus('Siap meminta izin mikrofon saat tombol ditekan.', 'info');
+      }
+    }
+    return true;
+  }
+
+  window.jalankanPanggilSusiDenganCekMic = async function (callbackMulaiVoiceChat) {
+    unlockAndroidSpeech();
+
+    if (susiSessionActive) {
+      if (typeof callbackMulaiVoiceChat === 'function') callbackMulaiVoiceChat();
+      setMicStatus('Sesi suara Susi dihentikan. Mikrofon siap dipanggil kembali.', 'info');
+      return;
+    }
+
+    const isSecure = await checkMicReadiness();
+    if (!isSecure) return;
+
+    try {
+      setMicStatus('Meminta akses mikrofon ponsel...', 'info');
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => track.stop());
+
+      setMicStatus('Mikrofon aktif! Silakan berbicara dengan Susi...', 'ok');
+
+      if (typeof callbackMulaiVoiceChat === 'function') {
+        callbackMulaiVoiceChat();
+      }
+    } catch (err) {
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        setMicStatus(
+          'Akses mikrofon ditolak. Buka Pengaturan Situs Chrome (ikon gembok) dan ubah Mikrofon ke Izinkan.',
+          'err'
+        );
+      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+        setMicStatus('Perangkat mikrofon tidak ditemukan pada ponsel ini.', 'err');
+      } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+        setMicStatus(
+          'Mikrofon sedang dipakai aplikasi lain (telepon/perekam). Tutup aplikasi tersebut lalu coba lagi.',
+          'warn'
+        );
+      } else {
+        setMicStatus(`Gagal mengaktifkan mikrofon: ${err.message}`, 'err');
+      }
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', checkMicReadiness);
+  checkMicReadiness();
+})();
+</script>
+</body>
+</html>
