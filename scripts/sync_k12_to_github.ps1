@@ -6,6 +6,8 @@ $ErrorActionPreference = "Stop"
 $RepoDir = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoDir
 
+Get-ChildItem -Path (Join-Path $RepoDir "scripts") -Filter "*.ps1" -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
+
 $K12Drive = "D:\K12 DRIVE"
 $ModulesDir = Join-Path $RepoDir "modules"
 New-Item -ItemType Directory -Force -Path $ModulesDir | Out-Null

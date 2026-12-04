@@ -2,6 +2,8 @@ $ErrorActionPreference = "Stop"
 $RepoDir = Split-Path -Parent $PSScriptRoot
 $SyncScript = Join-Path $RepoDir "scripts\sync_k12_to_github.ps1"
 
+Get-ChildItem -Path (Join-Path $RepoDir "scripts") -Filter "*.ps1" -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
+
 $TaskName = "K12_Merlinda_Portal_Sync"
 $Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$SyncScript`""
 

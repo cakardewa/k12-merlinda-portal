@@ -51,7 +51,7 @@ class VisibleTextExtractor(HTMLParser):
 
 
 def extract_html_snippet(local_path_str: str | None, max_items: int = 25) -> list[str]:
-    """Membaca cuplikan teks terstruktur dari file HTML lokal di D:\K12 DRIVE jika tersedia."""
+    r"""Membaca cuplikan teks terstruktur dari file HTML lokal di D:\K12 DRIVE jika tersedia."""
     if not local_path_str:
         return []
     path = Path(local_path_str)
@@ -124,6 +124,7 @@ def write_md(filename: str, content: str) -> str:
 def build_all() -> None:
     now_wib = datetime.now(WIB)
     stamp = now_wib.strftime("%d %b %Y %H:%M WIB")
+    iso_now = now_wib.isoformat(timespec="seconds")
     slot_label = determine_schedule_slot(now_wib)
     snapshot = fetch_k12_snapshot()
 
@@ -162,7 +163,7 @@ def build_all() -> None:
 - **Pembaruan Terakhir:** {stamp}
 - **Slot Jadwal Berjalan:** {slot_label}
 - **Jadwal Sinkronisasi Harian:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sumber Utama:** GMKtec NucBox K12 (`D:\K12 DRIVE\Laporan Sekretaris`)
+- **Sumber Utama:** GMKtec NucBox K12 (`D:\\K12 DRIVE\\Laporan Sekretaris`)
 
 ## Struktur Laporan Sekretaris (SOP Merlinda)
 
