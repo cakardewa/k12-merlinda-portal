@@ -1,20 +1,834 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SongList Hits 2020-2026 — Menunggu Sinkronisasi K12</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Songlist Hits 2020–2026 — Gabungan 7 Tahun | Bass Songlist & Cover Architect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              950: '#07090f',
+              900: '#0d111c',
+              800: '#141b2d',
+              700: '#1e293b',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-    .card { max-width: 520px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 2rem; text-align: center; }
-    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    body {
+      background-color: #07090f;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.06), transparent 40%);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass {
+      background: rgba(20, 27, 45, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 30, 50, 0.78), rgba(13, 17, 28, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 32px -10px rgba(2, 132, 199, 0.18);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>SongList Hits 2020-2026</h1>
-    <p>File ini adalah placeholder awal. Jalankan skrip <code>scripts/sync_k12_to_github.ps1</code> di PC GMKtec K12 untuk menyalin versi asli dari <code>D:\K12 DRIVE\...</code> secara otomatis.</p>
-    <p><a href="../index.html">← Kembali ke Portal Merlinda</a></p>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="glass px-4 py-3 rounded-2xl border border-emerald-400/40 shadow-2xl flex items-center gap-3 text-sm font-medium text-emerald-200">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="toast-msg">Tersimpan otomatis!</span>
+    </div>
   </div>
+
+  <!-- Add Song Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-xl rounded-3xl p-6 border border-slate-700/80 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold text-white">Tambah Lagu ke Songlist</h3>
+        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg">✕</button>
+      </div>
+      <form id="add-song-form" class="space-y-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Judul Lagu *</label>
+            <input required id="new-title" type="text" placeholder="Contoh: Kini Mereka Tahu" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Artis / Band *</label>
+            <input required id="new-artist" type="text" placeholder="Contoh: Bernadya" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Tahun Tangga Lagu</label><select id="new-year" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option></select></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Kategori</label>
+            <select id="new-region" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400">
+              <option value="Dalam Negeri">Dalam Negeri</option>
+              <option value="Luar Negeri">Luar Negeri</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Estimasi BPM</label>
+            <input id="new-bpm" type="text" placeholder="95 BPM" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Nada Dasar (Key)</label>
+            <input id="new-key" type="text" placeholder="C Major" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Genre</label>
+            <input id="new-genre" type="text" placeholder="Indonesian Pop / R&B" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Rekomendasi Rig Utama</label>
+            <select id="new-rig" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400">
+              <option value="Yamaha BB615">Yamaha BB615 (5-String Aktif P/J)</option>
+              <option value="Sire Marcus Miller V5">Sire Marcus Miller V5 (5-String Pasif J)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Karakter Bassline</label>
+          <input id="new-bassline" type="text" placeholder="Groovy fingerstyle, warm low-end..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Catatan Low-B & Zoom B6</label>
+          <input id="new-zoom" type="text" placeholder="Low-B pada chorus • Zoom B6: OptComp + Ampeg B-15" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Simpan Lagu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Header & Quick Chart Reference Bar -->
+    <header class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-wide uppercase">
+            <span>MBUR Creative Studio • Paviliun Kasih</span>
+            <span>•</span>
+            <span>Bass Songlist & Cover Architect</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Songlist Hits 2020–2026 — <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-purple-400">Gabungan 7 Tahun</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+            Kurasi repertoar terpopuler 2020–2026 siap ulik untuk 5-String Bass (<strong class="text-sky-300">Yamaha BB615</strong> & <strong class="text-amber-300">Sire Marcus Miller V5</strong>) + <strong class="text-purple-300">Zoom B6</strong>, terintegrasi langsung dengan <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">@bass-logic-ai-tone-architect</code> & alur produksi Bass Cover.
+          </p>
+        </div>
+
+        <!-- Data Actions -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button onclick="openAddModal()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-sky-500/20">
+            + Tambah Lagu
+          </button>
+          <button onclick="exportData()" class="px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs sm:text-sm transition">
+            ⬇ Export JSON
+          </button>
+          <label class="px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs sm:text-sm transition cursor-pointer">
+            ⬆ Import JSON
+            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick-Access Chart & Reference Sources -->
+      <details id="sources-box" open class="mt-6 pt-5 border-t border-slate-800/90"><summary class="cursor-pointer text-xs font-semibold uppercase tracking-wider text-slate-400 select-none">Sumber Tangga Lagu & Direktori (klik untuk buka/tutup)</summary><div class="mt-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Sumber Tangga Lagu & Direktori:</span>
+          <a href="https://charts.spotify.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium transition">Spotify Charts ↗</a>
+          <a href="https://music.apple.com/id/playlist/top-songs-of-2024-indonesia/pl.524b5ef1a19b49c5822083a4bc4527eb" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-xs font-medium transition">Apple Music Top 2024 ↗</a>
+          <a href="https://www.joox.com/id" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-lime-500/10 hover:bg-lime-500/20 border border-lime-500/25 text-lime-300 text-xs font-medium transition">JOOX Charts ↗</a>
+          <a href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-xs font-medium transition">Billboard Charts ↗</a>
+          <a href="https://kworb.net/spotify/country/id_daily.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-sky-300 text-xs font-medium transition">Kworb Indonesia ↗</a>
+          <a href="https://everynoise.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-purple-300 text-xs font-medium transition">Every Noise at Once ↗</a>
+          <a href="https://music.youtube.com/charts" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 text-xs font-medium transition">YouTube Music Charts ↗</a>
+        </div>
+      </div></details>
+    </header>
+
+    <!-- Bento Grid Stats & Studio Rig Guide -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Repertoar 2020–2026</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-total" class="font-display text-3xl font-extrabold text-white">20</span>
+          <span id="stat-split" class="text-xs text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20">10 ID • 10 Global</span>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Progres Produksi Cover</span>
+        <div class="mt-2">
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span id="stat-completed" class="font-display text-3xl font-extrabold text-emerald-400">0 / 20</span>
+            <span id="stat-percent" class="text-xs font-semibold text-emerald-300">0% Selesai</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="stat-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 border-l-4 border-l-sky-400">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Yamaha BB615 (Aktif P/J)</span>
+          <span id="stat-bb615" class="text-xs font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-md">15 Lagu</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+          Alnico 5 P/J + 3-Band EQ. Andalan <em>all-rounder</em> untuk pop balada megah, arena rock, soul-blues, & low-B rapat.
+        </p>
+      </div>
+
+      <div class="glass rounded-2xl p-5 border-l-4 border-l-amber-400">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Sire Marcus Miller V5 (Pasif J)</span>
+          <span id="stat-sire" class="text-xs font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-md">5 Lagu</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+          Pasif J-Style organik. Unggul untuk nu-disco, funk-soul, R&B pocket groove, <em>ghost notes</em>, & lompatan oktaf lincah.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter Tahun -->
+    <section aria-label="Filter Tahun" class="sticky top-2 z-30 glass rounded-2xl px-3 py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400 pr-1">Tahun</span>
+        <div id="year-tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+    </section>
+    <!-- Filter & Search Controls -->
+    <section class="glass rounded-2xl p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <div class="flex flex-wrap gap-2" id="filter-tabs">
+        <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition">Semua Lagu</button>
+        <button data-filter="Dalam Negeri" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">🇮🇩 Dalam Negeri</button>
+        <button data-filter="Luar Negeri" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">🌍 Luar Negeri</button>
+        <button data-filter="Yamaha BB615" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-sky-300 hover:bg-slate-700 transition">🎸 Yamaha BB615</button>
+        <button data-filter="Sire Marcus Miller V5" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-amber-300 hover:bg-slate-700 transition">🎸 Sire V5</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <select id="progress-filter" class="rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-400">
+          <option value="all">Status: Semua Progres</option>
+          <option value="todo">Status: Belum Mulai (0/5)</option>
+          <option value="inprogress">Status: Sedang Dikerjakan (1-4/5)</option>
+          <option value="done">Status: Selesai Cover (5/5)</option>
+        </select>
+        <div class="relative">
+          <input id="search-input" type="text" placeholder="Cari judul, artis, genre, key..." class="w-full sm:w-64 rounded-xl bg-slate-900/90 border border-slate-700 pl-3.5 pr-8 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+          <span class="absolute right-3 top-2 text-slate-400 text-xs">⌕</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Songlist Bento Grid -->
+    <main id="songlist-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-6">
+      MBUR Creative Studio • Paviliun Kasih — Disusun oleh <span class="text-slate-300 font-medium">Bass Songlist & Cover Architect</span> • Data input tersimpan lokal di browser Anda (<code class="text-slate-400">localStorage</code>).
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mbur_songlist_hits_2020_2026_v1';
+    const DEFAULT_SONGS = [{"id": "2026-id-01", "region": "Dalam Negeri", "title": "Teh Hijau", "artist": "Tulus", "year": "2026", "yr": "2026", "genre": "Indonesian Pop / Neo-Soul Acoustic Groove", "bpm": "94 BPM", "key": "F Major", "bassline": "Warm melodic syncopated pocket dengan ruang napas luas, ghost notes halus, dan phrasing vokal yang intim.", "ref_bass": "Fender Precision Bass (Pasif / Flatwound feel) — bulat, woody, dan fokus di low-mid.", "rig": "Yamaha BB615", "rig_detail": "Pickup P dominan (80%) + J (20%). Active 3-Band EQ: Bass +2, Mid +1, Treble -2. Senar Low-B untuk drop C2 & F1 di akhir chorus.", "low_b_zoom": "Zoom B6: Preamp B-Man / Ampeg B-15 FlipTop + Opto Comp + Tube Warmth tipis."}, {"id": "2026-id-02", "region": "Dalam Negeri", "title": "Sesi Potret", "artist": "eńau feat. Ari Lesmana", "year": "2026", "yr": "2026", "genre": "Indie Folk-Pop / Reflective Groove", "bpm": "86 BPM", "key": "C Major", "bassline": "Melodic walking & sustained root-fifth dengan slide ekspresif mengikuti dinamika akustik.", "ref_bass": "Yamaha BB Series / Hofner-style Warm P/J — organik, intim, dan bulat.", "rig": "Yamaha BB615", "rig_detail": "Blend P 70% / J 30%, Mid hangat di 400Hz. Gunakan senar Low-B pada fret ke-1 (C2) saat masuk bridge emosional.", "low_b_zoom": "Zoom B6: Preamp Acoustic 360 / FlipTop + Smooth Compressor."}, {"id": "2026-id-03", "region": "Dalam Negeri", "title": "Dunia Yang Nanti", "artist": "Raim Laode", "year": "2026", "yr": "2026", "genre": "Pop Ballad / Cinematic Folk", "bpm": "76 BPM", "key": "G Major", "bassline": "Whole-note & half-note sub-foundation yang megah di chorus, minimalis di verse awal.", "ref_bass": "Fender P-Bass / Fretless-like Smooth P/J — smooth, singing low-end, dan hangat.", "rig": "Yamaha BB615", "rig_detail": "Pickup P penuh, Treble cut lembut (-3). Manfaatkan Low-B untuk nada E1 & D2 pada klimaks akhir lagu.", "low_b_zoom": "Zoom B6: Preamp SWR / Clean Tube DI + Studio Comp + Stereo Chorus tipis."}, {"id": "2026-id-04", "region": "Dalam Negeri", "title": "Terbelah Jadi Dua", "artist": "Gloria Jessica & Ade Govinda", "year": "2026", "yr": "2026", "genre": "Power Pop Ballad", "bpm": "72 BPM", "key": "Bb Major", "bassline": "Dinamis dari fingerstyle lembut ke driving eighth-notes bertenaga saat masuk reff penuh.", "ref_bass": "Yamaha BB615 / Squier PJ All-Rounder — sustain panjang dan punchy.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J 60/40, Active EQ boost pada Low-Mid 250Hz. Low-B menyentuh Bb1 & Eb2 dengan mantap.", "low_b_zoom": "Zoom B6: Preamp Ampeg SVT + Dual Comp untuk menjaga konsistensi dinamika."}, {"id": "2026-id-05", "region": "Dalam Negeri", "title": "Titik Nadir", "artist": "Kahitna feat. Monita Tahalea", "year": "2026", "yr": "2026", "genre": "Sophisticated Pop / Jazz-Pop", "bpm": "88 BPM", "key": "Eb Major", "bassline": "Syncopated jazz-pop pocket, chromatic passing tones, dan melodic fills manis di sela vokal.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller V5 — artikulatif, jernih, dan hangat.", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style, kedua pickup penuh, Tone 75%. Artikulasi jari kanan dekat bridge pickup untuk definisi not kromatik; Low-B untuk Eb2 & Bb1.", "low_b_zoom": "Zoom B6: Preamp EBS / Aguilar Tone Hammer + Opto Comp."}, {"id": "2026-id-06", "region": "Dalam Negeri", "title": "So Asu", "artist": "Naykilla", "year": "2026", "yr": "2026", "genre": "Contemporary R&B / Soul Groove", "bpm": "102 BPM", "key": "F Minor", "bassline": "Groovy R&B pocket dengan aksen sixteenth-note, octave pop ringan, dan dead notes ritmis.", "ref_bass": "Sire Marcus Miller J-Style / G&L L2000 — snappy, tight, dan kaya harmonik.", "rig": "Sire Marcus Miller V5", "rig_detail": "Bridge pickup 65% + Neck 55%, Tone 85%. Low-B sangat krusial untuk sub-root F1 & C2 agar groove terasa tebal.", "low_b_zoom": "Zoom B6: Preamp Markbass Little Mark + Tight Comp + Subtle Octaver."}, {"id": "2026-id-07", "region": "Dalam Negeri", "title": "Kota Ini Tak Sama Tanpamu", "artist": "Nadhif Basalamah", "year": "2026", "yr": "2026", "genre": "Indie Pop / Melancholic Ballad", "bpm": "80 BPM", "key": "D Major", "bassline": "Sederhana, dalam, dan emosional dengan long sustain yang menopang gitar akustik & synth pad.", "ref_bass": "Fender Precision Bass / Ibanez Talman — warm, woody, dan menenangkan.", "rig": "Yamaha BB615", "rig_detail": "Pickup P 80%, Treble -3. Gunakan Low-B pada posisi fret ke-3 (D2) & open B1 untuk kehangatan maksimal.", "low_b_zoom": "Zoom B6: Preamp B-15N + Warm Tube Preamp."}, {"id": "2026-id-08", "region": "Dalam Negeri", "title": "Ini Abadi", "artist": "Perunggu", "year": "2026", "yr": "2026", "genre": "Indonesian Alt-Rock / Indie Rock", "bpm": "124 BPM", "key": "A Major", "bassline": "Driving eighth-note rock pulse dengan attack jari tegas dan isian oktaf enerjik.", "ref_bass": "Fender P-Bass / Rickenbacker 4003 — low-mid punch & gritty cut di tengah distorsi gitar.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J 50/50, Mid boost 800Hz +3. Low-B dipakai untuk aksen A1 saat breakdown menuju chorus terakhir.", "low_b_zoom": "Zoom B6: Preamp Ampeg SVT + SansAmp Bass Driver drive tipis."}, {"id": "2026-id-09", "region": "Dalam Negeri", "title": "Percuma", "artist": "Mahalini", "year": "2026", "yr": "2026", "genre": "Indonesian Diva Pop Ballad", "bpm": "74 BPM", "key": "E Major", "bassline": "Lush cinematic pop bass, meluncur mulus dari oktaf rendah ke fill melodi sebelum modulasi akhir.", "ref_bass": "Yamaha BB615 Active P/J — smooth, fat, & polished.", "rig": "Yamaha BB615", "rig_detail": "Active 3-Band EQ: Bass +3, Mid 0, Treble +1. Senar Low-B untuk E1 & B1 yang megah menopang vokal tinggi.", "low_b_zoom": "Zoom B6: Preamp Aguilar DB751 + Studio Comp."}, {"id": "2026-id-10", "region": "Dalam Negeri", "title": "Sedia Aku Sebelum Hujan", "artist": "Idgitaf", "year": "2026", "yr": "2026", "genre": "Chamber Pop / Emotional Ballad", "bpm": "84 BPM", "key": "F# Major", "bassline": "Dinamika bertahap; dari palm-muted thumb/finger di verse hingga full warm sustain di reff.", "ref_bass": "Squier Classic Vibe '60s P-Bass / Yamaha BB — organik dan emosional.", "rig": "Yamaha BB615", "rig_detail": "Pickup P dominan + sedikit bridge J untuk definisi senar. Low-B untuk F#1 & C#2.", "low_b_zoom": "Zoom B6: Preamp Fender Bassman + Opto Comp."}, {"id": "2026-id-11", "region": "Dalam Negeri", "title": "Nafas", "artist": "Dipha Barus & Hindia", "year": "2026", "yr": "2026", "genre": "Electronic Indie / Downtempo Dance", "bpm": "116 BPM", "key": "A Minor", "bassline": "Synth-like sub bass berpadu funky live bass groove di bagian drop dan chorus.", "ref_bass": "Music Man StingRay / Spector Active — cutting, tight low-end, modern.", "rig": "Yamaha BB615", "rig_detail": "Bridge J + P aktif, Bass +4, Treble +2. Low-B untuk A1 & E1 sub-drop agar menyatu dengan kick elektronik.", "low_b_zoom": "Zoom B6: Preamp Darkglass B7K clean + Bass Synth / Octaver + Limiter."}, {"id": "2026-id-12", "region": "Dalam Negeri", "title": "Alamak", "artist": "Rizky Febian & Adrian Khalif", "year": "2026", "yr": "2026", "genre": "Indonesian Pop R&B / Groovy Funk", "bpm": "108 BPM", "key": "C Minor", "bassline": "Bouncy R&B-funk groove, kombinasi fingerstyle cepat, ghost notes, dan aksen slap-pop tipis.", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass — bright, snappy, & funky.", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style, kedua pickup 100%, Tone full. Low-B untuk C2 & Eb2 dengan serangan transien cepat.", "low_b_zoom": "Zoom B6: Preamp Hartke / Markbass + Punchy Comp."}, {"id": "2026-gl-01", "region": "Luar Negeri", "title": "Housewife", "artist": "Tate McRae", "year": "2026", "yr": "2026", "genre": "Dark Pop / Rhythmic Dance-Pop", "bpm": "118 BPM", "key": "G Minor", "bassline": "Punchy staccato pop-dance groove dengan sub-octave bounce dan jeda rest yang sangat ketat.", "ref_bass": "Music Man StingRay / Sterling RAY35 — punchy, tight, & modern.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J aktif, Bass +3, Treble +2. Pastikan muting tangan kiri presisi; Low-B untuk G1 & D2.", "low_b_zoom": "Zoom B6: Preamp Gallien-Krueger 800RB + Noise Gate + Tight Comp."}, {"id": "2026-gl-02", "region": "Luar Negeri", "title": "BbY WOW", "artist": "KAROL G, Judeline & rusowsky", "year": "2026", "yr": "2026", "genre": "Alt-Latin Pop / Avant-Reggaeton Groove", "bpm": "104 BPM", "key": "D Minor", "bassline": "Deep sub-heavy Latin pulse dipadu melodic syncopated counter-line yang sensual.", "ref_bass": "Dingwall / Ibanez SR Active — tight Low-B dan deep sub-definition.", "rig": "Yamaha BB615", "rig_detail": "Pickup P dominan + Active Bass boost. Low-B untuk D2 & A1 agar sub-bass tetap rapat tanpa boomy.", "low_b_zoom": "Zoom B6: Preamp Aguilar Tone Hammer + Sub-Octaver halus + Low-Pass EQ."}, {"id": "2026-gl-03", "region": "Luar Negeri", "title": "The Fate of Ophelia", "artist": "Taylor Swift", "year": "2026", "yr": "2026", "genre": "Synth-Pop / Theatrical Pop", "bpm": "114 BPM", "key": "C Major", "bassline": "Driving synth-pop bassline dengan transisi arpeggio ke sustained chorus root notes.", "ref_bass": "Fender Jazz Bass / G&L Tribute L2000 — polished, clear, & versatile.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J 50/50, Mid +1, Treble +2 untuk meniru kilau analog synth bass. Low-B untuk C2 & F1.", "low_b_zoom": "Zoom B6: Preamp Ampeg SVT + Stereo Bass Chorus tipis."}, {"id": "2026-gl-04", "region": "Luar Negeri", "title": "Dai Dai", "artist": "Shakira & Burna Boy", "year": "2026", "yr": "2026", "genre": "Afro-Latin Fusion / Stadium Pop", "bpm": "112 BPM", "key": "E Minor", "bassline": "Infectious Afro-beat & Latin syncopation, kaya ghost notes dan aksen ritmis perkusif.", "ref_bass": "Sire Marcus Miller V5 / Fender J-Bass — snappy, agile, & percussive.", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style, Bridge 75% + Neck 65%. Mainkan dengan artikulasi jari lincah; Low-B untuk E1 & B1.", "low_b_zoom": "Zoom B6: Preamp Markbass + Fast Attack Comp."}, {"id": "2026-gl-05", "region": "Luar Negeri", "title": "Hate That I Made You Love Me", "artist": "Ariana Grande", "year": "2026", "yr": "2026", "genre": "Pop R&B / Lush 90s-Inflected Groove", "bpm": "96 BPM", "key": "Ab Major", "bassline": "Silky R&B pocket dengan glides, melodic fills di register tengah, dan deep sub di reff.", "ref_bass": "Sire Marcus Miller V5 / Fender J-Bass — smooth, articulate, & R&B warm.", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck pickup 80% + Bridge 50%, Tone 65%. Manfaatkan slide mulus di neck roasted maple; Low-B untuk Ab1 & Eb2.", "low_b_zoom": "Zoom B6: Preamp SWR / Eden + Studio Comp."}, {"id": "2026-gl-06", "region": "Luar Negeri", "title": "Risk It All", "artist": "Bruno Mars", "year": "2026", "yr": "2026", "genre": "Retro Soul / Funk-Pop Ballad", "bpm": "92 BPM", "key": "F Major", "bassline": "Classic Motown-meets-modern-funk phrasing, penuh chromatic runs dan soulful stops.", "ref_bass": "Fender Precision Bass (Vintage P) / Squier Classic Vibe — warm, fat, & soulful.", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck pickup dominan (85%), Tone 55% untuk rasa Motown hangat (atau pakai BB615 pickup P murni). Low-B untuk F1 & C2.", "low_b_zoom": "Zoom B6: Preamp Ampeg B-15 FlipTop + Tube Comp."}, {"id": "2026-gl-07", "region": "Luar Negeri", "title": "Stateside", "artist": "PinkPantheress & Zara Larsson", "year": "2026", "yr": "2026", "genre": "UK Garage / Breakbeat Pop", "bpm": "132 BPM", "key": "B Minor", "bassline": "Fast UKG bouncy sub-bass dengan pola sinkopasi 2-step yang lincah dan lompatan oktaf.", "ref_bass": "Music Man StingRay / Warwick Corvette — crisp attack & punchy low.", "rig": "Yamaha BB615", "rig_detail": "Pickup J/P aktif, Bass +3, Mid +2. Open Low-B (B1) menjadi pusat gravitasi groove 2-step.", "low_b_zoom": "Zoom B6: Preamp Gallien-Krueger + Fast Limiter."}, {"id": "2026-gl-08", "region": "Luar Negeri", "title": "SWIM", "artist": "BTS", "year": "2026", "yr": "2026", "genre": "Energetic Pop-Funk / Dance Anthem", "bpm": "122 BPM", "key": "Eb Major", "bassline": "High-energy slap & fingerstyle funk-pop, penuh oktaf disko dan stop-time ketat.", "ref_bass": "Music Man StingRay / Sire Marcus Miller — bright, cutting, & slap-ready.", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style, kedua pickup 100%, Tone 100%. Sangat responsif untuk thumb-slap & pop; Low-B untuk Eb2 & Bb1.", "low_b_zoom": "Zoom B6: Preamp EBS / Markbass + Slap EQ & Dual Comp."}, {"id": "2026-gl-09", "region": "Luar Negeri", "title": "Drop Dead", "artist": "Olivia Rodrigo", "year": "2026", "yr": "2026", "genre": "Pop-Punk / Alt-Rock", "bpm": "146 BPM", "key": "E Major", "bassline": "Aggressive driving eighth-notes dengan energi punk-rock dan overdriven grit.", "ref_bass": "Fender P-Bass / Rickenbacker 4003 — gritty, clanky, & low-mid punch.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J 70/30, Mid +3, Treble +2. Low-B untuk E1 power-drop di bagian reff akhir.", "low_b_zoom": "Zoom B6: Preamp Ampeg SVT + Darkglass B3K / SansAmp grit."}, {"id": "2026-gl-10", "region": "Luar Negeri", "title": "Dracula", "artist": "Tame Impala & JENNIE", "year": "2026", "yr": "2026", "genre": "Psychedelic Synth-Funk / Alt-Pop", "bpm": "110 BPM", "key": "C# Minor", "bassline": "Hypnotic Hofner/Rickenbacker-style melodic riff berulang dengan tekstur phaser psikedelik.", "ref_bass": "Rickenbacker 4003 / Epiphone Viola — punchy, woody-yet-jangly.", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J, boost Mid 500Hz agar riff melodi menonjol di tengah synth. Low-B untuk C#2 & G#1.", "low_b_zoom": "Zoom B6: Preamp Fender Bassman + Phaser / Bass Chorus tipis + Comp."}, {"id": "2026-gl-11", "region": "Luar Negeri", "title": "Man I Need", "artist": "Olivia Dean", "year": "2026", "yr": "2026", "genre": "Neo-Soul / British Retro-Pop", "bpm": "100 BPM", "key": "G Major", "bassline": "Warm, bouncy neo-soul groove dengan fingerstyle lembut dan artikulasi ghost notes organik.", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass — organic, warm, & expressive.", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style, Neck 85% + Bridge 60%, Tone 60%. Low-B untuk G1 & D2 yang bulat dan berjiwa.", "low_b_zoom": "Zoom B6: Preamp Ampeg B-15 + Opto Comp."}, {"id": "2026-gl-12", "region": "Luar Negeri", "title": "End of Beginning", "artist": "Djo", "year": "2026 (Viral Chart)", "yr": "2026", "genre": "Synth-Rock / Indie Anthem", "bpm": "160 BPM (80 Half-Time)", "key": "D Major", "bassline": "Pulsing indie-rock bassline yang membangun tensi dari verse minimalis menuju klimaks penuh.", "ref_bass": "Fender Precision Bass / Ibanez Talman — warm, solid, & driving.", "rig": "Yamaha BB615", "rig_detail": "Pickup P 75% + J 25%, Active EQ seimbang. Low-B untuk D2 & B1 di klimaks outro.", "low_b_zoom": "Zoom B6: Preamp Ampeg SVT + Warm Overdrive tipis."}, {"id": "2025-id-1", "region": "Dalam Negeri", "title": "Mangu (feat. Charita Utami)", "artist": "Fourtwnty", "year": "2025", "yr": "2025", "genre": "Folk / Indie Pop", "bpm": "76 BPM", "key": "G Major", "bassline": "Melodic fingerstyle hangat & sustained", "ref_bass": "Hollow / P-Bass Warm & Woody • Roundwound halus", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 3 (D1) & 8 (G1); tube preamp hangat + comp lembut"}, {"id": "2025-id-2", "region": "Dalam Negeri", "title": "Garam & Madu (Sakit Dadaku)", "artist": "Tenxi, Jemsii, Naykilla", "year": "2025", "yr": "2025", "genre": "Hip-Dut / Pop Viral", "bpm": "125 BPM", "key": "D♯ Minor", "bassline": "Groove dansa padat & sub-punch tajam", "ref_bass": "StingRay / Yamaha Active Punch • Aktif 3-Band EQ, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 4 (D♯1) & 2 (C♯1); optical comp ketat + low-boost rapi"}, {"id": "2025-id-3", "region": "Dalam Negeri", "title": "Nina", "artist": ".Feast", "year": "2025", "yr": "2025", "genre": "Alternative Rock", "bpm": "88 BPM", "key": "C Minor", "bassline": "Dinamika emosional bertahap hingga klimaks penuh", "ref_bass": "Fender P-Bass Low-Mid Punch • Split-Coil P, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 1 (C1) & 6 (F1); SVT amp sim + overdrive tipis di reff akhir"}, {"id": "2025-id-4", "region": "Dalam Negeri", "title": "Terbuang Dalam Waktu", "artist": "Barasuara", "year": "2025", "yr": "2025", "genre": "Alternative Rock", "bpm": "118 BPM", "key": "E Minor", "bassline": "Enerjik, tegas, dengan growl band penuh", "ref_bass": "Yamaha BB / Rickenbacker Mid-Cut • P/J, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 5 (E1) & 3 (D1); mid-range menonjol + grit terkontrol"}, {"id": "2025-id-5", "region": "Dalam Negeri", "title": "Tabola Bale", "artist": "Silet Open Up, Jacson Seran, Juan Reza, Diva Aurel", "year": "2025", "yr": "2025", "genre": "Pop Daerah Modern / Dance", "bpm": "128 BPM", "key": "A Minor", "bassline": "Bouncy & ritmis menghentak", "ref_bass": "Fender J-Bass / Sire Snappy • Dual Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 5 (A1) & 3 (G1); dual J penuh + comp transien cepat"}, {"id": "2025-id-6", "region": "Dalam Negeri", "title": "You'll Be In My Heart", "artist": "NIKI", "year": "2025", "yr": "2025", "genre": "R&B / Soul Pop", "bpm": "96 BPM", "key": "B Minor", "bassline": "Smooth melodic & ghost notes halus", "ref_bass": "Fender J-Bass / Sire Pasif Organik • Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Open Low-B (B0) & fret 3 (D1); dinamika jari organik + chorus tipis"}, {"id": "2025-id-7", "region": "Dalam Negeri", "title": "Lesung Pipi", "artist": "Raim Laode", "year": "2025", "yr": "2025", "genre": "Pop Romantis", "bpm": "92 BPM", "key": "F Major", "bassline": "Santai, bulat, menopang vokal & gitar akustik", "ref_bass": "Sire Pasif / P-Bass Warm • Pasif, Roundwound halus", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 6 (F1) & 1 (C1); clean preamp bulat dengan tone sedikit tertutup"}, {"id": "2025-id-8", "region": "Dalam Negeri", "title": "Alamak (feat. Adrian Khalif)", "artist": "Rizky Febian", "year": "2025", "yr": "2025", "genre": "Pop / R&B Groove", "bpm": "104 BPM", "key": "G Minor", "bassline": "Sixteenth-note groove ringan & sinkopasi", "ref_bass": "Sire Marcus Miller / J-Bass Funky • Dual Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 3 (G1) & 6 (B♭1); studio comp + EQ mid-scoop tipis"}, {"id": "2025-id-9", "region": "Dalam Negeri", "title": "Bunga Maaf", "artist": "The Lantis", "year": "2025", "yr": "2025", "genre": "Indie Pop", "bpm": "84 BPM", "key": "D Major", "bassline": "Manis, retro, fokus fondasi nada dasar", "ref_bass": "Squier Classic Vibe / P-Bass Vintage • Split-Coil P, Flat/Warm", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J — P Dominan)", "low_b_zoom": "Low-B fret 3 (D1); amp sim vintage flip-top (B-15) hangat"}, {"id": "2025-id-10", "region": "Dalam Negeri", "title": "everything u are", "artist": "Hindia", "year": "2025", "yr": "2025", "genre": "Indie Rock / Alternative Anthem", "bpm": "132 BPM", "key": "A Minor", "bassline": "Dorongan eighth-note tegas & bersemangat", "ref_bass": "Yamaha BB / Fender PJ Punchy • P/J Aktif, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 5 (A1) & 1 (F1); comp padat + amp sim modern jernih"}, {"id": "2025-intl-1", "region": "Luar Negeri", "title": "Die With A Smile", "artist": "Lady Gaga & Bruno Mars", "year": "2025", "yr": "2025", "genre": "Retro Soul / Power Ballad", "bpm": "158 BPM", "key": "F♯ Minor", "bassline": "Phrasing soul emosional & sustain lebar", "ref_bass": "Fender J-Bass / Sire Vintage Soul • Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 2 (C♯1) & 7 (F♯1); tube preamp hangat + comp transparan"}, {"id": "2025-intl-2", "region": "Luar Negeri", "title": "APT.", "artist": "ROSÉ & Bruno Mars", "year": "2025", "yr": "2025", "genre": "Pop Punk / Upbeat Pop-Rock", "bpm": "149 BPM", "key": "C Minor", "bassline": "Driving eighth-note cepat & tight", "ref_bass": "Fender P-Bass / StingRay Punch • Split-Coil P, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 1 (C1) & 4 (E♭1); comp 4:1 + rock amp sim rapat"}, {"id": "2025-intl-3", "region": "Luar Negeri", "title": "luther (with SZA)", "artist": "Kendrick Lamar & SZA", "year": "2025", "yr": "2025", "genre": "Hip-Hop / Smooth Soul-R&B", "bpm": "79 BPM", "key": "G Minor", "bassline": "Sub-bass dalam & legato soul mengalir", "ref_bass": "Yamaha BB615 / Ibanez Sub-Smooth • Aktif P/J, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif 3-Band EQ)", "low_b_zoom": "Low-B fret 3 (G1), 1 (F1) & open B0; limiter/comp sub-terkontrol"}, {"id": "2025-intl-4", "region": "Luar Negeri", "title": "BIRDS OF A FEATHER", "artist": "Billie Eilish", "year": "2025", "yr": "2025", "genre": "Alt-Pop / Dreamy Groove", "bpm": "105 BPM", "key": "D Major", "bassline": "Mengalir dengan ruang dinamika luas", "ref_bass": "Fender J-Bass / Sire Pasif Clean • Dual Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 3 (D1) & open B0; clean DI/preamp + stereo chorus halus"}, {"id": "2025-intl-5", "region": "Luar Negeri", "title": "A Bar Song (Tipsy)", "artist": "Shaboozey", "year": "2025", "yr": "2025", "genre": "Country Pop / Party Groove", "bpm": "81 BPM", "key": "E Major", "bassline": "Pocket stabil & shuffle santai", "ref_bass": "Fender P-Bass / Yamaha BB Pocket • Split-Coil P, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J — P Dominan)", "low_b_zoom": "Low-B fret 5 (E1) & 2 (C♯1); amp sim klasik + comp lembut"}, {"id": "2025-intl-6", "region": "Luar Negeri", "title": "Lose Control", "artist": "Teddy Swims", "year": "2025", "yr": "2025", "genre": "Soul / Modern Blues-Pop", "bpm": "76 BPM", "key": "F Minor", "bassline": "Fingerstyle ekspresif mengikuti klimaks vokal", "ref_bass": "Sire Marcus Miller / J-Bass Soul • Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Low-B fret 6 (F1) & 1 (C1); tube preamp + sedikit grit dinamis"}, {"id": "2025-intl-7", "region": "Luar Negeri", "title": "Ordinary", "artist": "Alex Warren", "year": "2025", "yr": "2025", "genre": "Pop / Emotional Anthem", "bpm": "82 BPM", "key": "F Major", "bassline": "Build-up dari bait intim ke chorus megah", "ref_bass": "Yamaha BB / G&L Versatile • Aktif P/J, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif 3-Band EQ)", "low_b_zoom": "Low-B fret 6 (F1) & 3 (D1); kontrol headroom & comp chorus"}, {"id": "2025-intl-8", "region": "Luar Negeri", "title": "Pink Pony Club", "artist": "Chappell Roan", "year": "2025", "yr": "2025", "genre": "Synth-Pop / Disco-Pop", "bpm": "107 BPM", "key": "B Minor", "bassline": "Bouncy & lompatan oktaf disko retro", "ref_bass": "Fender J-Bass / StingRay Disco • Dual Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Open Low-B (B0) & fret 5 (E1); bright EQ + comp transien cepat"}, {"id": "2025-intl-9", "region": "Luar Negeri", "title": "Espresso", "artist": "Sabrina Carpenter", "year": "2025", "yr": "2025", "genre": "Funk-Pop / Nu-Disco", "bpm": "104 BPM", "key": "B Minor", "bassline": "Groove lincah, funky, & rhythmic", "ref_bass": "Sire Marcus Miller / J-Bass Nu-Disco • Single-Coil J, Roundwound", "rig": "Sire Marcus Miller V5", "rig_detail": "Sire Marcus Miller V5 (Pasif J-Style)", "low_b_zoom": "Open Low-B (B0); studio comp + clean preamp untuk aksen slap/finger"}, {"id": "2025-intl-10", "region": "Luar Negeri", "title": "Golden", "artist": "HUNTR/X (EJAE, Audrey Nuna, Rei Ami)", "year": "2025", "yr": "2025", "genre": "Pop / Soundtrack Anthem", "bpm": "123 BPM", "key": "E♭ Major", "bassline": "Modern pop punch & clarity tinggi di mix padat", "ref_bass": "Yamaha BB / Ibanez SR Modern • Aktif P/J, Roundwound", "rig": "Yamaha BB615", "rig_detail": "Yamaha BB615 (Aktif P/J Alnico 5)", "low_b_zoom": "Low-B fret 4 (E♭1) & 1 (C1); modern amp sim + HPF rapi di 35 Hz"}, {"id": "2024-id-01", "region": "Dalam Negeri", "title": "Satu Bulan", "artist": "Bernadya", "year": "2024", "yr": "2024", "genre": "Indonesian Pop Ballad", "bpm": "76 BPM", "key": "F Major / D Minor", "bassline": "Smooth melodic ballad, warm sustained root-fifth & passing notes lembut pada chorus", "ref_bass": "Fender/Squier PJ Bass / Yamaha BB Series (Smooth & Versatile • Roundwound/Flatwound Warm)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Blend 75% P / 25% J, boost tipis Low-Mid agar hangat menopang vokal intim", "low_b_zoom": "Low-B (Bb1 & C2) di klimaks bridge-to-chorus • Zoom B6: OptComp + Ampeg B-15N + Hall Reverb tipis"}, {"id": "2024-id-02", "region": "Dalam Negeri", "title": "Sialan", "artist": "Adrian Khalif & Juicy Luicy", "year": "2024", "yr": "2024", "genre": "Pop / R&B Groove", "bpm": "96 BPM", "key": "Eb Major / C Minor", "bassline": "Syncopated R&B-pop pocket groove, ghost notes halus, melodic turnaround manis", "ref_bass": "Sire Marcus Miller / Fender Jazz Bass (Bright & Snappy • Roundwound)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style • Kedua pickup J dibuka penuh, Tone 75% untuk artikulasi fingerstyle R&B yang renyah", "low_b_zoom": "Low-B (Eb2 fret 4 & C2 fret 1) untuk drop-octave akhir chorus • Zoom B6: 160 Comp + Aguilar Tone Hammer + Studio EQ"}, {"id": "2024-id-03", "region": "Dalam Negeri", "title": "penjaga hati", "artist": "Nadhif Basalamah", "year": "2024", "yr": "2024", "genre": "Indie Pop / Acoustic Ballad", "bpm": "82 BPM", "key": "C Major", "bassline": "Woody, organic, dynamic fingerstyle masuk perlahan dari verse 2 menuju klimaks", "ref_bass": "Hofner Violin / Fender P-Bass Pasif (Woody & Organic • Warm Low-End)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Solo pickup P dengan Treble di-cut lembut untuk simulasi resonansi kayu organik", "low_b_zoom": "Low-B (C2 & B1 open) pada outro megah • Zoom B6: LA-2A Opto Comp + Fender Bassman '59 + Room Ambience"}, {"id": "2024-id-04", "region": "Dalam Negeri", "title": "Gala bunga matahari", "artist": "Sal Priadi", "year": "2024", "yr": "2024", "genre": "Pop Balada / Orchestral Folk-Pop", "bpm": "72 BPM", "key": "G Major", "bassline": "Emotional singing bassline, legato panjang, mendukung dinamika strings & piano", "ref_bass": "Fretless / Yamaha BB Series (Smooth, Singing & Full-Bodied)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Pickup P/J seimbang (50/50), petik dekat neck untuk attack lembut bernyanyi", "low_b_zoom": "Low-B (D2 fret 3 & C2 fret 1) di chorus terakhir • Zoom B6: Smooth Comp + Aguilar DB751 + Chorus tipis (12%)"}, {"id": "2024-id-05", "region": "Dalam Negeri", "title": "Untungnya, Hidup Harus Tetap Berjalan", "artist": "Bernadya", "year": "2024", "yr": "2024", "genre": "Upbeat Indie Pop", "bpm": "118 BPM", "key": "A Major", "bassline": "Driving eighth-note pop groove, bouncy & melodis, menjaga energi tetap hidup", "ref_bass": "Fender Precision Bass / Yamaha BB Series (Low-Mid Punch • Roundwound)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Pickup P dominan dengan boost ringan pada Mid untuk punch di tengah gitar akustik", "low_b_zoom": "Low-B (D2 & E2) untuk aksen masuk chorus • Zoom B6: Dual Comp + Ampeg SVT-CL + Graphic EQ"}, {"id": "2024-id-06", "region": "Dalam Negeri", "title": "Tak Dianggap", "artist": "Lyodra", "year": "2024", "yr": "2024", "genre": "Power Pop Ballad", "bpm": "70 BPM", "key": "Bb Major", "bassline": "Power ballad sub-bass foundation, long sustain, dramatic octave jumps di reff", "ref_bass": "Yamaha BB615 / G&L Tribute (Modern Full-Bodied • Active 3-Band)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Boost Bass & Low-Mid pada preamp aktif untuk fondasi balada diva yang megah", "low_b_zoom": "Low-B krusial (Bb1 fret 11 & Eb2 fret 4) • Zoom B6: Studio Comp + Eden WT800 + Sub Octave tipis saat bridge"}, {"id": "2024-id-07", "region": "Dalam Negeri", "title": "Mati-Matian", "artist": "Mahalini", "year": "2024", "yr": "2024", "genre": "Dramatic Pop Ballad", "bpm": "74 BPM", "key": "F# Minor / A Major", "bassline": "Deep low-end anchor, sweeping dynamic builds, tight syncopation pada bridge", "ref_bass": "Yamaha BB615 / Ibanez SR (Smooth & Versatile • Modern Clarity)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Kombinasi P/J memberi sub tebal sekaligus definisi senar saat klimaks vokal tinggi", "low_b_zoom": "Low-B (C#2 fret 2 & B1 open) untuk bobot dramatis • Zoom B6: OptComp + Markbass Little Mark (clean)"}, {"id": "2024-id-08", "region": "Dalam Negeri", "title": "Aduh", "artist": "MALIQ & D'Essentials", "year": "2024", "yr": "2024", "genre": "Indonesian Groove / Funk-Soul Pop", "bpm": "104 BPM", "key": "F Major", "bassline": "Bouncy funk-soul pocket, syncopated octave pops, groovy sixteenth-note fills", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller / StingRay (Bright & Snappy)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style • Tone 85%, pickup bridge sedikit lebih menonjol untuk ghost notes & slap/pop tajam", "low_b_zoom": "Low-B (C2 & Bb1) sebagai fat drop di akhir frase funk • Zoom B6: 160 Comp + SWR SM-900 / GK 800RB"}, {"id": "2024-id-09", "region": "Dalam Negeri", "title": "Tak Segampang Itu", "artist": "Anggi Marito", "year": "2024", "yr": "2024", "genre": "Pop Ballad", "bpm": "68 BPM", "key": "D Major", "bassline": "Warm supportive root notes, tasteful melodic fills di transisi verse-chorus", "ref_bass": "Fender Precision Bass / Yamaha BB Series (Warm & Balanced)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • EQ netral-hangat, fokus menopang aransemen piano dan strings tanpa menutupi vokal", "low_b_zoom": "Low-B (D2 fret 3 & B1 open) memberi kedalaman hangat • Zoom B6: Opto Comp + Ampeg B-15N"}, {"id": "2024-id-10", "region": "Dalam Negeri", "title": "Kupu - Kupu", "artist": "Tiara Andini", "year": "2024", "yr": "2024", "genre": "Synth-Pop / Dance-Pop", "bpm": "116 BPM", "key": "C Major", "bassline": "Punchy disco-pop octaves, synth-bass hybrid feel, energetic chorus groove", "ref_bass": "Music Man StingRay / Sire Marcus Miller (Bright & Punchy)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style • Tone 90% untuk oktaf disko yang garing (atau BB615 aktif + Octaver untuk rasa synth-bass)", "low_b_zoom": "Low-B (C2 & A1) untuk sub-drop modern • Zoom B6: Dual Comp + Bass Octaver + Markbass + Chorus"}, {"id": "2024-gl-01", "region": "Luar Negeri", "title": "Die With A Smile", "artist": "Lady Gaga & Bruno Mars", "year": "2024", "yr": "2024", "genre": "Retro Soul / Soft Rock Ballad", "bpm": "79 BPM (6/8)", "key": "A Major / F# Minor", "bassline": "Vintage 70s soul-rock melodic bassline, expressive slides, warm low-mid bloom", "ref_bass": "Fender Precision Bass / Squier Classic Vibe (Warm & Punchy • Vintage Soul)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Solo pickup P dengan boost hangat di Low-Mid untuk nuansa analog 70-an yang megah", "low_b_zoom": "Low-B (D2, C#2, & B1) pada chorus penuh • Zoom B6: LA-2A Comp + Ampeg B-15 / Fender Bassman + Plate Reverb"}, {"id": "2024-gl-02", "region": "Luar Negeri", "title": "APT.", "artist": "ROSÉ & Bruno Mars", "year": "2024", "yr": "2024", "genre": "Pop-Punk / Garage Pop-Rock", "bpm": "149 BPM", "key": "C Minor / Eb Major", "bassline": "High-energy driving eighth-note rock/punk groove, punchy pick-style attack", "ref_bass": "Fender Precision Bass / Music Man StingRay / Rickenbacker (Low-Mid Punch & Clanky)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Pickup P dengan boost Mid (1kHz) & Treble untuk simulasi pick attack yang agresif", "low_b_zoom": "Low-B (C2 & Bb1) saat breakdown chorus terakhir • Zoom B6: 160 Comp + Ampeg SVT-CL + SansAmp Drive tipis"}, {"id": "2024-gl-03", "region": "Luar Negeri", "title": "Espresso", "artist": "Sabrina Carpenter", "year": "2024", "yr": "2024", "genre": "Nu-Disco / Funk-Pop", "bpm": "104 BPM", "key": "C Major / A Minor", "bassline": "Iconic nu-disco funk groove, bouncy staccato notes, tight sixteenth-note syncopation", "ref_bass": "Fender Jazz Bass / Music Man StingRay / Sire Marcus Miller (Bright & Snappy)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style • Juara mutlak untuk nu-disco berkat clarity & artikulasi staccato J-Bass yang garing", "low_b_zoom": "Low-B (D2 & C2) untuk disco octave drop • Zoom B6: Studio Comp + SWR SM-900 / Aguilar + Chorus ultra-tipis"}, {"id": "2024-gl-04", "region": "Luar Negeri", "title": "BIRDS OF A FEATHER", "artist": "Billie Eilish", "year": "2024", "yr": "2024", "genre": "Alt-Pop / Indie Synth-Pop", "bpm": "105 BPM", "key": "D Major", "bassline": "Melodic counter-melody pop bassline, warm round tone, driving pulse di chorus", "ref_bass": "Fender Precision Bass / Hofner / Yamaha BB Series (Warm & Melodic)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Blend P dominan + 25% J agar melodi bassline tetap terbaca jelas di atas lapisan synth", "low_b_zoom": "Low-B (D2 fret 3 & B1 open) sebagai fondasi hangat • Zoom B6: Opto Comp + Fender Bassman + Analog Chorus"}, {"id": "2024-gl-05", "region": "Luar Negeri", "title": "Beautiful Things", "artist": "Benson Boone", "year": "2024", "yr": "2024", "genre": "Pop-Rock / Arena Power Ballad", "bpm": "105 BPM (6/8)", "key": "Bb Major", "bassline": "Explosive dynamic shift dari sunyi ke arena-rock overdrive bass penuh tenaga", "ref_bass": "Gibson Thunderbird / Fender Precision Bass / Spector (Heavy Growl & Punch)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Preamp aktif 3-band EQ mendorong drive/grit saat reff arena-rock meledak", "low_b_zoom": "Low-B sangat krusial untuk Bb1 (open/fret 11) & Eb2 • Zoom B6: Dual Comp + Ampeg SVT + Darkglass B3K Drive"}, {"id": "2024-gl-06", "region": "Luar Negeri", "title": "Lose Control", "artist": "Teddy Swims", "year": "2024", "yr": "2024", "genre": "Soul / Blues-Rock Ballad", "bpm": "80 BPM (6/8)", "key": "F Minor / Ab Major", "bassline": "Deep Southern soul & blues-rock groove, warm low-end swell, tasteful bluesy fills", "ref_bass": "Fender Precision Bass / Gibson EB-3 / Yamaha BB615 (Warm, Deep & Gritty)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Pickup P dengan boost Bass dan sedikit grit tabung hangat", "low_b_zoom": "Low-B (C2 & Bb1) menambah bobot soul-blues • Zoom B6: OptComp + Ampeg B-15N / Tube Pre + Room Reverb"}, {"id": "2024-gl-07", "region": "Luar Negeri", "title": "Too Sweet", "artist": "Hozier", "year": "2024", "yr": "2024", "genre": "Indie Soul / Blues-Funk Rock", "bpm": "117 BPM", "key": "G Minor", "bassline": "Hypnotic gritty soul-funk riff, thick low-mid growl, locking tight dengan kick drum", "ref_bass": "Fender Precision Bass / Rickenbacker / Music Man StingRay (Gritty Low-Mid Punch)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Karakter Alnico 5 P/J menghadirkan growl vintage-modern yang pas untuk riff Hozier", "low_b_zoom": "Low-B (D2 & C2) untuk variasi berat akhir verse • Zoom B6: 160 Comp + Gallien-Krueger / SansAmp + Tube OD"}, {"id": "2024-gl-08", "region": "Luar Negeri", "title": "we can't be friends (wait for your love)", "artist": "Ariana Grande", "year": "2024", "yr": "2024", "genre": "Synth-Pop / Dance-Ballad", "bpm": "116 BPM", "key": "F Major", "bassline": "Pulsing Robyn-style synth-pop eighth-notes, clean sub-low presence, emotional lift", "ref_bass": "Music Man StingRay / Yamaha BB615 / Ibanez SR (Modern Clean & Sub-Heavy)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Preamp aktif menjaga sub-low tetap bersih dan rapat tanpa kehilangan definisi not", "low_b_zoom": "Low-B (D2 & Bb1) untuk tekstur sub-synth • Zoom B6: Studio Comp + Markbass / Eden + Sub Octave / Chorus"}, {"id": "2024-gl-09", "region": "Luar Negeri", "title": "Good Luck, Babe!", "artist": "Chappell Roan", "year": "2024", "yr": "2024", "genre": "80s Synth-Pop / New Wave Pop", "bpm": "117 BPM", "key": "D Major", "bassline": "Driving 80s new-wave octaves & arpeggiated pop-rock groove, bright & energetic", "ref_bass": "Fender Jazz Bass / Music Man StingRay / Rickenbacker (Bright & Cutting)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif J-Style • Sangat lincah dan garing untuk lompatan oktaf 80-an yang cepat", "low_b_zoom": "Low-B (D2 & B1) untuk tenaga ekstra di bridge dramatis • Zoom B6: Dual Comp + SWR SM-900 + 80s Stereo Chorus"}, {"id": "2024-gl-10", "region": "Luar Negeri", "title": "A Bar Song (Tipsy)", "artist": "Shaboozey", "year": "2024", "yr": "2024", "genre": "Country-Pop / Hip-Hop Crossover", "bpm": "81 BPM", "key": "A Major", "bassline": "Bouncy country-trap two-step groove, punchy root-fifth dengan sub-bass drop", "ref_bass": "Fender Precision Bass / Yamaha BB Series (Punchy Low-Mid)", "rig": "Yamaha BB615", "rig_detail": "Aktif P/J • Kombinasi country punch (pickup P/J) dan sub-bass dari preamp aktif", "low_b_zoom": "Low-B (D2 & E2) untuk rasa 808-sub hangat • Zoom B6: 160 Comp + Fender Bassman + Graphic EQ"}, {"id": "2023-id-01", "region": "Dalam Negeri", "title": "Sial", "artist": "Mahalini", "year": "2023", "yr": "2023", "genre": "Pop Ballad / Power Pop", "bpm": "75 BPM", "key": "Eb Major", "bassline": "Melodic build-up, sustained whole/half notes di verse, dynamic octave & driving 8th-notes di chorus klimaks dengan sub-bass Low-B.", "ref_bass": "Yamaha BB Series / Fender PJ (Smooth & Versatile — Alnico 5 P/J hangat di low-mid, senar Roundwound)", "rig": "Yamaha BB615", "rig_detail": "Aktif 3-Band EQ • Blend P 65% + J 35% • Boost Low-Mid lembut untuk menopang vokal power ballad.", "low_b_zoom": "Senar Low-B (Nada Eb1 & C1 di final chorus) • Zoom B6: Opto Comp -> Tube Preamp / Ampeg SVT sim (warm drive tipis) -> Cab 4x10 -> Hall Reverb tipis."}, {"id": "2023-id-02", "region": "Dalam Negeri", "title": "Komang", "artist": "Raim Laode", "year": "2023", "yr": "2023", "genre": "Folk Pop / Acoustic Ballad", "bpm": "68 BPM", "key": "G Major", "bassline": "Minimalis, warm fingerstyle, fokus pada root-fifth dengan ruang napas panjang dan melodi transisi lembut.", "ref_bass": "Fender Precision Bass / Hollow-Body (Woody & Organic — nada bulat dan hangat)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Neck Pickup solo (80-100%) • Tone kontrol roll-off 40% (atau BB615 solo P-Pickup).", "low_b_zoom": "Senar Low-B (Opsional drop oktav G1/D1 di outro) • Zoom B6: Studio Comp -> B15N Flip-Top Vintage Tube -> Cab 1x15 -> Warm Room Ambience."}, {"id": "2023-id-03", "region": "Dalam Negeri", "title": "Jiwa Yang Bersedih", "artist": "Ghea Indrawari", "year": "2023", "yr": "2023", "genre": "Indie Pop / Acoustic Ballad", "bpm": "72 BPM", "key": "C Major", "bassline": "Lyrical & supportive fingerstyle, masuk perlahan dengan sustain dalam, aksen halus mengikuti dinamika piano & string.", "ref_bass": "Fender P-Bass / Yamaha BB (Smooth & Versatile — fondasi low-mid hangat & bulat)", "rig": "Yamaha BB615", "rig_detail": "Aktif • Pickup P dominan (70% P / 30% J) • Low boost tipis + Treble flat agar lembut.", "low_b_zoom": "Senar Low-B (Nada C1 pada progresi klimaks akhir) • Zoom B6: Opto Comp -> Clean Tube DI -> B15N / Aguilar Tone Hammer -> Cab 1x15."}, {"id": "2023-id-04", "region": "Dalam Negeri", "title": "Tak Segampang Itu", "artist": "Anggi Marito", "year": "2023", "yr": "2023", "genre": "Pop Ballad", "bpm": "66 BPM", "key": "F Major", "bassline": "Emotional ballad foundation, permainan legato menyanyi pada register tengah, turun ke Low-B saat modulasi klimaks.", "ref_bass": "Yamaha BB Series / Fretless-inspired singing mid (Smooth & Versatile)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P/J seimbang (50/50) • Boost Mid (400-500Hz) tipis agar nada menyanyi di register tengah.", "low_b_zoom": "Senar Low-B (Nada F1 & D1 saat overtone/modulasi) • Zoom B6: Dual Comp -> Aguilar / EBS Clean Preamp -> Cab 4x10 -> Chorus tipis (15%)."}, {"id": "2023-id-05", "region": "Dalam Negeri", "title": "Nemen", "artist": "Gilga Sahid (GildCoustic)", "year": "2023", "yr": "2023", "genre": "Pop Jawa / Dangdut Koplo Akustik", "bpm": "134 BPM", "key": "A Minor", "bassline": "Pola sinkopasi kendang-bass khas Pop Jawa modern (punchy root-octave-fifth dengan transisi melodi cepat & hentakan Low-B).", "ref_bass": "Music Man StingRay / Fender P-Bass (Low-Mid Punch & Cutting)", "rig": "Yamaha BB615", "rig_detail": "Aktif • Pickup P/J (55% P / 45% J) • Boost Mid & Treble ringan agar attack jari menembus kendang.", "low_b_zoom": "Senar Low-B (Hentakan nada D1/C1 pada break kendang) • Zoom B6: Punchy Comp -> Hartke / Gallien-Krueger (GK) -> Cab 4x10 Aluminum."}, {"id": "2023-id-06", "region": "Dalam Negeri", "title": "Rayuan Perempuan Gila", "artist": "Nadin Amizah", "year": "2023", "yr": "2023", "genre": "Indie Folk / Waltz Pop (3/4)", "bpm": "116 BPM", "key": "D Major", "bassline": "Ketukan 3/4 (waltz groove) organik, woody, lembut di ketukan 1 dengan ghost slide manis antar akor.", "ref_bass": "Hofner Violin / Fender P-Bass (Woody & Organic — resonansi vintage hangat)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Neck Pickup 80% + Bridge 20% • Tone kontrol di 50% untuk karakter woody organik.", "low_b_zoom": "Senar Low-B (Nada D1 hangat di akhir bait) • Zoom B6: Optical Comp -> B15N Vintage Amp -> Cab 1x15 -> Plate Reverb halus."}, {"id": "2023-id-07", "region": "Dalam Negeri", "title": "Tertawan Hati", "artist": "Awdella", "year": "2023", "yr": "2023", "genre": "Pop Ballad", "bpm": "70 BPM", "key": "Bb Major", "bassline": "Fondasi sub-low dalam dan bersih, long sustain di bagian reff dengan filler pentatonik halus menjelang bridge.", "ref_bass": "Yamaha BB Series (Smooth & Versatile — bodi Alder full-bodied & rapi)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P 60% / J 40% • Low boost terukur untuk menjaga kejernihan nadanya.", "low_b_zoom": "Senar Low-B (Nada Bb1 pada progresi turun reff) • Zoom B6: Studio Comp -> Darkglass Vintage Microtubes (warmth) / SVT -> Cab 4x10."}, {"id": "2023-id-08", "region": "Dalam Negeri", "title": "Rungkad", "artist": "Happy Asmara", "year": "2023", "yr": "2023", "genre": "Dangdut Koplo / Pop Jawa Enerjik", "bpm": "138 BPM", "key": "F# Minor", "bassline": "Driving & percussive, lompatan oktaf cepat, syncopated slap/pop aksen pada transisi kendang dan sub-bass F#1.", "ref_bass": "Music Man StingRay / Yamaha TRBX (Punchy, Bright & Cutting)", "rig": "Yamaha BB615", "rig_detail": "Aktif • Blend J-Pickup dominan (40% P / 60% J) • Boost Treble & Bass untuk bite modern.", "low_b_zoom": "Senar Low-B (Nada D1/B0 saat drop koplo) • Zoom B6: Fast Attack Comp -> GK 800RB / Markbass Little Mark -> Cab 4x10 + Tweeter."}, {"id": "2023-id-09", "region": "Dalam Negeri", "title": "Satu-Satu", "artist": "Idgitaf", "year": "2023", "yr": "2023", "genre": "Indie Pop / Soul-Pop", "bpm": "88 BPM", "key": "E Major", "bassline": "Groovy mid-tempo pocket, permainan jari artikulatif dengan ghost notes tipis dan harmoni melodi yang intim.", "ref_bass": "Sire Marcus Miller / Fender Jazz Bass (Bright, Snappy & Articulate)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Kedua single-coil J penuh (100/100) • Tone 75% untuk kejernihan fingerstyle organik.", "low_b_zoom": "Senar Low-B (Nada B0/C#1 pada transisi bridge) • Zoom B6: Opto Comp -> Markbass / Fender Bassman -> Cab 2x10 / 4x10."}, {"id": "2023-id-10", "region": "Dalam Negeri", "title": "Cinderella (2023 Viral Re-Peak)", "artist": "Radja", "year": "2023", "yr": "2023", "genre": "Pop Rock Indonesia", "bpm": "124 BPM", "key": "E Major", "bassline": "Driving 8th-notes khas pop-rock, punchy low-mid, dan attack tegas mengikuti hentakan snare drum.", "ref_bass": "Fender Precision Bass / Yamaha BB (Low-Mid Punch)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P-Pickup 80% + J 20% • Boost Low-Mid 250Hz agar gritty dan bertenaga.", "low_b_zoom": "Senar Low-B (Nada B0 pada korus akhir) • Zoom B6: Bus Comp -> Ampeg SVT-CL -> Cab 8x10 -> Sedikit Tube Overdrive."}, {"id": "2023-intl-01", "region": "Luar Negeri", "title": "Flowers", "artist": "Miley Cyrus", "year": "2023", "yr": "2023", "genre": "Disco-Pop / Funk-Pop", "bpm": "118 BPM", "key": "A Minor", "bassline": "Iconic disco-funk octave groove, syncopated 16th-notes, staccato ketat, dan pergerakan kromatik sangat catchy.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller (Bright & Snappy — midrange rapi & artikulatif)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Kedua pickup J penuh (100/100) • Tone 85% untuk snap disco-funk yang crisp dan autentik.", "low_b_zoom": "Senar Low-B (Opsional aksen rendah C1/D1 di outro) • Zoom B6: 1176 Fast Comp -> Aguilar / Fender Bassman -> Cab 4x10."}, {"id": "2023-intl-02", "region": "Luar Negeri", "title": "Kill Bill", "artist": "SZA", "year": "2023", "yr": "2023", "genre": "Contemporary R&B / Neo-Soul", "bpm": "89 BPM", "key": "Ab Major", "bassline": "Laid-back R&B pocket, warm sub-bass, melodic slides di akhir bar, dan fondasi nada rendah Ab1 / Db1.", "ref_bass": "Fender P-Bass / Sire Marcus Miller V5 (Smooth, Warm & Organic)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Neck Pickup solo, Tone 45% (atau BB615 P-pickup solo untuk sub-low Ab1 padat).", "low_b_zoom": "Senar Low-B (Nada Ab1 & Db1 sangat krusial) • Zoom B6: Opto Comp -> B15N Flip-Top Tube -> Cab 1x15 -> Sub-Octave tipis."}, {"id": "2023-intl-03", "region": "Luar Negeri", "title": "Seven (feat. Latto)", "artist": "Jung Kook", "year": "2023", "yr": "2023", "genre": "UK Garage / Pop-R&B", "bpm": "125 BPM", "key": "B Minor", "bassline": "Syncopated UK Garage bounce, pola off-beat gesit, sub-bass B1 (open Low-B string!) yang sangat presisi & tight.", "ref_bass": "Music Man StingRay / Yamaha BB615 Aktif (Tight Low-B & Modern Punch)", "rig": "Yamaha BB615", "rig_detail": "Aktif • Pickup P/J 50/50 • Bass boost + Treble bersih agar open senar Low-B (B1) tight & perkusif.", "low_b_zoom": "Senar Low-B (Open string B1 menjadi tumpuan utama lagu) • Zoom B6: Dual Band Comp -> Darkglass B7K (clean) / Markbass -> Cab 4x10."}, {"id": "2023-intl-04", "region": "Luar Negeri", "title": "Cruel Summer (2023 Chart Peak)", "artist": "Taylor Swift", "year": "2023", "yr": "2023", "genre": "Synth-Pop / Electropop", "bpm": "170 BPM", "key": "A Major", "bassline": "High-energy synth-bass emulation, driving 8th-note pulse di chorus, transisi nada rendah D1 dengan sustain tebal.", "ref_bass": "Yamaha BB615 / Spector (Modern Punch & Thick Low-End)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P 60% / J 40% • EQ aktif boost Low & Upper-Mid untuk meniru kepadatan analog synth bass.", "low_b_zoom": "Senar Low-B (Nada D1 pada reff & bridge) • Zoom B6: Comp -> Bass Synth / Octaver paralel ringan + Ampeg SVT -> Cab 4x10."}, {"id": "2023-intl-05", "region": "Luar Negeri", "title": "Snooze", "artist": "SZA", "year": "2023", "yr": "2023", "genre": "Neo-Soul / Alternative R&B", "bpm": "72 BPM (143)", "key": "F Minor", "bassline": "Lush neo-soul groove, extended chord fills ekspresif di register atas, dan sub-bass F1/Eb1 yang lembut.", "ref_bass": "Sire Marcus Miller V5 / Fretless-style warmth (Smooth & Singing)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Blend Neck 70% + Bridge 30% • Tone 60% untuk kombinasi warmth dan artikulasi melodic fills.", "low_b_zoom": "Senar Low-B (Nada Eb1 & Db1 lembut) • Zoom B6: Opto Comp -> Aguilar Tone Hammer -> Cab 2x10 -> Stereo Chorus halus."}, {"id": "2023-intl-06", "region": "Luar Negeri", "title": "Die For You (Remix)", "artist": "The Weeknd & Ariana Grande", "year": "2023", "yr": "2023", "genre": "Synth-R&B / Pop-Soul", "bpm": "67 BPM (134)", "key": "C# Minor", "bassline": "Deep synth-R&B sub-bass, nada rendah C#1 dan B0 (open Low-B!) dengan glide halus & aksen syncopated.", "ref_bass": "Yamaha BB615 / G&L Tribute Active (Deep Sub & Smooth)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P 70% / J 30% • Boost Bass untuk mengunci nada B0 & C#1 secara bersih tanpa muddy.", "low_b_zoom": "Senar Low-B (Nada rendah B0 & C#1 di setiap putaran reff) • Zoom B6: Studio Comp -> Monosynth / Sub-Octave blend halus + Clean DI -> Cab 1x15."}, {"id": "2023-intl-07", "region": "Luar Negeri", "title": "Cupid (Twin Version)", "artist": "FIFTY FIFTY", "year": "2023", "yr": "2023", "genre": "Retro Disco-Pop / City Pop", "bpm": "120 BPM", "key": "B Minor", "bassline": "Bouncy retro-disco bassline, lompatan oktaf ringan, ghost notes ceria, dan walking chromatic ala City Pop.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller (Bright, Snappy & Retro)", "rig": "Sire Marcus Miller V5", "rig_detail": "Pasif • Kedua single-coil J aktif (100/100) • Tone 80% untuk nuansa retro City Pop yang renyah.", "low_b_zoom": "Senar Low-B (Nada B1 open/fretted saat transisi) • Zoom B6: Fast Comp -> Fender Bassman / Hartke -> Cab 4x10."}, {"id": "2023-intl-08", "region": "Luar Negeri", "title": "As It Was (2023 Global Staple)", "artist": "Harry Styles", "year": "2023", "yr": "2023", "genre": "Synth-Pop / New Wave", "bpm": "174 BPM", "key": "A Major", "bassline": "Energetic New Wave / 80s driving bassline, pola 8th-note konsisten dengan melodi hook di setiap pergantian bar.", "ref_bass": "Fender Precision Bass / Rickenbacker (Punchy & Cutting)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P-Pickup 75% + J 25% • Boost Treble tipis untuk karakter pick-like attack.", "low_b_zoom": "Senar Low-B (Nada D1 pada hook bridge) • Zoom B6: Comp -> Ampeg SVT / GK 800RB -> Cab 4x10 -> Stereo Chorus tipis ala 80s."}, {"id": "2023-intl-09", "region": "Luar Negeri", "title": "Calm Down", "artist": "Rema & Selena Gomez", "year": "2023", "yr": "2023", "genre": "Afrobeats / Afro-Pop", "bpm": "107 BPM", "key": "B Major", "bassline": "Hypnotic Afrobeats log-drum & sub-bass groove, pola sinkopasi afro yang bouncy, bertumpu pada nada B1.", "ref_bass": "Fender P-Bass / Yamaha BB615 (Fat, Warm & Punchy Sub)", "rig": "Yamaha BB615", "rig_detail": "Aktif • Solo P-Pickup (85% P / 15% J) • Treble cut tipis, Low boost untuk simulasi log drum bulat.", "low_b_zoom": "Senar Low-B (Open string B1 / fretted B1 sebagai jangkar groove) • Zoom B6: Heavy Opto Comp -> B15N / Markbass -> Cab 1x15."}, {"id": "2023-intl-10", "region": "Luar Negeri", "title": "Creepin'", "artist": "Metro Boomin, The Weeknd & 21 Savage", "year": "2023", "yr": "2023", "genre": "Dark R&B / Trap-Soul", "bpm": "98 BPM", "key": "C# Minor", "bassline": "Heavy 808 sub-bass & dark R&B sustain, perpindahan nada rendah C#1 - B0 - A0 dengan slide dramatis.", "ref_bass": "Yamaha BB615 / Ibanez BTB (Tight Low-B & Deep Sub)", "rig": "Yamaha BB615", "rig_detail": "Aktif • P 65% / J 35% • EQ aktif boost Low 60Hz untuk bobot 808 yang padat dan bersih.", "low_b_zoom": "Senar Low-B (Nada C#1 - B0 - A0 turun) • Zoom B6: Studio Comp -> Sub-Octaver (blend 25%) + Darkglass Vintage -> Cab 4x10."}, {"id": "2022-id-01", "region": "Dalam Negeri", "title": "Hati-Hati di Jalan", "artist": "Tulus", "year": "2022", "yr": "2022", "genre": "Pop Orchestral / Ballad", "bpm": "76 BPM", "key": "F# Major / D# Minor", "bassline": "Melodic sustained whole/half notes, warm low-B sub-octave swells di chorus akhir", "ref_bass": "Fender Precision Bass / Yamaha BB Series (Smooth & Versatile • Split-Coil P • Roundwound hangat)", "rig": "Yamaha BB615", "rig_detail": "Konfigurasi P/J Alnico 5 aktif memberikan fondasi warm & full-bodied untuk menopang aransemen orkestra megah.", "low_b_zoom": "Manfaatkan senar Low-B fret ke-2 (C#2) & fret ke-7 (F#2) pada klimaks. Zoom B6: Preamp hangat (Ampeg B-15 / Aguilar) + Opto Compressor rasio 3:1."}, {"id": "2022-id-02", "region": "Dalam Negeri", "title": "Tak Ingin Usai", "artist": "Keisya Levronka", "year": "2022", "yr": "2022", "genre": "Pop Ballad / Power Ballad", "bpm": "70 BPM", "key": "C Major / A Minor", "bassline": "Dynamic ballad foundation, legato sustain, dramatic low-B drop di modulasi & nada tinggi", "ref_bass": "Yamaha BB Series / G&L Tribute L2000 (Smooth & Versatile • P/J Aktif • Roundwound)", "rig": "Yamaha BB615", "rig_detail": "Active 3-Band EQ pada bodi Alder menjaga sustain panjang saat transisi dinamika lembut menuju modulasi klimaks.", "low_b_zoom": "Gunakan Low-B fret ke-1 (C2) & fret ke-3 (D2) saat modulasi chorus akhir. Zoom B6: Studio Comp + SWR/EBS clean preamp + Chorus stereo sangat tipis."}, {"id": "2022-id-03", "region": "Dalam Negeri", "title": "Rumah Singgah", "artist": "Fabio Asher", "year": "2022", "yr": "2022", "genre": "Pop Soul / Acoustic Ballad", "bpm": "74 BPM", "key": "Bb Major / G Minor", "bassline": "Soulful melodic fills, warm root-fifth groove, expressive legato slides", "ref_bass": "Fender Precision Bass / Squier Classic Vibe (Warm & Punchy • Split-Coil Pasif/Aktif)", "rig": "Yamaha BB615", "rig_detail": "Fokuskan blend ke pickup Split-Coil P dengan sedikit boost low-mid untuk mendapatkan karakter bulat yang intim.", "low_b_zoom": "Senar Low-B fret ke-3 (D2) & fret ke-6 (F2) untuk pedal note bridge. Zoom B6: Ampeg B-15 Flip-Top sim + Tube Preamp hangat."}, {"id": "2022-id-04", "region": "Dalam Negeri", "title": "Kisah Sempurna", "artist": "Mahalini", "year": "2022", "yr": "2022", "genre": "Pop Rock / Power Ballad", "bpm": "75 BPM", "key": "E Major", "bassline": "Driving eighth-note chorus build-up, punchy low-mid lock bersama kick & gitar distorsi", "ref_bass": "Yamaha BB Series / Fender PJ Bass (Low-Mid Punch & Versatile • Roundwound)", "rig": "Yamaha BB615", "rig_detail": "Kombinasi P/J aktif dengan growl mid-range Alnico 5 memastikan bass tidak tenggelam saat full-band rock masuk di chorus.", "low_b_zoom": "Senar Low-B fret ke-5 (E2) memberi bobot sub lebih tebal daripada E3 terbuka. Zoom B6: Ampeg SVT sim + Drive tipis di chorus."}, {"id": "2022-id-05", "region": "Dalam Negeri", "title": "Sisa Rasa", "artist": "Mahalini", "year": "2022", "yr": "2022", "genre": "Pop Ballad / Contemporary Pop", "bpm": "72 BPM", "key": "G Major", "bassline": "Lyrical fretless-style phrasing, smooth glissando, dynamic swell", "ref_bass": "Fender Jazz Bass / Fretless Singing Tone (Smooth & Melodic • Dual Single-Coil)", "rig": "Sire Marcus Miller V5", "rig_detail": "Karakter pasif J-Style yang organik dengan pickup bridge sedikit lebih menonjol menghasilkan nuansa bernyanyi (singing tone) ala fretless.", "low_b_zoom": "Low-B fret ke-3 (D2) untuk kedalaman akhir refrain. Zoom B6: Avalon U5 / Aguilar clean DI + Opto Comp lembut."}, {"id": "2022-id-06", "region": "Dalam Negeri", "title": "Tutur Batin", "artist": "Yura Yunita", "year": "2022", "yr": "2022", "genre": "Pop Soul / Orchestral Pop", "bpm": "80 BPM", "key": "Eb Major", "bassline": "Soulful syncopated groove, warm round-bottom, dynamic ghost-note accents", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass (Smooth & Organic • Pasif J-Style)", "rig": "Sire Marcus Miller V5", "rig_detail": "Respons dinamis sirkuit pasif V5 sangat peka menangkap nuansa sentuhan jari lembut hingga aksen soul yang emosional.", "low_b_zoom": "Low-B fret ke-4 (Eb2) mengunci nada dasar Eb Major dengan mulus tanpa perlu drop-tuning. Zoom B6: Fender Bassman sim + Opto Comp."}, {"id": "2022-id-07", "region": "Dalam Negeri", "title": "Mesin Waktu", "artist": "Budi Doremi", "year": "2022", "yr": "2022", "genre": "Acoustic Pop / Folk-Pop", "bpm": "86 BPM", "key": "D Major", "bassline": "Woody organic root-fifth, bouncy acoustic-feel groove, clean fingerstyle", "ref_bass": "Epiphone Viola / Hofner / Fender P-Bass Pasif (Woody & Organic • Tone Warm)", "rig": "Sire Marcus Miller V5", "rig_detail": "Gunakan pickup neck single-coil secara dominan dengan knob Tone di 45% untuk simulasi resonansi kayu akustik yang hangat.", "low_b_zoom": "Low-B fret ke-3 (D2) sebagai aksen penutup lembut. Zoom B6: Tube Preamp hangat + boost 250Hz ringan."}, {"id": "2022-id-08", "region": "Dalam Negeri", "title": "Janji Setia", "artist": "Tiara Andini", "year": "2022", "yr": "2022", "genre": "Pop R&B Ballad", "bpm": "78 BPM", "key": "Ab Major", "bassline": "Modern R&B sub-bass glide, clean fingerstyle, tight pocket", "ref_bass": "G&L Tribute L2000 / Yamaha BB615 (Smooth & Versatile • Aktif EQ)", "rig": "Yamaha BB615", "rig_detail": "Active 3-Band EQ memungkinkan pemangkasan treble tipis sambil mengangkat sub-bass agar menyatu sempurna dengan aransemen R&B modern.", "low_b_zoom": "Low-B fret ke-1 (C2) & fret ke-4 (Eb2) wajib untuk jangkauan sub-bass Ab Major. Zoom B6: Markbass / EBS clean preamp + Dual Comp."}, {"id": "2022-id-09", "region": "Dalam Negeri", "title": "Bertaut", "artist": "Nadin Amizah", "year": "2022", "yr": "2022", "genre": "Indie Folk / Chamber Pop", "bpm": "68 BPM", "key": "F Major", "bassline": "Minimalist woody upright-like sustain, warm fingerstyle pad", "ref_bass": "Double Bass / Epiphone Viola / P-Bass Flatwound (Woody & Organic)", "rig": "Sire Marcus Miller V5", "rig_detail": "Petik lembut di dekat pangkal neck dengan pickup neck pasif & Tone 30% untuk meniru karakter kontrabas pizzicato yang intim.", "low_b_zoom": "Low-B fret ke-1 (C2) untuk pedal point atmosferik. Zoom B6: Ampeg B-15 sim + Room Reverb tipis."}, {"id": "2022-id-10", "region": "Dalam Negeri", "title": "Runtuh", "artist": "Feby Putri feat. Fiersa Besari", "year": "2022", "yr": "2022", "genre": "Indie Acoustic / Folk Pop", "bpm": "76 BPM", "key": "C Major", "bassline": "Intimate melodic counter-melody, warm organic low-end", "ref_bass": "Yamaha BB Series / Squier Classic Vibe P-Bass (Woody & Smooth)", "rig": "Yamaha BB615", "rig_detail": "Pickup Split-Coil P dengan Active Treble dipangkas dan Low-Mid sedikit diangkat memberi ruang frekuensi luas bagi vokal duet.", "low_b_zoom": "Low-B fret ke-1 (C2) memberi fondasi hangat di bawah vokal rendah. Zoom B6: Flip-Top B-15 + Opto Comp ringan."}, {"id": "2022-id-11", "region": "Dalam Negeri", "title": "Peri Cintaku", "artist": "Ziva Magnolya", "year": "2022", "yr": "2022", "genre": "Pop Orchestral / Ballad", "bpm": "73 BPM", "key": "Bb Major", "bassline": "Dramatic orchestral low-end, clean sustained notes, sweeping octave jumps", "ref_bass": "Yamaha BB615 / Cort Artisan (Smooth & Versatile • P/J Aktif)", "rig": "Yamaha BB615", "rig_detail": "Headroom aktif P/J BB615 menjaga kejelasan setiap lompatan oktaf dari intro piano lembut menuju orkestra penuh.", "low_b_zoom": "Low-B fret ke-3 (D2) pada transisi ke chorus akhir. Zoom B6: Avalon/Clean Studio Preamp + Dual Compressor."}, {"id": "2022-id-12", "region": "Dalam Negeri", "title": "Sang Dewi", "artist": "Lyodra & Andi Rianto", "year": "2022", "yr": "2022", "genre": "Symphonic Pop / Diva Ballad", "bpm": "70 BPM", "key": "C Major -> Eb Major", "bassline": "Grand symphonic foundation, powerful octave pedal notes, crisp articulation di klimaks", "ref_bass": "Yamaha BB615 / Spector / Sadowsky (Clean & Commanding Low-End)", "rig": "Yamaha BB615", "rig_detail": "Output aktif bertenaga dan artikulasi pickup P/J Alnico 5 sanggup mengimbangi aransemen simfoni besar Andi Rianto.", "low_b_zoom": "Low-B fret ke-1 (C2) lalu fret ke-4 (Eb2) setelah modulasi nada tinggi untuk dentuman klimaks yang megah. Zoom B6: SWR/Aguilar preamp + 160 Comp."}, {"id": "2022-intl-01", "region": "Luar Negeri", "title": "As It Was", "artist": "Harry Styles", "year": "2022", "yr": "2022", "genre": "Synth-Pop / Indie Pop", "bpm": "174 BPM", "key": "F# Minor / A Major", "bassline": "Driving eighth-note pulse, bright punchy finger/pick attack, infectious melodic hook", "ref_bass": "Fender Precision Bass / Rickenbacker 4003 (Bright & Punchy Pop-Rock • Roundwound)", "rig": "Yamaha BB615", "rig_detail": "Pickup P/J aktif dengan boost upper-mid (800Hz–1.2kHz) menghasilkan gigitan attack yang sangat menonjol di mix pop modern.", "low_b_zoom": "Low-B fret ke-2 (C#2) pada variasi bassline di bagian outro. Zoom B6: Ampeg SVT / SansAmp drive tipis + 1176 Fast Comp."}, {"id": "2022-intl-02", "region": "Luar Negeri", "title": "Bad Habit", "artist": "Steve Lacy", "year": "2022", "yr": "2022", "genre": "Alternative R&B / Neo-Soul / Indie Funk", "bpm": "169 BPM", "key": "C# Minor / E Major", "bassline": "Syncopated neo-soul groove, bouncy fingerstyle, melodic chromatic runs", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass (Bright & Snappy + Neo-Soul)", "rig": "Sire Marcus Miller V5", "rig_detail": "Roasted maple neck & dual single-coil pasif V5 memberikan artikulasi cepat untuk isian kromatik dan groove neo-soul Steve Lacy.", "low_b_zoom": "Low-B fret ke-2 (C#2) untuk aksen turun di akhir progresi. Zoom B6: Fender Bassman sim + Opto Comp + Auto-Wah tipis di bridge."}, {"id": "2022-intl-03", "region": "Luar Negeri", "title": "About Damn Time", "artist": "Lizzo", "year": "2022", "yr": "2022", "genre": "Nu-Disco / Funk-Pop", "bpm": "109 BPM", "key": "Eb Minor", "bassline": "Iconic funky octave slap & pop, tight sixteenth-note disco groove, super snappy", "ref_bass": "Music Man StingRay / Fender Jazz Bass / Sire V5 (Bright & Snappy Funk)", "rig": "Sire Marcus Miller V5", "rig_detail": "Karakter J-Style pasif yang garing dan transien cepat menjadikan Sire V5 senjata utama untuk teknik slap & pop disco-funk.", "low_b_zoom": "Low-B fret ke-4 (Eb2) sangat krusial untuk slap octave drop di nada dasar Eb Minor! Zoom B6: SWR/Hartke bright preamp + Fast Comp."}, {"id": "2022-intl-04", "region": "Luar Negeri", "title": "CUFF IT", "artist": "Beyoncé", "year": "2022", "yr": "2022", "genre": "Disco-Funk / R&B Dance", "bpm": "115 BPM", "key": "G Major / E Minor", "bassline": "Classic Chic-inspired disco octave groove, percussive fingerstyle & slap accents", "ref_bass": "Music Man StingRay / Fender Jazz Bass (Bright & Snappy)", "rig": "Sire Marcus Miller V5", "rig_detail": "Kedua pickup single-coil terbuka penuh menghasilkan mid-scoop alami khas disco klasik Bernard Edwards dengan snap jernih.", "low_b_zoom": "Low-B fret ke-5 (E2) untuk variasi groove akhir. Zoom B6: Clean Studio DI / Markbass + Dual Band Comp."}, {"id": "2022-intl-05", "region": "Luar Negeri", "title": "Anti-Hero", "artist": "Taylor Swift", "year": "2022", "yr": "2022", "genre": "Synth-Pop / Pop Rock", "bpm": "97 BPM", "key": "E Major", "bassline": "Steady synth-locked pulse, warm low-end cushion, dynamic chorus lift", "ref_bass": "Yamaha BB615 / Fender PJ Bass (Smooth & Versatile)", "rig": "Yamaha BB615", "rig_detail": "Pickup Split-Coil P dengan Active Bass boost menciptakan bantalan nada rendah yang tebal menyerupai kombinasi synth & bass elektrik.", "low_b_zoom": "Low-B fret ke-5 (E2) & fret ke-4 (Eb2) pada gerakan turun chorus. Zoom B6: Clean Preamp + Octaver/Synth layer tipis."}, {"id": "2022-intl-06", "region": "Luar Negeri", "title": "Until I Found You", "artist": "Stephen Sanchez", "year": "2022", "yr": "2022", "genre": "Retro Pop / '50s Doo-Wop Soul", "bpm": "101 BPM", "key": "Bb Major", "bassline": "Vintage walking root-fifth pattern, warm woody thump, '50s authenticity", "ref_bass": "Fender Precision Bass / Hofner Violin Bass (Woody & Vintage P-Bass)", "rig": "Sire Marcus Miller V5", "rig_detail": "Gunakan pickup neck single-coil saja, Tone ditutup ke 25%, serta teknik palm-muting ringan untuk nuansa rekaman vintage 1950-an.", "low_b_zoom": "Low-B fret ke-3 (D2) untuk penutup klasik yang hangat. Zoom B6: Ampeg B-15 Flip-Top tube sim + Opto Comp."}, {"id": "2022-intl-07", "region": "Luar Negeri", "title": "Glimpse of Us", "artist": "Joji", "year": "2022", "yr": "2022", "genre": "Piano Ballad / Alt-Pop", "bpm": "85 BPM", "key": "Ab Major / F Minor", "bassline": "Sparse sub-bass swells, emotional sustained low notes, minimal space", "ref_bass": "Yamaha BB615 / Ibanez SR (Smooth Sub-Bass • Aktif EQ)", "rig": "Yamaha BB615", "rig_detail": "Active EQ dengan Treble dipangkas -40% dan Bass +20% mengubah BB615 menjadi penghasil sub-bass sinematik yang halus.", "low_b_zoom": "Low-B fret ke-1 (C2) & fret ke-4 (Eb2) memegang peran utama register sub-bass lagu ini. Zoom B6: Clean Tube Preamp + Slow Opto Comp."}, {"id": "2022-intl-08", "region": "Luar Negeri", "title": "Unholy", "artist": "Sam Smith & Kim Petras", "year": "2022", "yr": "2022", "genre": "Dark Pop / Hyperpop-R&B", "bpm": "131 BPM", "key": "F# Phrygian Dominant", "bassline": "Heavy sub-bass drop, aggressive Phrygian riff, modern gritty growl", "ref_bass": "Dingwall / Warwick / Spector / Yamaha BB615 Aktif (Tight Low-B & Modern Growl)", "rig": "Yamaha BB615", "rig_detail": "Sirkuit aktif bertenaga tinggi dengan boost pada 60Hz & 1.5kHz mampu mereplikasi beratnya drop sub-bass modern dengan agresif.", "low_b_zoom": "Low-B fret ke-2 (C#2) wajib digunakan untuk riff Phrygian yang gelap dan masif. Zoom B6: Darkglass B7K / Monolith drive + Sub-Octaver."}, {"id": "2022-intl-09", "region": "Luar Negeri", "title": "Out of Time", "artist": "The Weeknd", "year": "2022", "yr": "2022", "genre": "City Pop / '80s R&B-Funk", "bpm": "93 BPM", "key": "F Major / D Minor", "bassline": "Japanese City-Pop slap & thumb-plucked groove, melodic pentatonic fills, crisp & warm", "ref_bass": "Sire Marcus Miller V5 / Yamaha BB Series / Fender Jazz Bass (Bright, Snappy & Smooth)", "rig": "Sire Marcus Miller V5", "rig_detail": "Karakter J-Style pasif yang jernih dan artikulatif sangat autentik untuk gaya groove City-Pop Jepang era 80-an.", "low_b_zoom": "Low-B fret ke-1 (C2) & fret ke-3 (D2) pada aksen turnaround. Zoom B6: SWR/Aguilar preamp + Stereo Chorus tipis + 160 Comp."}, {"id": "2022-intl-10", "region": "Luar Negeri", "title": "Kill Bill", "artist": "SZA", "year": "2022", "yr": "2022", "genre": "Alt-R&B / Neo-Soul", "bpm": "89 BPM", "key": "Ab Major / F Minor", "bassline": "Laid-back pocket groove, melodic slides, thick warm bottom", "ref_bass": "Fender Jazz Bass / Sire V5 / G&L Tribute L2000 (Smooth R&B & Soul)", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck single-coil 100% + Bridge 70% dengan Tone 60% menghadirkan pocket groove R&B yang santai namun tetap jelas artikulasinya.", "low_b_zoom": "Low-B fret ke-1 (C2) & fret ke-4 (Eb2) di bagian chorus. Zoom B6: Fender Bassman sim + Opto Comp + Analog Chorus tipis."}, {"id": "2022-intl-11", "region": "Luar Negeri", "title": "Heat Waves", "artist": "Glass Animals", "year": "2022", "yr": "2022", "genre": "Psychedelic Pop / Indie R&B", "bpm": "81 BPM", "key": "B Major / G# Minor", "bassline": "Bouncy syncopated sub-groove, thick round low-end, hypnotic repetition", "ref_bass": "Yamaha BB615 / Ibanez Talman / Fender P-Bass (Punchy & Warm)", "rig": "Yamaha BB615", "rig_detail": "Split-coil P + Active Bass & Low-Mid boost menjaga pantulan (bounce) sub-groove tetap padat sepanjang lagu.", "low_b_zoom": "Open senar Low-B (B1) langsung menjadi nada dasar B Major lagu ini—menghasilkan dentuman rendah paling penuh! Zoom B6: Ampeg SVT + Dual Comp."}, {"id": "2022-intl-12", "region": "Luar Negeri", "title": "Running Up That Hill (A Deal with God)", "artist": "Kate Bush", "year": "2022", "yr": "2022", "genre": "Art Pop / Synth-Rock", "bpm": "108 BPM", "key": "C Minor", "bassline": "Relentless driving 16th/8th-note pulse, dramatic Fairlight-style punch, dark tension", "ref_bass": "Fender Precision Bass / Warwick / Yamaha BB615 (Low-Mid Punch & Growl)", "rig": "Yamaha BB615", "rig_detail": "P/J aktif memberikan stabilitas dinamika dan mid-range growl yang tajam untuk menjaga tensi ritmis hampir 5 menit.", "low_b_zoom": "Low-B fret ke-1 (C2) memberi tenaga ekstra pada pulse nada C Minor. Zoom B6: Ampeg SVT + 1176 Comp + Flanger/Chorus '80s tipis."}, {"id": "2021-id-01", "region": "Dalam Negeri", "title": "Sisa Rasa", "artist": "Mahalini", "year": "2021", "yr": "2021", "genre": "Pop Ballad / Orchestral Pop", "bpm": "68 BPM", "key": "G Major -> A Major (Modulasi)", "bassline": "Melodic Fingerstyle & Dynamic Low-B Swells", "ref_bass": "Yamaha BB Series / Fender PJ Bass (Smooth, Warm & Versatile)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ • Roundwound", "low_b_zoom": "Sangat krusial untuk menjangkau nada rendah D2 & C2 saat modulasi chorus terakhir ke A Major agar terdengar megah dan dalam. • Zoom B6: Optical Compressor halus + preamp hangat berkarakter Aguilar Tone Hammer / B-Man dengan sedikit mid-warmth."}, {"id": "2021-id-02", "region": "Dalam Negeri", "title": "Mesin Waktu", "artist": "Budi Doremi", "year": "2021", "yr": "2021", "genre": "Pop Akustik / Ballad", "bpm": "74 BPM", "key": "C Major", "bassline": "Warm Melodic Counter-Melody & Legato", "ref_bass": "Fender Precision Bass (P-Bass) (Tebal, Warm & Low-Mid Fokus)", "rig": "Yamaha BB615", "rig_detail": "Split-Coil P • Pasif / EQ Flat • Flatwound / Warm Roundwound", "low_b_zoom": "Gunakan senar Low-B (nada C2 & D2) untuk sustain panjang (whole notes) pada bridge menuju klimaks. • Zoom B6: Ampeg B-15 Flip-Top simulator dengan Studio Comp lembut untuk nuansa kayu organik yang intim."}, {"id": "2021-id-03", "region": "Dalam Negeri", "title": "Bertaut", "artist": "Nadin Amizah", "year": "2021", "yr": "2021", "genre": "Indie Folk / Chamber Pop", "bpm": "72 BPM", "key": "E Major", "bassline": "Minimalist Sub-Foundation & Expressive Glissando", "ref_bass": "Fender Precision Bass / Fretless-Inspired Warmth (Woody & Organic)", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck Single-Coil / Split-Coil P • Pasif • Flatwound", "low_b_zoom": "Manfaatkan senar Low-B untuk menyentuh nada rendah B1 dan E1 secara halus sebagai selimut sub di penutup lagu. • Zoom B6: Warm Tube Preamp DI dengan Low-Pass Filter ringan agar bebas suara gesekan senar dan menyatu dengan gitar akustik."}, {"id": "2021-id-04", "region": "Dalam Negeri", "title": "Pesawat Kertas 365 Hari", "artist": "JKT48", "year": "2021", "yr": "2021", "genre": "J-Pop / Indonesian Pop Rock", "bpm": "118 BPM", "key": "G Major", "bassline": "Driving Melodic Eighth-Notes & Octave Jumps", "ref_bass": "Fender Jazz Bass (J-Bass) / Yamaha BB Series (Bright, Articulate & Punchy)", "rig": "Yamaha BB615", "rig_detail": "Kombinasi P/J Seimbang • Aktif 3-Band EQ • Roundwound", "low_b_zoom": "Membantu transisi melodis turun ke nada D2 dan C2 sebelum masuk chorus tanpa kehilangan ketegangan senar. • Zoom B6: SWR / Hartke-style clean punchy amp + 160-style Compressor untuk menjaga kejelasan setiap not ke-8."}, {"id": "2021-id-05", "region": "Dalam Negeri", "title": "It's Only Me", "artist": "Kaleb J", "year": "2021", "yr": "2021", "genre": "R&B / Neo-Soul Pop", "bpm": "86 BPM", "key": "Eb Major / C Minor", "bassline": "Laid-Back Neo-Soul Pocket, Ghost Notes & Syncopated R&B", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass (Responsif, Snappy & Organik)", "rig": "Sire Marcus Miller V5", "rig_detail": "Dual Single-Coil J • Pasif Murni • Roundwound", "low_b_zoom": "Akses nyaman nada rendah Eb2, Db2, dan C2 dalam satu posisi tangan (fret 1–4 senar B) untuk groove R&B santai. • Zoom B6: EBS / Aguilar Tone Hammer clean preamp + Opto Comp dengan sedikit boost di 100 Hz dan 1.5 kHz."}, {"id": "2021-id-06", "region": "Dalam Negeri", "title": "Melukis Senja", "artist": "Budi Doremi", "year": "2021", "yr": "2021", "genre": "Pop Folk / Acoustic Pop", "bpm": "84 BPM", "key": "G Major", "bassline": "Steady Root-Fifth Groove & Warm Chorus Lift", "ref_bass": "Fender Precision Bass / Squier Classic Vibe (Warm & Classic)", "rig": "Yamaha BB615", "rig_detail": "Split-Coil P Dominan • Aktif Flat / Pasif • Roundwound", "low_b_zoom": "Dipakai untuk aksen nada rendah D2 pada turnaround menuju chorus akhir. • Zoom B6: Fender Bassman simulator hangat dengan kompresi rasio ringan (3:1) untuk menjaga dinamika."}, {"id": "2021-id-07", "region": "Dalam Negeri", "title": "To The Bone", "artist": "Pamungkas", "year": "2021", "yr": "2021", "genre": "Indie Pop / Alternative Soul", "bpm": "96 BPM", "key": "F Major", "bassline": "Hypnotic Ostinato Groove & Melodic Bridge", "ref_bass": "Fender Precision Bass (P-Bass) / Ibanez Talman (Low-Mid Punch & Vintage)", "rig": "Yamaha BB615", "rig_detail": "Split-Coil P Alnico 5 • Aktif/Pasif • Roundwound", "low_b_zoom": "Menambah bobot sub-bass pada bagian outro panjang tanpa mengubah posisi jari kiri. • Zoom B6: Ampeg SVT-CL dengan drive tabung tipis agar karakter indie-soul terdengar tebal dan sedikit gritty."}, {"id": "2021-id-08", "region": "Dalam Negeri", "title": "Runtuh", "artist": "Feby Putri feat. Fiersa Besari", "year": "2021", "yr": "2021", "genre": "Indie Folk / Acoustic Ballad", "bpm": "76 BPM", "key": "A Major", "bassline": "Subtle Warm Pedal Tones & Gentle Fingerpicked Pulse", "ref_bass": "Hofner Violin / Double Bass Warmth (Woody, Bulat & Intim)", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck Single-Coil J • Pasif (Tone 40%) • Flatwound / Roundwound Lembut", "low_b_zoom": "Memudahkan pengambilan nada rendah D2 dan E2 secara lembut di fret 3 dan 5. • Zoom B6: Acoustic / Tube Preamp DI bersih dengan Low-Cut di 35 Hz agar sub tetap rapi dan tidak boomy."}, {"id": "2021-id-09", "region": "Dalam Negeri", "title": "Bawa Dia Kembali", "artist": "Mahalini", "year": "2021", "yr": "2021", "genre": "Pop Ballad", "bpm": "70 BPM", "key": "D Major", "bassline": "Emotional Ballad Support & Octave Dynamics", "ref_bass": "Yamaha BB Series / G&L Tribute (Full-Bodied, Smooth & Versatile)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ • Roundwound", "low_b_zoom": "Ideal untuk menahan nada rendah D2 & B1 di akhir chorus dramatis. • Zoom B6: Dual Compressor + preamp Aguilar / Darkglass clean mode untuk sustain panjang dan jernih."}, {"id": "2021-id-10", "region": "Dalam Negeri", "title": "Bismillah Cinta", "artist": "Ungu & Lesti", "year": "2021", "yr": "2021", "genre": "Pop Religi / Rock Ballad", "bpm": "78 BPM", "key": "D Minor", "bassline": "Solid Rock-Ballad Anchor & Dramatic Drum-Lock", "ref_bass": "Music Man StingRay / Yamaha BB Series (Punchy, Tebal & Growl)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ (Boost Bass & Low-Mid) • Roundwound", "low_b_zoom": "Senjata utama saat progresi turun ke Bb1 dan A1 pada chorus klimaks. • Zoom B6: Ampeg SVT dengan sedikit overdrive hangat agar mengunci kick drum dengan padat."}, {"id": "2021-intl-01", "region": "Luar Negeri", "title": "Levitating", "artist": "Dua Lipa", "year": "2021", "yr": "2021", "genre": "Nu-Disco / Funk Pop", "bpm": "103 BPM", "key": "B Minor", "bassline": "Iconic Nu-Disco Octave-Pop & Syncopated Sixteenth-Notes", "ref_bass": "Music Man StingRay / Fender Jazz Bass (Bright, Snappy & Mid-Scooped)", "rig": "Sire Marcus Miller V5", "rig_detail": "Dual Single-Coil J • Pasif Full Open • Roundwound", "low_b_zoom": "Nada dasar B Minor berpusat langsung pada senar ke-5 terbuka (Low-B) dan oktavnya, membuat groove disko jauh lebih bertenaga. • Zoom B6: Markbass / Gallien-Krueger clean punchy amp + 160 Comp + opsi Envelope Filter tipis pada bagian break."}, {"id": "2021-intl-02", "region": "Luar Negeri", "title": "Leave The Door Open", "artist": "Silk Sonic (Bruno Mars & Anderson .Paak)", "year": "2021", "yr": "2021", "genre": "Retro R&B / Philadelphia Soul", "bpm": "74 BPM", "key": "C Major (Modulasi Kromatik)", "bassline": "Silky '70s Soul Glides, Melodic Fills & Expressive Vibrato", "ref_bass": "Fender Precision Bass (P-Bass) / Squier Classic Vibe '60s (Vintage Motown Warmth)", "rig": "Sire Marcus Miller V5", "rig_detail": "Neck Pickup Dominan • Pasif (Tone 70%) • Flatwound / Warm Roundwound", "low_b_zoom": "Memudahkan akses nada rendah C2 & D2 yang tebal saat masuk chorus tanpa kehilangan rasa vintage. • Zoom B6: Ampeg B-15 tube preamp + Optical Comp hangat ala rekaman pita analog tahun 1970-an."}, {"id": "2021-intl-03", "region": "Luar Negeri", "title": "drivers license", "artist": "Olivia Rodrigo", "year": "2021", "yr": "2021", "genre": "Power Ballad / Alt-Pop", "bpm": "72 BPM", "key": "Bb Major", "bassline": "Sub-Heavy Synth-Bass Transition to Driving Alt-Pop Bridge", "ref_bass": "Yamaha BB Series / Fender Precision Bass (Deep Low-End & Smooth)", "rig": "Yamaha BB615", "rig_detail": "Split-Coil P Dominan • Aktif 3-Band EQ (Boost Bass) • Roundwound", "low_b_zoom": "Sangat vital untuk menjangkau nada rendah Eb2 dan Bb1 saat sub-bass masuk di bagian bridge. • Zoom B6: Aguilar Tone Hammer / Darkglass clean sub-boost + Sub-Octaver tipis untuk karakter synth-bass."}, {"id": "2021-intl-04", "region": "Luar Negeri", "title": "good 4 u", "artist": "Olivia Rodrigo", "year": "2021", "yr": "2021", "genre": "Pop Punk / Alt-Rock", "bpm": "166 BPM", "key": "A Major / F# Minor", "bassline": "High-Energy Pop-Punk Eighth-Notes & Aggressive Attack", "ref_bass": "Fender Precision Bass (P-Bass) / Music Man StingRay (Low-Mid Punch & Aggressive Bite)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ (Boost Mid & Treble) • Roundwound", "low_b_zoom": "Berguna untuk aksen hentakan berat D2 & C#2 pada transisi menuju breakdown rock. • Zoom B6: Ampeg SVT + SansAmp Bass Driver DI grit ringan agar tetap menonjol di atas distorsi gitar."}, {"id": "2021-intl-05", "region": "Luar Negeri", "title": "Stay", "artist": "The Kid LAROI & Justin Bieber", "year": "2021", "yr": "2021", "genre": "Synth-Pop / Pop Rock", "bpm": "170 BPM", "key": "C Major", "bassline": "Relentless Driving Pulse & Punchy Synth-Rock Octave", "ref_bass": "Music Man StingRay / Yamaha TRBX (Punchy, Modern & Cutting)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ Modern • Roundwound", "low_b_zoom": "Posisi tangan ekonomis untuk nada C2, D2, dan E2 di tempo cepat 170 BPM. • Zoom B6: Hard-Knee Compressor + Gallien-Krueger 800RB amp model untuk attack tajam dan konsisten."}, {"id": "2021-intl-06", "region": "Luar Negeri", "title": "Blinding Lights", "artist": "The Weeknd", "year": "2021", "yr": "2021", "genre": "Synthwave / '80s Pop", "bpm": "171 BPM", "key": "F Minor", "bassline": "Relentless '80s Synth-Bass Arpeggio & Driving Eighth-Notes", "ref_bass": "Ibanez SR / Yamaha BB615 / Spector (Tight Low-End & Modern Clarity)", "rig": "Yamaha BB615", "rig_detail": "Split-Coil P + Sedikit J • Aktif 3-Band EQ • Roundwound", "low_b_zoom": "Mempermudah jangkauan nada rendah Db2 & Eb2 agar setiap ketukan ke-8 terdengar masif. • Zoom B6: Bass Synth / Chorus tipis + Comp ketat untuk meniru tekstur analog synthesizer 1980-an."}, {"id": "2021-intl-07", "region": "Luar Negeri", "title": "Save Your Tears", "artist": "The Weeknd & Ariana Grande", "year": "2021", "yr": "2021", "genre": "Synth-Pop / New Wave", "bpm": "118 BPM", "key": "C Major", "bassline": "Melodic New-Wave Groove & Bouncy Syncopation", "ref_bass": "Fender Jazz Bass / Squier Classic Vibe (Bright, Clean & Articulate)", "rig": "Sire Marcus Miller V5", "rig_detail": "Dual Single-Coil J • Pasif • Roundwound", "low_b_zoom": "Memberi bobot ekstra pada nada rendah C2 dan D2 di bagian chorus akhir. • Zoom B6: CE-1 Chorus sangat tipis + SWR / Markbass clean amp untuk kilau new-wave."}, {"id": "2021-intl-08", "region": "Luar Negeri", "title": "Kiss Me More", "artist": "Doja Cat feat. SZA", "year": "2021", "yr": "2021", "genre": "Disco-Funk / Pop R&B", "bpm": "111 BPM", "key": "Ab Major", "bassline": "Bouncy Disco-Funk Pocket, Crisp Ghost Notes & Sliding Octaves", "ref_bass": "Sire Marcus Miller V5 / Fender Jazz Bass (Snappy, Crisp & Funky)", "rig": "Sire Marcus Miller V5", "rig_detail": "Dual Single-Coil J • Pasif Full Open • Roundwound", "low_b_zoom": "Memudahkan akses nada rendah Eb2 dan Db2 di area fret 3–4 dengan artikulasi funk maksimal. • Zoom B6: Aguilar Tone Hammer + 160 Compressor dengan sedikit boost di area treble untuk percikan ghost notes."}, {"id": "2021-intl-09", "region": "Luar Negeri", "title": "Butter", "artist": "BTS", "year": "2021", "yr": "2021", "genre": "Dance-Pop / Retro Funk", "bpm": "110 BPM", "key": "Ab Major", "bassline": "Tight Funk-Pop Slap/Finger Groove & Punchy Transitions", "ref_bass": "Music Man StingRay / Sire Marcus Miller (Bright, Punchy & Cutting)", "rig": "Sire Marcus Miller V5", "rig_detail": "Dual Single-Coil J • Pasif • Roundwound", "low_b_zoom": "Memberi hentakan ekstra pada drop terakhir dan lincah untuk teknik slap ringan. • Zoom B6: Gallien-Krueger / Markbass preamp dengan bright switch aktif + fast-attack compressor."}, {"id": "2021-intl-10", "region": "Luar Negeri", "title": "Bad Habits", "artist": "Ed Sheeran", "year": "2021", "yr": "2021", "genre": "Dance-Pop / Synth-House", "bpm": "126 BPM", "key": "B Minor", "bassline": "Four-on-the-Floor Club Groove & Deep Low-B Sub Punch", "ref_bass": "Yamaha BB615 / Dingwall / Ibanez SR (Tight Low-B & Modern Punch)", "rig": "Yamaha BB615", "rig_detail": "P/J Alnico 5 • Aktif 3-Band EQ (Boost Bass & Low-Mid) • Roundwound", "low_b_zoom": "Nada dasar B Minor menjadikan senar ke-5 terbuka (Low-B) sebagai pusat gravitasi utama sepanjang lagu. • Zoom B6: Darkglass Microtubes / Aguilar preamp + Limiter/Comp ketat untuk fondasi club-groove yang solid."}, {"id": "2020-id-01", "region": "Dalam Negeri", "title": "Lathi", "artist": "Weird Genius ft. Sara Fajira", "year": "2020", "yr": "2020", "genre": "Electronic / Trap / Javanese Gamelan-Pop", "bpm": "92 BPM (Half-Time)", "key": "D Minor", "bassline": "Sub-bass drop masif, octave low-end agresif, dan aksen sinkopasi dramatis pengiring vokal sinden serta gamelan.", "ref_bass": "Dingwall Combustion / Spector Neck-Thru Active (Tight Low-B, modern sub-bass punch, high-output clarity)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J Alnico 5 • Senar Roundwound • Blend 65% P / 35% J • Bass +3 dB, Mid -1.5 dB (400Hz), Treble +1 dB", "low_b_zoom": "Krusial pada nada D1 (fret 3 senar B) dan C1 (fret 1 senar B) saat drop chorus untuk menggantikan dentuman sub-808 secara organik. • Zoom B6: 160 Comp -> Darkglass-style Preamp (B7K / Bass DRV blend tipis) -> Sub Octaver (opsional saat drop) -> Ampeg SVT 8x10 Cab."}, {"id": "2020-id-02", "region": "Dalam Negeri", "title": "Maafkan Aku #TerlanjurMencinta", "artist": "Tiara Andini", "year": "2020", "yr": "2020", "genre": "Pop Ballad Indonesia", "bpm": "74 BPM", "key": "Bb Major", "bassline": "Sustain ballad hangat dan dalam di verse, berkembang menjadi eighth-note driving yang emosional pada modulasi chorus akhir.", "ref_bass": "Yamaha BB Series / Fender Precision Bass (Smooth, warm, bulat, penuh resonansi low-mid)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • Dominan Split-Coil P (85% P / 15% J) • Bass +2 dB, Low-Mid hangat, Treble -2 dB", "low_b_zoom": "Nada Bb0 (open Low-B diturunkan setengah nada atau fretted C1/D1) serta F1 pada puncak chorus memberi fondasi megah layaknya orkestra. • Zoom B6: Opto Comp -> Warm Tube Preamp (Ampeg B-15N Portaflex) -> Studio Room Reverb sangat tipis -> 1x15 + 4x10 Cab."}, {"id": "2020-id-03", "region": "Dalam Negeri", "title": "Mungkin Hari Ini Esok Atau Nanti", "artist": "Anneth Delliecia", "year": "2020", "yr": "2020", "genre": "Pop Ballad / Piano-Vocal Pop", "bpm": "78 BPM", "key": "C Major", "bassline": "Melodic ballad dengan nada panjang bernapas, slide lembut antar akor, dan dinamika menanjak di bagian bridge.", "ref_bass": "Yamaha BB Series / G&L Tribute L2000 (Smooth & versatile, artikulatif, hangat)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • Blend 75% P / 25% J • Bass +2 dB, Mid Flat, Treble -1.5 dB", "low_b_zoom": "Nada C1 (fret 1 senar B) dan D1 (fret 3 senar B) pada bagian klimaks akhir memberikan kedalaman sub-harmonik yang menyentuh. • Zoom B6: Dual Comp -> Clean Studio Preamp (Aguilar Tone Hammer / AG 750) -> Warm EQ -> 4x10 Cab."}, {"id": "2020-id-04", "region": "Dalam Negeri", "title": "Cuek", "artist": "Rizky Febian", "year": "2020", "yr": "2020", "genre": "Pop / R&B Groove", "bpm": "104 BPM", "key": "G Major", "bassline": "Bouncy R&B fingerstyle dengan ghost notes rapat, aksen staccato ringan, dan sinkopasi santai mengikuti ketukan snare.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller (Bright, snappy, artikulatif, organik)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 100% & Bridge 100% • Tone Knob 75%", "low_b_zoom": "Mengisi nada rendah E1 (fret 5 senar B) dan D1 (fret 3 senar B) pada turnaround chorus ke-2 dan outro. • Zoom B6: Opto Comp halus -> Tube Preamp hangat (Flip Top / Bassman) -> Subtle Chorus/Enhancer -> 1x15 Vintage Cab."}, {"id": "2020-id-05", "region": "Dalam Negeri", "title": "Pura-Pura Lupa", "artist": "Mahen", "year": "2020", "yr": "2020", "genre": "Pop Ballad Indonesia", "bpm": "76 BPM", "key": "E Major", "bassline": "Fondasi akar nada yang kokoh, lembut di awal, lalu membangun ketegangan emosional lewat pola ketukan ke-8 di akhir lagu.", "ref_bass": "Yamaha BB Series / Fender Precision Bass (Warm, punchy, low-mid fokus)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 80% P / 20% J • Bass +2 dB, Mid +1 dB (250Hz), Treble -2 dB", "low_b_zoom": "Nada B0 (open Low-B) dan E1 (fret 5 senar B) membuat transisi akor IV–V–I terasa lebar dan penuh. • Zoom B6: Opto Comp -> B-15N Tube Preamp -> Warm Low-Pass -> 1x15 Vintage Cab."}, {"id": "2020-id-06", "region": "Dalam Negeri", "title": "Bertaut", "artist": "Nadin Amizah", "year": "2020", "yr": "2020", "genre": "Indie Folk / Chamber Pop", "bpm": "72 BPM (6/8 Feel)", "key": "F Major", "bassline": "Minimalis, woody, bernapas lega dalam birama 6/8, menekankan aksen ketukan 1 dan 4 dengan resonansi akustik alami.", "ref_bass": "Double Bass / Hofner Viola / Fender Precision Pasif (Woody, organic, bulat)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Petik lembut dekat pangkal neck • Neck 100% / Bridge 20% • Tone Knob 40%", "low_b_zoom": "Nada C1 (fret 1 senar B) dan D1 (fret 3 senar B) dimainkan lembut dengan sustain panjang pada bagian puncak lirik. • Zoom B6: Opto Comp lembut -> Acoustic/Tube Preamp (Ampeg B-15N) -> Low-Pass Filter ringan -> 1x15 Cab."}, {"id": "2020-id-07", "region": "Dalam Negeri", "title": "Los Dol", "artist": "Denny Caknan", "year": "2020", "yr": "2020", "genre": "Pop Jawa / Dangdut Koplo Modern", "bpm": "136 BPM", "key": "C Major", "bassline": "Pola kendang-bass sinkopasi cepat, lompatan oktaf lincah, dan fill-in melodis khas koplo modern yang sangat enerjik.", "ref_bass": "Music Man StingRay / Yamaha BB Series (Punchy, cutting, artikulasi cepat dan tegas)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • Blend 50% P / 50% J • Bass +2 dB, Mid +2.5 dB (800Hz), Treble +2 dB", "low_b_zoom": "Nada C1 (fret 1 senar B) dan D1 (fret 3 senar B) memberi hentakan sub-bass mantap saat masuk bagian reff koplo. • Zoom B6: 160 Comp (Fast Attack) -> SWR / Hartke Punch Preamp -> Graphic EQ boost 800Hz -> 4x10 Aluminum Cab."}, {"id": "2020-id-08", "region": "Dalam Negeri", "title": "Kala Cinta Menggoda", "artist": "NOAH", "year": "2020", "yr": "2020", "genre": "Alternative Pop Rock", "bpm": "116 BPM", "key": "A Major", "bassline": "Driving eighth-note rock groove dengan aksen sinkopasi modern dan fill melodis di transisi pre-chorus.", "ref_bass": "Fender Precision Bass / Rickenbacker 4003 / Yamaha BB615 (Low-mid punch, growl tipis, menopang gitar elektrik)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 70% P / 30% J • Bass +1.5 dB, Mid +2 dB (500Hz), Treble +1.5 dB", "low_b_zoom": "Nada D1 (fret 3 senar B) dan E1 (fret 5 senar B) mempertebal hentakan drum saat chorus penuh. • Zoom B6: 160 Comp -> Ampeg SVT Preamp (gain grit tipis) -> 8x10 SVT Cab."}, {"id": "2020-id-09", "region": "Dalam Negeri", "title": "Adaptasi", "artist": "Tulus", "year": "2020", "yr": "2020", "genre": "Pop / Soul-Jazz Groove", "bpm": "96 BPM", "key": "Eb Major", "bassline": "Warm soul-jazz walking fills, pocket groove organik, dan artikulasi jari dinamis mengiringi instrumen tiup & piano.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller V5 (Warm, organik, artikulatif, dinamis)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 100% / Bridge 70% • Tone Knob 65%", "low_b_zoom": "Nada Eb1 (fret 4 senar B) dan C1 (fret 1 senar B) hadir sebagai jangkar hangat di akhir frase. • Zoom B6: Opto Comp -> Aguilar / Fender Bassman Clean Tube Preamp -> 1x15 + 2x10 Cab."}, {"id": "2020-id-10", "region": "Dalam Negeri", "title": "Putus atau Terus", "artist": "Judika", "year": "2020", "yr": "2020", "genre": "Power Pop Rock Ballad", "bpm": "75 BPM", "key": "G Major", "bassline": "Fondasi low-end lebar dan bertenaga, menopang vokal tinggi bertenaga penuh dengan sustain dan punch maksimal.", "ref_bass": "Yamaha BB615 / Gibson Thunderbird / Fender P-Bass (Tebal, dalam, sustain panjang, growl)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 75% P / 25% J • Bass +2.5 dB, Mid +1 dB, Treble +0.5 dB", "low_b_zoom": "Nada C1 (fret 1 senar B), D1 (fret 3 senar B), dan E1 (fret 5 senar B) mengangkat intensitas full-band pada chorus akhir. • Zoom B6: Dual Comp -> Ampeg SVT / Aguilar Tone Hammer -> 8x10 Cab."}, {"id": "2020-intl-01", "region": "Luar Negeri", "title": "Blinding Lights", "artist": "The Weeknd", "year": "2020", "yr": "2020", "genre": "Synth-Pop / New Wave", "bpm": "171 BPM", "key": "F Minor", "bassline": "Driving eighth-note pulse konstan berkecepatan tinggi, stamina tangan kanan presisi, menyatu dengan arpeggio synth retro 80-an.", "ref_bass": "Music Man StingRay / Ibanez SR (Punchy, modern, sustain rata, cutting di mix padat)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • Blend 70% P / 30% J • Bass +2 dB, Mid +1 dB, Treble +2 dB", "low_b_zoom": "Nada C1 (fret 1 senar B) dan Eb1 (fret 4 senar B) saat chorus menjaga bobot setara synth bass analog. • Zoom B6: Tight 160 Comp -> Subtle Bass Synth / Octaver blend -> SVT Amp Sim -> 8x10 Cab."}, {"id": "2020-intl-02", "region": "Luar Negeri", "title": "Don't Start Now", "artist": "Dua Lipa", "year": "2020", "yr": "2020", "genre": "Nu-Disco / Funk-Pop", "bpm": "124 BPM", "key": "B Minor", "bassline": "Bassline disco-funk paling ikonik 2020: lompatan oktaf lincah, aksen slap/pop tajam, dan staccato syncopated di bridge.", "ref_bass": "Music Man StingRay / Fender Jazz Bass (Bright, snappy, respons transien kilat)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 100% / Bridge 90% • Tone Knob 90%", "low_b_zoom": "Nada B0 (open Low-B) dan D1 (fret 3 senar B) pada drop menjelang chorus terakhir untuk efek dentuman lantai dansa. • Zoom B6: Fast Attack 160 Comp -> Clean Funk Preamp (Markbass / SWR) -> Enhancer tipis -> 4x10 Cab."}, {"id": "2020-intl-03", "region": "Luar Negeri", "title": "Levitating", "artist": "Dua Lipa ft. DaBaby", "year": "2020", "yr": "2020", "genre": "Disco-Pop / Electro-Funk", "bpm": "103 BPM", "key": "B Minor", "bassline": "Sixteenth-note funk pocket yang memantul (bouncy), ghost notes rapat, dan mute presisi di setiap ketukan off-beat.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller V5 (Snappy, artikulatif, mid-scooped organik)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 100% / Bridge 100% • Tone Knob 85%", "low_b_zoom": "Mengunci akar nada B0 dan E1 di fret 5 senar B agar penjarian lintas senar tetap rapat dan ekonomis. • Zoom B6: Opto Comp -> Clean Studio Preamp (AG 750) -> Subtle Harmonic Enhancer -> 4x10 Cab."}, {"id": "2020-intl-04", "region": "Luar Negeri", "title": "Watermelon Sugar", "artist": "Harry Styles", "year": "2020", "yr": "2020", "genre": "Funk-Pop / Indie Pop Rock", "bpm": "95 BPM", "key": "D Minor", "bassline": "Warm vintage 70s pocket groove dengan melodic fills manis dan karakter analog gritty tipis yang hidup.", "ref_bass": "Fender Precision Bass / Squier Classic Vibe '70s (Warm, low-mid punch, vintage old-school)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • Dominan Split-Coil P (90% P / 10% J) • Bass +1 dB, Low-Mid +2 dB, Treble -1 dB", "low_b_zoom": "Nada C1 (fret 1 senar B) dan D1 (fret 3 senar B) saat outro penuh seksi brass dan gitar. • Zoom B6: Vintage Tube Comp -> Ampeg B-15N / SVT Warm Drive tipis -> 1x15 + 4x10 Cab."}, {"id": "2020-intl-05", "region": "Luar Negeri", "title": "Dynamite", "artist": "BTS", "year": "2020", "yr": "2020", "genre": "Disco-Pop / Funk", "bpm": "114 BPM", "key": "E Major -> F# Major", "bassline": "Upbeat disco-funk octaves ceria, sinkopasi lincah, dan modulasi naik 1 nada di penghujung lagu.", "ref_bass": "Fender Jazz Bass / Music Man StingRay (Bright, garing, jernih, cutting)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 90% / Bridge 90% • Tone Knob 85%", "low_b_zoom": "Mempermudah posisi nada C#1 (fret 2 senar B) serta D#1 (fret 4 senar B) saat modulasi ke F# Major. • Zoom B6: 160 Comp -> Clean Modern Preamp (Markbass / Hartke) -> 4x10 Cab."}, {"id": "2020-intl-06", "region": "Luar Negeri", "title": "Say So", "artist": "Doja Cat", "year": "2020", "yr": "2020", "genre": "Disco-Funk / Pop-Rap", "bpm": "111 BPM", "key": "D Major", "bassline": "Groove funk-disco retro mengayun dengan aksen slide naik, ghost notes halus, dan ruang dinamika yang luas.", "ref_bass": "Fender Jazz Bass / Sire Marcus Miller V5 (Snappy, artikulatif, funk-ready)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Senar Roundwound • Neck 95% / Bridge 85% • Tone Knob 80%", "low_b_zoom": "Nada D1 (fret 3 senar B) dan E1 (fret 5 senar B) dipakai sebagai aksen penutup frase di bagian chorus. • Zoom B6: Opto Comp -> Clean Funk Preamp (SWR / Aguilar) -> Chorus sangat tipis -> 4x10 Cab."}, {"id": "2020-intl-07", "region": "Luar Negeri", "title": "Circles", "artist": "Post Malone", "year": "2020", "yr": "2020", "genre": "Pop Rock / Indie Groove", "bpm": "120 BPM", "key": "C Major", "bassline": "Melodic driving P-Bass groove yang mengalir hangat dan konsisten, menjadi motor utama nuansa nostalgia lagu.", "ref_bass": "Fender Precision Bass / Yamaha BB615 (Warm, punchy, low-mid padat)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 85% P / 15% J • Bass +1.5 dB, Low-Mid +2 dB, Treble -1 dB", "low_b_zoom": "Nada C1 (fret 1 senar B) pada ketukan pertama tiap siklus chorus memperkuat kedalaman aransemen. • Zoom B6: Opto Comp -> Fender Bassman / Ampeg B-15N Tube Preamp -> 1x15 + 4x10 Cab."}, {"id": "2020-intl-08", "region": "Luar Negeri", "title": "positions", "artist": "Ariana Grande", "year": "2020", "yr": "2020", "genre": "Modern R&B / Trap-Pop", "bpm": "72 BPM (144 Double-Time)", "key": "D Minor", "bassline": "Kombinasi motif pizzicato/plucked sinkopasi dan sub-bass R&B dalam yang mengunci hi-hat trap secara presisi.", "ref_bass": "Sire Marcus Miller V5 / Yamaha BB615 (Artikulatif, bersih, sub-low rapi)", "rig": "Sire Marcus Miller V5", "rig_detail": "5-String Pasif J-Style • Palm-mute / Fingerstyle bersih • Neck 100% / Bridge 65% • Tone Knob 60%", "low_b_zoom": "Nada D1 (fret 3 senar B) dan Bb0 (open Low-B diturunkan / C1) memberi bobot R&B modern yang empuk. • Zoom B6: Dual Comp -> Clean Studio Preamp (AG 750) -> Sub-Low EQ +2 dB (60Hz) -> 1x15 Cab."}, {"id": "2020-intl-09", "region": "Luar Negeri", "title": "Intentions", "artist": "Justin Bieber ft. Quavo", "year": "2020", "yr": "2020", "genre": "Pop / Modern R&B", "bpm": "74 BPM (148 Double-Time)", "key": "A Major", "bassline": "Sub-bass legato bulat dipadu aksen ritmis R&B bersih yang menjaga ruang lapang untuk vokal dan synth.", "ref_bass": "Yamaha BB615 / G&L Tribute L2000 (Smooth, tebal, modern clean)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 70% P / 30% J • Bass +2.5 dB, Mid Flat, Treble -1 dB", "low_b_zoom": "Nada D1 (fret 3 senar B) dan E1 (fret 5 senar B) menghadirkan kehangatan sub-low yang rata di seluruh spektrum. • Zoom B6: Opto Comp -> Clean Modern Preamp (Markbass / AG 750) -> 1x15 + 4x10 Cab."}, {"id": "2020-intl-10", "region": "Luar Negeri", "title": "Before You Go", "artist": "Lewis Capaldi", "year": "2020", "yr": "2020", "genre": "Power Pop Ballad", "bpm": "112 BPM", "key": "Eb Major", "bassline": "Low-end ballad bertenaga dengan dinamika bertahap dari ketukan panjang di verse hingga driving eighth-note di chorus.", "ref_bass": "Fender Precision Bass / Yamaha BB615 (Tebal, hangat, penuh, sustain kuat)", "rig": "Yamaha BB615", "rig_detail": "5-String Aktif P/J • Senar Roundwound • 80% P / 20% J • Bass +2 dB, Low-Mid +1.5 dB, Treble -1.5 dB", "low_b_zoom": "Nada Eb1 (fret 4 senar B) dan C1 (fret 1 senar B) mengokohkan fondasi emosional saat perkusi penuh masuk. • Zoom B6: Opto Comp -> Ampeg SVT / B-15N Warm Preamp -> 8x10 Cab."}];
+
+    const STEP_LABELS = [
+      '1. Link Audio/Video',
+      '2. Input Lirik & Bedah Tone (@bass-logic-ai-tone-architect)',
+      '3. Stem/Split Audio (AI Lokal/Cloud / BandLab)',
+      '4. Rekam 5-String Bass (BB615/Sire V5 + Zoom B6)',
+      '5. Mixing & Aransemen (Ableton Live / Audacity / Suno AI)'
+    ];
+
+    let state = {
+      version: 'merged-v1',
+      customSongs: [],
+      songMeta: {} // keyed by song.id: { url, lyrics, notes, steps: [bool x5], drawerOpen }
+    };
+
+    let currentFilter = 'all';
+    let currentYear = 'all';
+    let currentProgressFilter = 'all';
+    let currentSearch = '';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.customSongs = parsed.customSongs || [];
+          state.songMeta = parsed.songMeta || {};
+        }
+      } catch (e) {
+        console.error('Gagal memuat localStorage:', e);
+      }
+    }
+
+    function saveState(silent = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateStats();
+        if (!silent) showToast('Progres & data tersimpan ke browser!');
+      } catch (e) {
+        console.error('Gagal menyimpan:', e);
+      }
+    }
+
+    function getAllSongs() {
+      return [...DEFAULT_SONGS, ...state.customSongs];
+    }
+
+    function getMeta(id) {
+      if (!state.songMeta[id]) {
+        state.songMeta[id] = {
+          url: '',
+          lyrics: '',
+          notes: '',
+          steps: [false, false, false, false, false],
+          drawerOpen: false
+        };
+      }
+      return state.songMeta[id];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2600);
+    }
+
+    function updateStats() {
+      const all = getAllSongs();
+      const idCount = all.filter(s => s.region === 'Dalam Negeri').length;
+      const glCount = all.filter(s => s.region === 'Luar Negeri').length;
+      const bbCount = all.filter(s => s.rig === 'Yamaha BB615').length;
+      const sireCount = all.filter(s => s.rig !== 'Yamaha BB615').length;
+
+      let completedSongs = 0;
+      all.forEach(s => {
+        const m = getMeta(s.id);
+        if (m.steps.every(Boolean)) completedSongs++;
+      });
+
+      const pct = all.length ? Math.round((completedSongs / all.length) * 100) : 0;
+
+      document.getElementById('stat-total').textContent = all.length;
+      document.getElementById('stat-split').textContent = `${idCount} ID • ${glCount} Global`;
+      document.getElementById('stat-completed').textContent = `${completedSongs} / ${all.length}`;
+      document.getElementById('stat-percent').textContent = `${pct}% Selesai`;
+      document.getElementById('stat-bar').style.width = `${pct}%`;
+      document.getElementById('stat-bb615').textContent = `${bbCount} Lagu`;
+      document.getElementById('stat-sire').textContent = `${sireCount} Lagu`;
+      renderYearTabs();
+    }
+
+    function encodeQuery(str) {
+      return encodeURIComponent(str.trim());
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const YEARS = ['2026','2025','2024','2023','2022','2021','2020'];
+    function yearOf(song) { return String(song.yr || song.year || '').slice(0, 4); }
+    function renderYearTabs() {
+      const box = document.getElementById('year-tabs');
+      if (!box) return;
+      const all = getAllSongs();
+      const counts = {};
+      all.forEach(s => { const y = yearOf(s); counts[y] = (counts[y] || 0) + 1; });
+      const mk = (val, label, n) => {
+        const on = currentYear === val;
+        return `<button type="button" onclick="setYear('${val}')" aria-pressed="${on}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${on ? 'bg-purple-500 text-white' : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700'}">${label} <span class="opacity-70">${n}</span></button>`;
+      };
+      box.innerHTML = mk('all', 'Semua Tahun', all.length) + YEARS.map(y => mk(y, y, counts[y] || 0)).join('');
+    }
+    function setYear(y) { currentYear = y; renderYearTabs(); renderSongs(); }
+    function oldSteps(s) {
+      if (Array.isArray(s)) return [0, 1, 2, 3, 4].map(i => !!s[i]);
+      if (s && typeof s === 'object') return [1, 2, 3, 4, 5].map(i => !!s['step' + i]);
+      return [false, false, false, false, false];
+    }
+    function findMetaMap(o, depth) {
+      if (!o || typeof o !== 'object' || depth > 3) return null;
+      const keys = Object.keys(o);
+      if (keys.length && keys.every(k => /^[a-z]+-\d+$/.test(k))) return o;
+      for (const k of keys) { const r = findMetaMap(o[k], depth + 1); if (r) return r; }
+      return null;
+    }
+    function fixSong(s, y) {
+      const g = (...ks) => { for (const k of ks) { if (s[k] != null && String(s[k]).trim() !== '') return String(s[k]); } return ''; };
+      const reg = g('region');
+      const rigRaw = g('rig', 'primaryRig', 'recommendedRig');
+      return {
+        id: y + '-' + g('id'), region: /luar|intl|global/i.test(reg) ? 'Luar Negeri' : 'Dalam Negeri',
+        title: g('title'), artist: g('artist'), year: g('year') || y, yr: y, genre: g('genre'), bpm: g('bpm'), key: g('key'),
+        bassline: g('bassline', 'basslineCharacter', 'groove'), ref_bass: g('ref_bass', 'refBrand', 'ref_brand', 'brandRef'),
+        rig: /BB615|yamaha/i.test(rigRaw) ? 'Yamaha BB615' : 'Sire Marcus Miller V5',
+        rig_detail: g('rig_detail', 'rigSetting', 'rigReason'), low_b_zoom: g('low_b_zoom', 'lowBAndZoom', 'lowBAndZoomB6')
+      };
+    }
+    function absorbOld(y, obj, overwrite) {
+      let n = 0;
+      if (!obj || typeof obj !== 'object') return 0;
+      const map = findMetaMap(obj, 0) || {};
+      Object.entries(map).forEach(([id, m]) => {
+        if (!m || typeof m !== 'object') return;
+        const nid = y + '-' + id;
+        if (!overwrite && state.songMeta[nid]) return;
+        const meta = { url: String(m.url || m.mediaUrl || ''), lyrics: String(m.lyrics || ''), notes: String(m.notes || ''), steps: oldSteps(m.steps), drawerOpen: false };
+        if (meta.url || meta.lyrics || meta.notes || meta.steps.some(Boolean)) { state.songMeta[nid] = meta; n++; }
+      });
+      if (Array.isArray(obj.customSongs)) obj.customSongs.forEach(s => {
+        if (!s || !s.title) return;
+        const c = fixSong(s, y);
+        if (!state.customSongs.some(x => x.id === c.id)) state.customSongs.push(c);
+      });
+      return n;
+    }
+    const OLD_KEYS = { '2020': 'mbur_bass_songlist_hits_2020_v1', '2021': 'mbur_songlist_hits_2021_v1', '2022': 'mbur_songlist_hits_2022_v1', '2023': 'mbur_songlist_hits_2023_v1', '2024': 'mbur_songlist_hits_2024_v1', '2025': 'mbur_songlist_top_2025_v2', '2026': 'mbur_songlist_hits_2026_v1' };
+    function autoMigrateOld() {
+      try {
+        if (state.migrated) return;
+        let n = 0;
+        Object.entries(OLD_KEYS).forEach(([y, k]) => {
+          const rawOld = localStorage.getItem(k);
+          if (rawOld) { try { n += absorbOld(y, JSON.parse(rawOld), false); } catch (e) {} }
+        });
+        state.migrated = true;
+        saveState(true);
+        if (n > 0) { renderSongs(); showToast(n + ' catatan progres dari file lama ikut dipulihkan!'); }
+      } catch (e) { console.error(e); }
+    }
+    function renderSongs() {
+      const grid = document.getElementById('songlist-grid');
+      const all = getAllSongs();
+
+      const filtered = all.filter(song => {
+        const meta = getMeta(song.id);
+        const doneCount = meta.steps.filter(Boolean).length;
+
+        if (currentFilter !== 'all') {
+          if (song.region !== currentFilter && song.rig !== currentFilter) return false;
+        }
+
+        if (currentYear !== 'all' && yearOf(song) !== currentYear) return false;
+        if (currentProgressFilter === 'todo' && doneCount !== 0) return false;
+        if (currentProgressFilter === 'inprogress' && (doneCount === 0 || doneCount === 5)) return false;
+        if (currentProgressFilter === 'done' && doneCount !== 5) return false;
+
+        if (currentSearch.trim() !== '') {
+          const q = currentSearch.toLowerCase();
+          const hay = `${song.title} ${song.artist} ${song.year} ${song.genre} ${song.key} ${song.bassline} ${song.rig}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass rounded-3xl p-10 text-center space-y-2">
+            <p class="font-display text-lg font-bold text-slate-200">Tidak ada lagu yang cocok dengan filter saat ini</p>
+            <p class="text-xs text-slate-400">Coba ubah kata kunci pencarian atau reset filter kategori & progres.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((song, idx) => {
+        const meta = getMeta(song.id);
+        const doneCount = meta.steps.filter(Boolean).length;
+        const pct = (doneCount / 5) * 100;
+
+        const ytSearch = `https://www.youtube.com/results?search_query=${encodeQuery(song.artist + ' ' + song.title)}`;
+        const spSearch = `https://open.spotify.com/search/${encodeQuery(song.artist + ' ' + song.title)}`;
+        const lyricSearch = `https://www.google.com/search?q=${encodeQuery('lirik ' + song.artist + ' ' + song.title)}`;
+
+        const isBB = song.rig === 'Yamaha BB615';
+        const rigBadgeClass = isBB
+          ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+          : 'bg-amber-500/15 text-amber-300 border-amber-400/30';
+
+        const regionBadgeClass = song.region === 'Dalam Negeri'
+          ? 'bg-rose-500/15 text-rose-300 border-rose-400/25'
+          : 'bg-indigo-500/15 text-indigo-300 border-indigo-400/25';
+
+        const hasLyrics = meta.lyrics && meta.lyrics.trim().length > 0;
+
+        return `
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <!-- Top Row: Badges & Title -->
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${regionBadgeClass}">
+                    ${song.region === 'Dalam Negeri' ? '🇮🇩 Dalam Negeri' : '🌍 Luar Negeri'}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-800/90 text-slate-300 border border-slate-700/80">
+                    ${escapeHtml(song.genre)}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-slate-800">${escapeHtml(song.bpm)}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-slate-800 text-cyan-300">${escapeHtml(song.key)}</span>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-display text-xl font-bold text-white leading-snug">${escapeHtml(song.title)}</h2>
+                <p class="text-sm font-medium text-slate-400">${escapeHtml(song.artist)} • <span class="text-slate-500">${escapeHtml(song.year)}</span></p>
+              </div>
+
+              <!-- Bassline & Vina Catalog Mapping -->
+              <div class="rounded-2xl bg-slate-950/65 border border-slate-800/90 p-3.5 space-y-2 text-xs">
+                <p class="text-slate-300"><span class="text-slate-400 font-semibold">Karakter Bassline:</span> ${escapeHtml(song.bassline)}</p>
+                <p class="text-slate-300"><span class="text-purple-300 font-semibold">Referensi Katalog Vina:</span> ${escapeHtml(song.ref_bass)}</p>
+                <div class="pt-1.5 border-t border-slate-800/80 flex flex-col gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg font-bold border ${rigBadgeClass}">🎸 ${escapeHtml(song.rig)}</span>
+                    <span class="text-slate-300">${escapeHtml(song.rig_detail)}</span>
+                  </div>
+                  <p class="text-cyan-200/90"><span class="font-semibold text-cyan-400">Low-B & Zoom B6:</span> ${escapeHtml(song.low_b_zoom)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Audio/Video Links & Lyrics Drawer -->
+            <div class="space-y-3">
+              <!-- Search Hyperlinks -->
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <a href="${ytSearch}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 font-medium transition">▶ Cari YouTube ↗</a>
+                <a href="${spSearch}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 font-medium transition">● Cari Spotify ↗</a>
+                <a href="${lyricSearch}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 font-medium transition">📄 Cari Lirik ↗</a>
+                <button onclick="toggleLyricsDrawer('${song.id}')" class="ml-auto px-3 py-1.5 rounded-xl ${hasLyrics ? 'bg-purple-500/20 border-purple-400/40 text-purple-200' : 'bg-slate-800 border-slate-700 text-slate-300'} border font-semibold transition hover:bg-slate-700">
+                  ${meta.drawerOpen ? '▲ Tutup Lirik' : (hasLyrics ? '▼ Lirik Tersimpan ✓' : '▼ Input Lirik')}
+                </button>
+              </div>
+
+              <!-- Custom Audio/Video URL Input -->
+              <div class="flex gap-2">
+                <input
+                  type="url"
+                  value="${escapeHtml(meta.url)}"
+                  oninput="updateSongField('${song.id}', 'url', this.value)"
+                  placeholder="Tempel link video/audio pilihan (YouTube / Drive / Suno)..."
+                  class="flex-1 rounded-xl bg-slate-900/90 border border-slate-700/90 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
+                />
+                <button onclick="openCustomUrl('${song.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 border border-slate-700 text-xs font-semibold text-sky-300 transition shrink-0">
+                  Buka Link ↗
+                </button>
+              </div>
+
+              <!-- Expandable Lyrics & Personal Notes Drawer -->
+              <div id="drawer-${song.id}" class="${meta.drawerOpen ? '' : 'hidden'} rounded-2xl bg-slate-900/95 border border-purple-500/30 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-purple-300">Lirik Lagu (Tempel di sini untuk dianalisa Tone Architect)</span>
+                  <span class="text-[11px] text-slate-400">Auto-save</span>
+                </div>
+                <textarea
+                  rows="5"
+                  oninput="updateSongField('${song.id}', 'lyrics', this.value)"
+                  placeholder="[Intro]&#10;&#10;[Verse 1]&#10;Tempel lirik lagu di sini...&#10;&#10;[Chorus]&#10;&#10;[Bridge]&#10;&#10;[Outro]"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-purple-400 font-mono leading-relaxed"
+                >${escapeHtml(meta.lyrics)}</textarea>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400 mb-1">Catatan Ulik & Slot Patch Zoom B6:</label>
+                  <input
+                    type="text"
+                    value="${escapeHtml(meta.notes)}"
+                    oninput="updateSongField('${song.id}', 'notes', this.value)"
+                    placeholder="Contoh: Slot U12, slap di bridge, senar B fret 3..."
+                    class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-sky-400"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Tone Architect Bridge + 5-Step Cover Production Tracker -->
+            <div class="pt-3 border-t border-slate-800/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="copyToneArchitectPrompt('${song.id}')" class="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-purple-500/20 hover:from-sky-500/30 hover:to-purple-500/30 border border-sky-400/35 text-sky-200 font-semibold text-xs transition flex items-center justify-center gap-2">
+                  <span>🎛️ Salin Prompt Tone Architect</span>
+                </button>
+                <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 ${doneCount === 5 ? 'text-emerald-400' : 'text-slate-400'}">
+                  Progres: ${doneCount}/5
+                </span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-emerald-400 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+
+              <!-- 5-Step Checklist -->
+              <div class="grid grid-cols-1 gap-1.5">
+                ${STEP_LABELS.map((label, sIdx) => `
+                  <label class="flex items-center gap-2.5 text-xs cursor-pointer select-none group">
+                    <input
+                      type="checkbox"
+                      ${meta.steps[sIdx] ? 'checked' : ''}
+                      onchange="toggleStep('${song.id}', ${sIdx}, this.checked)"
+                      class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-0 focus:ring-offset-0 cursor-pointer"
+                    />
+                    <span class="${meta.steps[sIdx] ? 'line-through text-slate-500' : 'text-slate-300 group-hover:text-white'} transition">
+                      ${label}
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleLyricsDrawer(id) {
+      const meta = getMeta(id);
+      meta.drawerOpen = !meta.drawerOpen;
+      saveState(true);
+      renderSongs();
+    }
+
+    function updateSongField(id, field, value) {
+      const meta = getMeta(id);
+      meta[field] = value;
+      saveState(true);
+    }
+
+    function toggleStep(id, stepIdx, checked) {
+      const meta = getMeta(id);
+      meta.steps[stepIdx] = checked;
+      saveState(true);
+      renderSongs();
+    }
+
+    function openCustomUrl(id) {
+      const meta = getMeta(id);
+      if (!meta.url || !meta.url.trim()) {
+        showToast('Tempelkan link URL audio/video terlebih dahulu!');
+        return;
+      }
+      let target = meta.url.trim();
+      if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
+      window.open(target, '_blank', 'noopener');
+    }
+
+    function copyToneArchitectPrompt(id) {
+      const song = getAllSongs().find(s => s.id === id);
+      if (!song) return;
+      const meta = getMeta(id);
+
+      const lyricsSection = meta.lyrics && meta.lyrics.trim()
+        ? `\n\n### Lirik Lagu:\n${meta.lyrics.trim()}`
+        : `\n\n### Lirik Lagu:\n(Belum ditempel — mohon bedah berdasarkan karakter musik & dinamika lagu ini)`;
+
+      const notesSection = meta.notes && meta.notes.trim()
+        ? `\n- Catatan Ulik Studio: ${meta.notes.trim()}`
+        : '';
+
+      const promptText = `@bass-logic-ai-tone-architect Tolong bedah karakter emosi, aransemen bass 5-string, dan setting presisi Zoom B6 (lengkap dengan estimasi konsumsi DSP & 6-slot pedalboard) untuk lagu berikut:
+
+- Judul Lagu: ${song.title}
+- Artis / Band: ${song.artist}
+- Kategori & Tahun: ${song.region} (${song.year})
+- Genre: ${song.genre}
+- Estimasi BPM & Nada Dasar: ${song.bpm} | ${song.key}
+- Karakter Bassline: ${song.bassline}
+- Referensi Karakter Bass (Katalog Vina): ${song.ref_bass}
+- Pilihan Instrumen Rig Utama: ${song.rig} (${song.rig_detail})
+- Arah Awal Low-B & Zoom B6: ${song.low_b_zoom}${notesSection}${lyricsSection}`;
+
+      navigator.clipboard.writeText(promptText).then(() => {
+        showToast(`Prompt Tone Architect untuk "${song.title}" berhasil disalin!`);
+      }).catch(() => {
+        showToast('Gagal menyalin otomatis. Coba izinkan akses clipboard browser.');
+      });
+    }
+
+    // Filter & Search Event Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-sky-500', 'text-slate-950');
+          b.classList.add('bg-slate-800/90', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-sky-500', 'text-slate-950');
+        btn.classList.remove('bg-slate-800/90', 'text-slate-300');
+        currentFilter = btn.dataset.filter;
+        renderSongs();
+      });
+    });
+
+    document.getElementById('progress-filter').addEventListener('change', (e) => {
+      currentProgressFilter = e.target.value;
+      renderSongs();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderSongs();
+    });
+
+    // Modal Add Song
+    function openAddModal() {
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+    }
+
+    document.getElementById('add-song-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rigVal = document.getElementById('new-rig').value;
+      const newSong = {
+        id: 'custom-' + Date.now(),
+        region: document.getElementById('new-region').value,
+        title: document.getElementById('new-title').value.trim(),
+        artist: document.getElementById('new-artist').value.trim(),
+        year: document.getElementById('new-year').value,
+        yr: document.getElementById('new-year').value,
+        genre: document.getElementById('new-genre').value.trim() || 'Pop / Contemporary',
+        bpm: document.getElementById('new-bpm').value.trim() || '100 BPM',
+        key: document.getElementById('new-key').value.trim() || 'C Major',
+        bassline: document.getElementById('new-bassline').value.trim() || 'Melodic & supportive groove',
+        ref_bass: rigVal === 'Yamaha BB615'
+          ? 'Yamaha BB Series / Fender PJ Bass (Smooth & Versatile)'
+          : 'Sire Marcus Miller / Fender Jazz Bass (Bright & Snappy)',
+        rig: rigVal,
+        rig_detail: rigVal === 'Yamaha BB615'
+          ? 'Aktif P/J • 3-Band EQ fleksibel'
+          : 'Pasif J-Style • Artikulasi jernih & responsif',
+        low_b_zoom: document.getElementById('new-zoom').value.trim() || 'Low-B pada klimaks • Zoom B6: OptComp + Preamp'
+      };
+      state.customSongs.unshift(newSong);
+      saveState(true);
+      updateStats();
+      renderSongs();
+      e.target.reset();
+      closeAddModal();
+      showToast(`"${newSong.title}" ditambahkan ke songlist!`);
+    });
+
+    // Export / Import JSON
+    function exportData() {
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'songlist-hits-2020-2026-mbur-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh!');
+    }
+
+    function importData(event) {
+      const input = event.target;
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== 'object') throw new Error('bad');
+          if (imported.version === 'merged-v1') {
+            state.customSongs = imported.customSongs || [];
+            state.songMeta = imported.songMeta || {};
+            showToast('Data backup gabungan berhasil dipulihkan!');
+          } else {
+            const y = (prompt('Backup lama ini dari songlist tahun berapa? (2020–2026)', '2024') || '').trim();
+            if (!/^202[0-6]$/.test(y)) { showToast('Tahun tidak valid. Import dibatalkan.'); return; }
+            const n = absorbOld(y, imported, true);
+            showToast(n + ' catatan dari backup ' + y + ' berhasil digabung!');
+          }
+          saveState(true);
+          updateStats();
+          renderSongs();
+        } catch (err) {
+          showToast('Format file JSON tidak valid!');
+        } finally {
+          input.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+
+    // Initialize
+    loadState();
+    autoMigrateOld();
+    if (window.innerWidth < 768) { const sb = document.getElementById('sources-box'); if (sb) sb.removeAttribute('open'); }
+    updateStats();
+    renderSongs();
+  </script>
 </body>
 </html>
