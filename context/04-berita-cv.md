@@ -4,7 +4,7 @@
 - **Kategori:** Karier & Industri
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** Harian
-- **Sinkronisasi Terakhir:** 05 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- **Sinkronisasi Terakhir:** 05 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.github.io/ringkasan-harian/latest-career-news.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Ringkasan Harian\latest-career-news.html`
 
