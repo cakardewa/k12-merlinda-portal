@@ -4,7 +4,7 @@
 - **Kategori:** Infrastruktur & IoT
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** Live / Berkala
-- **Sinkronisasi Terakhir:** 06 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 06 Dec 2026 20:05 WIB (Slot Malam (20:00 WIB))
 - **Tautan Modul Web:** ./modules/smart_home_tt45.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Smart Home - TT45\smart_home_tt45.html`
 

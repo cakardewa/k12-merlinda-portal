@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3",
-  "generated_at": "2026-12-06T16:05:02+07:00",
-  "schedule_slot": "Slot Sore (16:00 WIB)",
+  "generated_at": "2026-12-06T20:05:02+07:00",
+  "schedule_slot": "Slot Malam (20:00 WIB)",
   "schedule_times_wib": [
     "08:00",
     "12:00",
@@ -16,9 +16,9 @@
   ],
   "context_index_md": "./context/00-index-merlinda.md",
   "laporan_sekretaris": {
-    "tanggal_dan_waktu": "06 Dec 2026 16:05 WIB",
+    "tanggal_dan_waktu": "06 Dec 2026 20:05 WIB",
     "ringkasan_aktivitas": "Sinkronisasi repositori k12-merlinda-portal selesai dilakukan melalui PowerShell dan didorong ke cabang main di GitHub.",
-    "informasi_baru": "Sinkronisasi file lokal K12 Drive pada 06 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB)). Server lokal 8765 tidak aktif atau sedang mode DAW/editing.",
+    "informasi_baru": "Sinkronisasi file lokal K12 Drive pada 06 Dec 2026 20:05 WIB (Slot Malam (20:00 WIB)). Server lokal 8765 tidak aktif atau sedang mode DAW/editing.",
     "agenda_mendatang": "Jadwal SASI WhatsApp Feed pukul 08:00, 12:00, 16:00, dan 20:00 WIB; sinkronisasi otomatis portal dijadwalkan pada 08:05, 12:05, 16:05, dan 20:05 WIB.",
     "progres_proyek": "Portal k12-merlinda-portal telah tersinkron ke origin/main; paket file konteks .md per modul dan skrip pembaruan siap diekstrak ke D:\\K12 DRIVE\\Laporan Sekretaris\\k12-merlinda-portal.",
     "pekerjaan_yang_tertunda": "Verifikasi berkas berstatus A (README.md, modules/family-life-curator.html, scripts/build_daily_feed.py) serta pengecekan tampilan live di GitHub Pages setelah ekstraksi paket terbaru.",
