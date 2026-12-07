@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-generate_merlinda_md_contexts.py (v2.1 — Dukungan 7 Jabatan Terjadwal Merlinda)
+generate_merlinda_md_contexts.py (v2.2 — Dukungan 7 Jabatan Terjadwal Merlinda)
 Menghasilkan file konteks Markdown (.md) per modul dan per 7 jabatan Merlinda di folder context/
 untuk portal https://cakardewa.github.io/k12-merlinda-portal/
 bersumber dari FOLDER KERJA Merlinda Sekretaris Pribadi:
-  1. D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK (Utama)
-  2. C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK (Mirror)
+  1. D:/K12 DRIVE/Laporan Sekretaris/MERLINDA_DESK (Utama)
+  2. C:/Users/Wicaksono Arie D/Dropbox/MERLINDA_DESK (Mirror)
 """
 
 import csv
@@ -47,13 +47,13 @@ def resolve_merlinda_desk() -> tuple[Path, str]:
     if PRIMARY_DESK_DIR.is_dir():
         mirror_ok = MIRROR_DESK_DIR.is_dir()
         mode = (
-            "MIRRORED_ACTIVE (D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK <-> Dropbox)"
+            r"MIRRORED_ACTIVE (D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK <-> Dropbox)"
             if mirror_ok
-            else "PRIMARY_ONLY (D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK)"
+            else r"PRIMARY_ONLY (D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK)"
         )
         return PRIMARY_DESK_DIR, mode
     if MIRROR_DESK_DIR.is_dir():
-        return MIRROR_DESK_DIR, "DROPBOX_FALLBACK (C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK)"
+        return MIRROR_DESK_DIR, r"DROPBOX_FALLBACK (C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK)"
     return PRIMARY_DESK_DIR, "NOT_FOUND"
 
 
@@ -135,7 +135,7 @@ def fetch_k12_snapshot() -> dict:
     ):
         try:
             req = urllib.request.Request(
-                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/2.1"}
+                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/2.2"}
             )
             with urllib.request.urlopen(req, timeout=4) as resp:
                 raw = resp.read().decode("utf-8", errors="ignore")
@@ -214,7 +214,11 @@ def extract_voice_brief_from_md(md_path: Path) -> str:
         )
         if m:
             body = m.group(1).strip()
-            lines = [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.strip().startswith(">")]
+            lines = [
+                ln.strip()
+                for ln in body.splitlines()
+                if ln.strip() and not ln.strip().startswith(">")
+            ]
             if lines:
                 return " ".join(lines)
     except Exception:
@@ -284,8 +288,14 @@ def inspect_seven_roles(desk_dir: Path) -> list[dict]:
     for spec in roles_spec:
         latest = find_latest_file(reports_dir, spec["patterns"])
         if latest:
-            mtime_wib = datetime.fromtimestamp(latest.stat().st_mtime, tz=WIB).strftime("%d %b %Y %H:%M WIB")
-            voice_excerpt = extract_voice_brief_from_md(latest) if latest.suffix.lower() == ".md" else ""
+            mtime_wib = datetime.fromtimestamp(latest.stat().st_mtime, tz=WIB).strftime(
+                "%d %b %Y %H:%M WIB"
+            )
+            voice_excerpt = (
+                extract_voice_brief_from_md(latest)
+                if latest.suffix.lower() == ".md"
+                else ""
+            )
             snippets = extract_html_snippet(str(latest), max_items=12)
             results.append(
                 {
@@ -351,11 +361,28 @@ def compose_voice_brief(
         return sanitize_for_voice(override)
 
     hari_id = [
-        "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+        "Minggu",
     ][now_wib.weekday()]
     bulan_id = [
-        "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        "",
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
     ][now_wib.month]
     tanggal_tutur = f"{hari_id}, {now_wib.day} {bulan_id} pukul {now_wib.strftime('%H.%M')}"
     jenis_laporan = (
@@ -374,7 +401,10 @@ def compose_voice_brief(
     if watt_val is not None:
         listrik_info = f"Daya listrik terpantau normal di {watt_val} watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala."
     else:
-        listrik_info = laporan.get("voice_studio_note", "").strip() or "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
+        listrik_info = (
+            laporan.get("voice_studio_note", "").strip()
+            or "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
+        )
 
     avail_count = sum(1 for r in roles_status if r["status"] == "AVAILABLE")
     roles_kalimat = f"Dari tujuh jabatan Merlinda, {avail_count} berkas laporan divisi sudah tersedia di folder kerja."
@@ -440,13 +470,15 @@ def build_all() -> None:
     snapshot = fetch_k12_snapshot()
     register_summary = inspect_merlinda_desk_registers(desk_dir)
     bridge_manifest = read_desk_json(desk_dir, "00_CONTROL_CENTER/bridge_manifest.json")
-    tt45_snap = read_desk_json(desk_dir, "09_SYSTEM_INTEGRATIONS/tt45_live_snapshot.json")
+    tt45_snap = read_desk_json(
+        desk_dir, "09_SYSTEM_INTEGRATIONS/tt45_live_snapshot.json"
+    )
     roles_status = inspect_seven_roles(desk_dir)
 
     if FEED_PATH.is_file():
         feed = json.loads(FEED_PATH.read_text(encoding="utf-8"))
     else:
-        feed = {"schema_version": "2.1", "active_modules": [], "static_modules": []}
+        feed = {"schema_version": "2.2", "active_modules": [], "static_modules": []}
 
     laporan = feed.get("laporan_sekretaris", {})
     laporan["tanggal_dan_waktu"] = stamp
@@ -458,7 +490,11 @@ def build_all() -> None:
         + bridge_manifest.get("mirror_stats", {}).get("updated", 0)
         + bridge_manifest.get("mirror_stats", {}).get("copied", 0)
     )
-    mirror_info = f" ({tracked_files} berkas terlacak pada bridge_manifest.json)" if tracked_files else ""
+    mirror_info = (
+        f" ({tracked_files} berkas terlacak pada bridge_manifest.json)"
+        if tracked_files
+        else ""
+    )
 
     if snapshot["reachable"]:
         laporan["informasi_baru"] = (
@@ -471,7 +507,14 @@ def build_all() -> None:
         )
 
     voice_brief = compose_voice_brief(
-        now_wib, greeting, cycle_status, snapshot, laporan, register_summary, tt45_snap, roles_status
+        now_wib,
+        greeting,
+        cycle_status,
+        snapshot,
+        laporan,
+        register_summary,
+        tt45_snap,
+        roles_status,
     )
     laporan["voice_brief"] = voice_brief
     laporan["register_summary"] = register_summary
@@ -554,13 +597,12 @@ def build_all() -> None:
 """
     write_md("01-laporan-sekretaris.md", laporan_md)
 
-    # File konteks baru khusus 7 Jabatan Merlinda: context/13-laporan-7-jabatan.md
     roles_sections: list[str] = [
         "# Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)",
         "",
         f"- **Sinkronisasi Terakhir:** {stamp} ({slot_label})",
-        f"- **Sumber Laporan Harian:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS`",
-        f"- **Direktori Instruksi Jadwal:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\01_SOP_AND_RULES\\JADWAL_7_JABATAN`",
+        r"- **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`",
+        r"- **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`",
         "",
         "## Peta Jadwal & Ketersediaan Laporan",
         "",
@@ -583,13 +625,17 @@ def build_all() -> None:
             ]
         )
         if r["voice_excerpt"]:
-            roles_sections.extend(["", "**Ringkasan Suara (Bagian A):**", f"> {r['voice_excerpt']}"])
+            roles_sections.extend(
+                ["", "**Ringkasan Suara (Bagian A):**", f"> {r['voice_excerpt']}"]
+            )
         elif r["snippets"]:
             roles_sections.extend(["", "**Cuplikan Isi Terbaca:**"])
             for s in r["snippets"][:6]:
                 roles_sections.append(f"- {s}")
         else:
-            roles_sections.append("- *Belum ada berkas laporan harian pada folder `06_DAILY_REPORTS/`.*")
+            roles_sections.append(
+                "- *Belum ada berkas laporan harian pada folder `06_DAILY_REPORTS/`.*"
+            )
 
     write_md("13-laporan-7-jabatan.md", "\n".join(roles_sections))
 
@@ -663,7 +709,9 @@ def build_all() -> None:
                 )
 
             if local_snippets:
-                lines.extend(["", "## Cuplikan Data Lokal Terbaru dari MERLINDA_DESK / K12 Drive", ""])
+                lines.extend(
+                    ["", "## Cuplikan Data Lokal Terbaru dari MERLINDA_DESK / K12 Drive", ""]
+                )
                 for snip in local_snippets:
                     lines.append(f"- {snip}")
 
@@ -716,7 +764,7 @@ def build_all() -> None:
 """
     write_md("00-index-merlinda.md", index_md)
 
-    feed["schema_version"] = "2.1"
+    feed["schema_version"] = "2.2"
     feed["generated_at"] = now_wib.isoformat(timespec="seconds")
     feed["schedule_slot"] = slot_label
     feed["working_folders"] = {
@@ -738,7 +786,9 @@ def build_all() -> None:
             laporan_md, encoding="utf-8"
         )
 
-    print(f"[OK] Konteks .md (termasuk 13-laporan-7-jabatan.md) & daily-feed.json diperbarui pada {stamp} ({slot_label}) | {mirror_mode}")
+    print(
+        f"[OK] Konteks .md (termasuk 13-laporan-7-jabatan.md) & daily-feed.json diperbarui pada {stamp} ({slot_label}) | {mirror_mode}"
+    )
 
 
 if __name__ == "__main__":

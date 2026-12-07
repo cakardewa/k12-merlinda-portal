@@ -4,7 +4,7 @@
 - **Kategori:** Keluarga & Komunikasi
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sinkronisasi Terakhir:** 07 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- **Sinkronisasi Terakhir:** 08 Dec 2026 02:30 WIB (Pra-Sesi Pagi (Menjelang Slot 08:00 WIB))
 - **Tautan Modul Web:** ./context/03-family-life-curator-sasi.md
 - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
 
@@ -25,7 +25,7 @@ Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 
 - - **Kategori:** Keluarga & Komunikasi
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- - **Sinkronisasi Terakhir:** 07 Dec 2026 17:03 WIB (Slot Sore (16:00 WIB))
+- - **Sinkronisasi Terakhir:** 07 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
 - - **Tautan Modul Web:** ./context/03-family-life-curator-sasi.md
 - - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
 - ## Ringkasan Konteks
@@ -40,8 +40,8 @@ Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 
 - - - **Kategori:** Keluarga & Komunikasi
 - - - **Status:** AKTIF
 - - - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- - - **Sinkronisasi Terakhir:** 07 Dec 2026 15:55 WIB (Slot Siang (12:00 WIB))
+- - - **Sinkronisasi Terakhir:** 07 Dec 2026 17:03 WIB (Slot Sore (16:00 WIB))
 - - - **Tautan Modul Web:** ./context/03-family-life-curator-sasi.md
-- - - **Path Lokal K12:** `D:\K12 DRIVE\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
+- - - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
 - - ## Ringkasan Konteks
 - - Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun). Status akses Merlinda: baca-saja.
