@@ -1,192 +1,174 @@
 {
   "schema_version": "1.3",
-  "generated_at": "2026-12-07T12:05:01+07:00",
-  "schedule_slot": "Slot Siang (12:00 WIB)",
-  "schedule_times_wib": [
-    "08:00",
-    "12:00",
-    "16:00",
-    "20:00"
-  ],
-  "sync_times_wib": [
-    "08:05",
-    "12:05",
-    "16:05",
-    "20:05"
-  ],
+  "generated_at": "2026-12-07T16:05:01+07:00",
+  "schedule_slot": "Slot Sore (16:00 WIB)",
   "context_index_md": "./context/00-index-merlinda.md",
   "laporan_sekretaris": {
-    "tanggal_dan_waktu": "07 Dec 2026 12:05 WIB",
-    "ringkasan_aktivitas": "Sinkronisasi repositori k12-merlinda-portal selesai dilakukan melalui PowerShell dan didorong ke cabang main di GitHub.",
-    "informasi_baru": "Sinkronisasi file lokal K12 Drive pada 07 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB)). Server lokal 8765 tidak aktif atau sedang mode DAW/editing.",
-    "agenda_mendatang": "Jadwal SASI WhatsApp Feed pukul 08:00, 12:00, 16:00, dan 20:00 WIB; sinkronisasi otomatis portal dijadwalkan pada 08:05, 12:05, 16:05, dan 20:05 WIB.",
-    "progres_proyek": "Portal k12-merlinda-portal telah tersinkron ke origin/main; paket file konteks .md per modul dan skrip pembaruan siap diekstrak ke D:\\K12 DRIVE\\Laporan Sekretaris\\k12-merlinda-portal.",
-    "pekerjaan_yang_tertunda": "Verifikasi berkas berstatus A (README.md, modules/family-life-curator.html, scripts/build_daily_feed.py) serta pengecekan tampilan live di GitHub Pages setelah ekstraksi paket terbaru.",
-    "hal_yang_perlu_konfirmasi": "Status pengembangan inti Merlinda mengikuti catatan handover jeda (3 Des 2026); implementasi lanjutan menunggu arahan dan persetujuan Pak Wicak.",
-    "tindak_lanjut_yang_disarankan": "Ekstrak paket pembaruan ke folder repositori lokal, jalankan generate_merlinda_md_contexts.py lalu sync_k12_to_github.ps1, dan pastikan tugas terjadwal aktif.",
-    "prioritas_berikutnya": "Memastikan konteks .md terbaca rapi oleh Merlinda tanpa membebani proses DAW audio atau video editing pada GMKtec NucBox K12."
+    "tanggal_dan_waktu": "07 Dec 2026 16:05 WIB",
+    "status_siklus": "PARTIAL_DAY",
+    "voice_studio_note": "Listrik rumah terpantau normal di kisaran 157 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala.",
+    "voice_highlight": "Dari riset dan berita hari ini, ada peluang kuat di jasa video promosi UMKM berbantuan AI yang selaras dengan kompetensi audio dan visual mb.studio, namun masih tahap analisis dan belum ada transaksi komersial.",
+    "voice_brief": "Selamat sore, Pak Wicak. Berikut ringkasan pembaruan untuk Senin, 7 Desember pukul 16.05. Dari sisi sistem, sinkronisasi arsip K12 Drive berjalan lancar, sementara server lokal 8765 sedang tidak aktif atau dalam mode produksi studio. Listrik rumah terpantau normal di kisaran 157 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala. Dari riset dan berita hari ini, ada peluang kuat di jasa video promosi UMKM berbantuan AI yang selaras dengan kompetensi audio dan visual mb.studio, namun masih tahap analisis dan belum ada transaksi komersial. Untuk catatan tugas, agenda, dan transaksi keuangan hari ini masih kosong sehingga belum ada tagihan atau jadwal mendesak yang tercatat. Satu hal yang perlu konfirmasi Pak Wicak: Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama? Jika Bapak ingin mendengarkan rincian audit per bagian, silakan beri tahu saya.",
+    "ringkasan_aktivitas": "[FACT] Sinkronisasi terjadwal pukul 08:05 dan 12:05 WIB berjalan sukses; bridge melacak 64 berkas (61 identik, 2 diperbarui, 1 disalin). Pembaruan Blueprint mb.studio v1.0-draft dan kompilasi riset sesi ke-1 selesai dicatat.",
+    "informasi_baru": "Sinkronisasi file lokal K12 Drive pada 07 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB)). Server lokal 8765 tidak aktif atau sedang mode DAW/editing.",
+    "agenda_mendatang": "Jadwal SASI WhatsApp Feed: 08:00, 12:00, 16:00, 20:00 WIB. Belum ada agenda khusus tercatat pada agenda.csv.",
+    "progres_proyek": "mb.studio (Blueprint v1.0-draft): Enam unit kompetensi dipetakan (mb.audio, mb.visual, mb.motion, mb.broadcast, mb.ai.lab, mb.digital) — status DRAFT, menunggu tinjauan Pak Wicak. Implementasi inti Merlinda tetap jeda sesuai keputusan 3 Desember 2026.",
+    "pekerjaan_yang_tertunda": "[PENDING] Verifikasi akhir pembaruan portal k12-merlinda-portal, kelengkapan 7 URL sumber riset AI Creative Production, dan inventarisasi biaya/langganan aktif untuk register keuangan.",
+    "hal_yang_perlu_konfirmasi": "Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama?",
+    "tindak_lanjut_yang_disarankan": "[PROPOSAL] Tinjau Blueprint mb.studio v1.0-draft, pilih satu layanan uji pasar, dan mulai gunakan input suara/chat singkat untuk mengisi memo, tugas, atau bukti transaksi.",
+    "prioritas_berikutnya": "1. Tinjau dan validasi Blueprint mb.studio v1.0-draft. 2. Lengkapi inventaris biaya/langganan aktif pada register keuangan.",
+    "register_summary": {
+      "memos.csv": {
+        "status": "NOT_MOUNTED",
+        "rows": 0
+      },
+      "tasks.csv": {
+        "status": "NOT_MOUNTED",
+        "rows": 0
+      },
+      "agenda.csv": {
+        "status": "NOT_MOUNTED",
+        "rows": 0
+      },
+      "project_register.csv": {
+        "status": "NOT_MOUNTED",
+        "rows": 0
+      },
+      "transactions.csv": {
+        "status": "NOT_MOUNTED",
+        "rows": 0
+      }
+    }
   },
   "active_modules": [
     {
       "id": "studio-vfx-log",
-      "title": "Studio & VFX Log",
-      "group": "Produksi & AI",
+      "title": "Studio & VFX Production Log",
+      "group": "Produksi Kreatif",
       "status": "AKTIF",
-      "schedule": "Sesuai Sesi Kerja",
+      "schedule": "Harian (Pagi & Malam)",
       "url": "https://cakardewa.netlify.app/",
-      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris",
       "md_url": "./context/02-studio-vfx-log.md",
-      "summary": "Catatan produksi audio-visual, bass & musik, serta publikasi karya di MBUR Creative Studio / Paviliun Kasih dan kanal mb.studio."
+      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_studio_vfx_log.md",
+      "summary": "Log produksi musik, bass, DAW Ableton Live, serta konsep eksplorasi video AI dan VFX sinematik untuk ekosistem mb.studio."
     },
     {
       "id": "family-life-curator",
-      "title": "Family Life Curator & SASI Feed",
-      "group": "Keluarga & SASI",
+      "title": "SASI — Family Life Curator",
+      "group": "Keluarga & Komunikasi",
       "status": "AKTIF",
       "schedule": "08:00, 12:00, 16:00, 20:00 WIB",
-      "url": "./modules/family-life-curator.html",
-      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\k12-merlinda-portal\\modules\\family-life-curator.html",
+      "url": "./context/03-family-life-curator-sasi.md",
       "md_url": "./context/03-family-life-curator-sasi.md",
-      "summary": "Kurasi topik dan informasi harian terjadwal (08:00, 12:00, 16:00, 20:00 WIB) untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun) melalui ekosistem SASI.",
+      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_sasi_family_feed.md",
+      "summary": "Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun). Status akses Merlinda: baca-saja.",
       "profiles": [
         {
           "member": "Ibu (67 tahun)",
-          "focus": "Kesehatan harian, kebugaran ringan, dan informasi praktis keluarga",
-          "latest_note": "Mengikuti ritme briefing harian SASI tanpa membebani."
+          "focus": "Kesehatan lansia, aktivitas ringan, dan pengelolaan kenangan foto keluarga",
+          "latest_note": "Materi feed terjadwal tersedia; verifikasi pengiriman WhatsApp independen masih perlu konfirmasi."
         },
         {
           "member": "Bapak (77 tahun)",
-          "focus": "Kesehatan lansia, kenyamanan rumah, dan informasi umum yang ringkas",
-          "latest_note": "Dipantau melalui ringkasan harian terjadwal."
+          "focus": "Kebugaran, wawasan aktual, dan dokumentasi kisah pengalaman hidup",
+          "latest_note": "Materi penulisan pengalaman hidup terkurasi pada feed malam."
         },
         {
           "member": "Adek (43 tahun)",
-          "focus": "Aktivitas harian, informasi praktis, dan koordinasi grup keluarga",
-          "latest_note": "Terhubung dalam alur informasi grup keluarga."
+          "focus": "Produktivitas, jejaring profesional, dan informasi gaya hidup",
+          "latest_note": "Materi jejaring profesional tersedia pada feed harian."
         }
       ]
     },
     {
       "id": "berita-cv",
-      "title": "Berita CV Terbaru",
-      "group": "Karier & Industri",
+      "title": "Kurasi Berita Industri & Karier (CV 2026)",
+      "group": "Riset & Peluang",
       "status": "AKTIF",
       "schedule": "Harian",
       "url": "https://cakardewa.github.io/ringkasan-harian/latest-career-news.html",
-      "local_path": "D:\\K12 DRIVE\\Ringkasan Harian\\latest-career-news.html",
       "md_url": "./context/04-berita-cv.md",
-      "summary": "Ringkasan berita dan tren industri yang relevan dengan profil keahlian musik & bass, produksi audio-visual, AI kreatif, broadcasting, IT/hardware, dan kewirausahaan."
+      "local_path": "",
+      "summary": "Ringkasan berita industri musik, audio, produksi audiovisual, AI kreatif, broadcasting, dan peluang UMKM yang selaras dengan kompetensi mb.studio."
     },
     {
       "id": "email-harian",
-      "title": "Email Harian (24 Jam)",
-      "group": "Komunikasi",
+      "title": "Rekap Email Harian (24 Jam)",
+      "group": "Administrasi & Komunikasi",
       "status": "AKTIF",
       "schedule": "Harian",
       "url": "https://cakardewa.github.io/ringkasan-harian/latest-inbox.html",
-      "local_path": "D:\\K12 DRIVE\\Ringkasan Harian\\latest-inbox.html",
       "md_url": "./context/05-email-harian.md",
-      "summary": "Rekap pesan masuk 24 jam terakhir agar hal penting mudah dipantau tanpa harus membuka banyak tab."
+      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_ringkasan_berita_email.md",
+      "summary": "Penyaringan pesan masuk penting, pembaruan layanan AI, dan pemberitahuan keamanan akun dalam 24 jam terakhir."
     },
     {
       "id": "health-tracker",
-      "title": "K12 Health Sync",
-      "group": "Kesehatan",
+      "title": "SUSI — K12 Health Sync",
+      "group": "Kesehatan & Kebugaran",
       "status": "AKTIF",
-      "schedule": "Sinkronisasi Berkala",
+      "schedule": "Harian",
       "url": "./modules/health_tracker.html",
-      "local_path": "D:\\K12 DRIVE\\K12 Health Sync\\health_tracker.html",
       "md_url": "./context/06-k12-health-sync.md",
-      "summary": "Pemantauan metrik kesehatan dan program kebugaran sejak Juli 2026 (fokus tubuh proporsional, pembakaran lemak, target awal 85 kg) dengan data Redmi Watch 5 Active / Mi Fitness / Zepp Life."
+      "local_path": "D:\\K12 DRIVE\\K12 Health Sync\\health_tracker.html",
+      "summary": "Pemantauan komposisi tubuh Mi Body Composition Scale S400 dan Redmi Watch 5 Active (101 hari rekaman). Filter privasi aktif: detail sensitif tidak dimasukkan ke laporan CEO."
     },
     {
       "id": "smart-home-tt45",
-      "title": "Smart Home - TT45",
-      "group": "Infrastruktur & IoT",
+      "title": "Smart Home & Kelistrikan Studio (TT45)",
+      "group": "Infrastruktur Studio",
       "status": "AKTIF",
-      "schedule": "Live / Berkala",
+      "schedule": "08:00, 12:00, 16:00, 20:00 WIB",
       "url": "./modules/smart_home_tt45.html",
-      "local_path": "D:\\K12 DRIVE\\Smart Home - TT45\\smart_home_tt45.html",
       "md_url": "./context/07-smart-home-tt45.md",
-      "summary": "Pemantauan daya dan perangkat Smart Life, Tuya, serta Sonoff melalui bridge lokal. Sakelar utama Sonoff POWR316 tetap menyala sebagai jalur listrik utama studio."
+      "local_path": "D:\\K12 DRIVE\\Smart Home - TT45\\smart_home_tt45.html",
+      "summary": "Pemantauan daya sesaat (Watt) perangkat Smart Life, Tuya, dan Sonoff pada jaringan Mercusys/Tailscale. Sakelar utama Sonoff POWR316 wajib tetap menyala."
     },
     {
       "id": "peluang-penghasilan",
-      "title": "Peluang Penghasilan & Audit YouTube (70 Referensi)",
-      "group": "Monetisasi & Riset",
+      "title": "Hub Terpadu Peluang Monetisasi & Audit YouTube",
+      "group": "Riset & Peluang",
       "status": "AKTIF",
-      "schedule": "Sesuai Pembaruan Riset",
+      "schedule": "Berkala",
       "url": "./modules/paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html",
-      "local_path": "D:\\K12 DRIVE\\Peluang Penghasilan\\paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html",
       "md_url": "./context/11-peluang-penghasilan.md",
-      "summary": "Hub terpadu peluang monetisasi berbasis profil CV dan audit 70 referensi video YouTube (Batch 1-7 + referensi tambahan)."
+      "local_path": "D:\\K12 DRIVE\\Peluang Penghasilan\\paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html",
+      "summary": "Bank peluang eksekusi berbasis CV 2026 dan brankas audit 70 video YouTube beserta riset validasi pasar AI Creative Production."
     }
   ],
   "static_modules": [
     {
       "id": "cakardewa-netlify",
-      "title": "Portofolio Publik Cakardewa",
-      "group": "Publikasi Web",
+      "title": "Portofolio & Halaman Utama Cakardewa",
+      "group": "Publikasi & Portofolio",
       "status": "STATIS",
-      "schedule": "Saat Ada Rilis",
+      "schedule": "Sesuai Kebutuhan",
       "url": "https://cakardewa.netlify.app/",
-      "local_path": "D:\\K12 DRIVE\\Portofolio\\index.html",
       "md_url": "./context/08-cakardewa-netlify.md",
-      "summary": "Halaman publik utama karya dan proyek kreatif pada https://cakardewa.netlify.app/."
+      "local_path": "",
+      "summary": "Etalase publik karya musik, bass, produksi audio-visual, dan proyek kreatif Cakardewa."
     },
     {
       "id": "perpustakaan-digital",
       "title": "Perpustakaan Digital Bass & Musik",
-      "group": "Arsip & Referensi",
+      "group": "Arsip & Edukasi",
       "status": "STATIS",
-      "schedule": "Saat Ada Penambahan Katalog",
+      "schedule": "Sesuai Kebutuhan",
       "url": "./modules/perpustakaan-digital/index.html",
-      "local_path": "D:\\K12 DRIVE\\Perpustakaan Digital\\index.html",
       "md_url": "./context/09-perpustakaan-digital-bass.md",
-      "summary": "Katalog referensi buku PDF dan materi latihan bass (sumber PDF acuan di D:\\K12 DRIVE\\BassBooks, katalog di D:\\K12 DRIVE\\Perpustakaan Digital)."
+      "local_path": "D:\\K12 DRIVE\\Perpustakaan Digital\\index.html",
+      "summary": "Katalog PDF metode latihan bass gitar, transkripsi, dan referensi teori musik lokal di K12 Drive."
     },
     {
       "id": "songlist-hits",
-      "title": "Songlist Hits 2020-2026 (5-String Bass)",
-      "group": "Musik & Bass",
+      "title": "SongList Hits 2020–2026 (5-String Bass)",
+      "group": "Produksi Kreatif",
       "status": "STATIS",
-      "schedule": "Saat Diperbarui",
+      "schedule": "Sesuai Kebutuhan",
       "url": "./modules/songlist-hits-2020-2026.html",
-      "local_path": "D:\\K12 DRIVE\\SongList\\songlist-hits-2020-2026.html",
       "md_url": "./context/10-songlist-hits.md",
-      "summary": "Daftar lagu populer untuk kebutuhan ulik 5-string bass dan produksi cover."
+      "local_path": "D:\\K12 DRIVE\\SongList\\songlist-hits-2020-2026.html",
+      "summary": "Daftar lagu populer siap ulik untuk 5-string bass (Yamaha BB615 / Sire V5 + Zoom B6) lengkap dengan referensi aransemen."
     }
-  ],
-  "sync_date_wib": "2026-12-05",
-  "k12_dashboard_reachable": false,
-  "parity_manifest_sha256": "3c80cb17bc83903336e1f097ab45720078f24be517950b5a0a24797ed3d6e89c",
-  "studio_briefings_harian": {
-    "pagi": {
-      "slot": "08:00 WIB",
-      "available": true,
-      "title": "BRIEFING PAGI - IDE KONTEN VIDEO AI (2026-12-05 - 08.00.05)",
-      "content": "===PAGI] BRIEFING PAGI - IDE KONTEN VIDEO AI (2026-12-05 - 08.00.05) ===\n\nTentu, ini 3 ide konsep video pendek (Reels/TikTok/Shorts) berbasis AI yang sedang tren, sangat visual, dan bisa Anda buat dengan cepat hari ini:\n\n### 1. Tren &quot;Time Travel&quot; / Evolusi Wajah &amp; Kota\n*   **Konsep:** Menunjukkan transformasi ekstrem dari masa lalu ke masa depan dalam waktu 10-15 detik menggunakan transisi yang mulus.\n*   **Visual (AI Generator - Midjourney/Runway):**\n    *   *Detik 1-3:* Wajah Anda (atau karakter AI) di zaman purba (manusia gua).\n    *   *Detik 4-7:* Berubah menjadi bangsawan era Victoria / abad pertengahan.\n    *   *Detik 8-11:* Menjadi manusia modern saat ini.\n    *   *Detik 12-15:* Menjadi manusia di kota futuristik tahun 3000 dengan teknologi cyber.\n*   **Cara Buat:** Gunakan fitur *Image-to-Image* atau *AI Video Interpolation* (seperti Runway Gen-2 atau Luma Dream Machine) dengan prompt yang konsisten.\n*   **Audio:** Musik latar yang *beat*-nya drop pas di setiap pergantian era (lagu EDM atau remix yang sedang FYP).\n\n### 2. &quot;Unboxing&quot; Barang Impian yang Tidak Masuk Akal (Surrealism)\n*   **Konsep:** Video unboxing kotak e-commerce biasa, tetapi isi di dalamnya adalah sesuatu yang mustahil dan fantastis hasil kreasi AI.\n*   **Visual:**\n    *   Anda membuka paket kardus cokelat biasa.\n    *   Tiba-tiba, saat dibuka, dari dalam kardus keluar cahaya neon, lalu Anda &quot;mengambil&quot; sesuatu yang absurd, misalnya: **Kunci mobil bentuk awan**, **Anjing kecil berbulu pelangi yang bisa terbang**, atau **Botol berisi &quot;cairan galaksi&quot;**.\n*   **Cara Buat:** Rekam diri Anda membuka kotak kosong dengan green screen. Gunakan AI video generator (seperti Pika Labs atau Kling AI) untuk menghasilkan objek fantastis tersebut dan gabungkan dengan teknik editing *overlay*.\n*   **Audio:** Suara ASMR unboxing (suara sobekan lakban, kardus dibuka) yang di-mix dengan efek suara sci-fi/sihir saat objeknya muncul.\n\n### 3. &quot;The Alternate Universe Me&quot; (POV: Bertemu Versi Lain Diri Sendiri)\n*   **Konsep:** Video pendek sinematik di mana Anda tidak sengaja berpapasan dengan versi diri Anda dari dimensi lain di jalanan kota.\n*   **Visual:**\n    *   Anda sedang berjalan di trotoar minum kopi.\n    *   Lalu Anda berpapasan dengan seseorang yang wajahnya *mirip banget*, tapi dia adalah seorang kesatria/penjelajah waktu/penyihir.\n    *   Kalian saling bertukar tatapan bingung.\n*   **Cara Buat:** \n    *   Gunakan *Face Swapping* AI (seperti aplikasi InsightFace di Discord atau Roop) untuk mengubah wajah orang lain di video menjadi wajah Anda dengan pakaian yang sangat berbeda.\n    *   Gabungkan klip asli dan klip hasil face-swap.\n*   **Audio:** Dialog dramatis atau efek suara *glitch/whoosh* yang misterius.\n\n---\n\n**Tips Eksekusi Hari Ini:**\nPilih salah satu yang alat AI-nya sudah Anda kuasai (misalnya Runway untuk video, atau Midjourney untuk gambar). Jangan lupa gunakan *hook* (kalimat pembuka di 3 detik pertama) yang menarik seperti: *&quot;Gimana jadinya kalau...&quot;* atau *&quot;POV: Ketemu versi diriku dari tahun 3000&quot;*.\n```\n\n## 2. Isi Lengkap Briefing Malam (19:00 WIB)\n\n### BRIEFING MALAM - RISET VFX &amp; PROMPT AI (2026-12-05 - 19.00.06)\n\n```text\n```\n\n## 2. Isi Lengkap Briefing Malam (19:00 WIB)\n\n### BRIEFING MALAM - RISET VFX &amp; PROMPT AI (2026-12-05 - 19.00.06)\n\n```text\n```\n\n## 2. Isi Lengkap Briefing Malam (19:00 WIB)\n\n### BRIEFING MALAM - RISET VFX &amp; PROMPT AI (2026-12-05 - 19.00.06)\n\n```text"
-    },
-    "malam": {
-      "slot": "19:00 WIB",
-      "available": true,
-      "title": "BRIEFING MALAM - RISET VFX &amp; PROMPT AI (2026-12-05 - 19.00.06)",
-      "content": "===MALAM] BRIEFING MALAM - RISET VFX &amp; PROMPT AI (2026-12-05 - 19.00.06) ===\n\nTentu, ini adalah 3 racikan prompt sinematik dan efek VFX AI tingkat lanjut yang dirancang khusus untuk generator video AI berbasis kontrol kamera dan fisika (seperti Runway Gen-3, Luma Dream Machine, atau Higgsfield AI). \n\nSetiap prompt dilengkapi dengan **Setting Kamera**, **Deskripsi Visual**, dan **Efek VFX** yang bisa langsung Anda *copy-paste* besok.\n\n---\n\n### Racikan 1: &quot;The Neon Liquid-Metal Metamorphosis&quot;\n* **Konsep:** Transisi surealis dari dunia nyata ke dunia fiksi ilmiah cair yang sangat memukau secara visual, cocok untuk *teaser* musik video atau iklan fesyen futuristik.\n* **Platform Terbaik:** Runway Gen-3 Alpha / Luma Dream Machine\n* **Prompt Bahasa Inggris (Optimal untuk AI):**\n  &gt; **[Camera]** Extreme close-up tracking shot, macro lens 100mm, shallow depth of field. The camera rapidly circles a futuristic model&#39;s face. \n  &gt; **[Scene]** A stylish cyberpunk woman with intricate glowing tattoos standing in a neon-lit Tokyo alleyway in the rain. \n  &gt; **[VFX/Action]** Suddenly, her skin begins to morph into liquid chrome mercury. Splashes of iridescent liquid metal flow upward defying gravity, reflecting neon pink and cyan lights. Photorealistic, 8k resolution, Unreal Engine 5 render style, cinematic lighting, fluid dynamics simulation.\n\n---\n\n### Racikan 2: &quot;The Ancient Chrono-Fracture&quot;\n* **Konsep:** Efek waktu berhenti dan retak seperti kaca di lingkungan bersejarah. Memberikan kesan dramatis dan epik ala film *blockbuster* Hollywood.\n* **Platform Terbaik:** Higgsfield AI (bagus untuk ekspresi dan gerakan dramatis) / Runway Gen-3\n* **Prompt Bahasa Inggris:**\n  &gt; **[Camera]** Medium wide shot, slow dramatic push-in, cinematic 24fps look.\n  &gt; **[Scene]** An ancient samurai standing inside a crumbling feudal Japanese temple during a violent thunderstorm. Raindrops are captured mid-air.\n  &gt; **[VFX/Action]** Time completely freezes. A shockwave of reality-fracturing VFX ripples outward from the samurai&#39;s katana. The air shatters like blue-tinted glass shards floating in zero gravity, revealing a glimpse of a futuristic cyberpunk city behind the cracks. Volumetric lighting, anamorphic lens flare, photorealistic textures.\n\n---\n\n### Racikan 3: &quot;The Gravity-Defying Dust Nebula&quot;\n* **Konsep:** Perpaduan antara lanskap alam liar dan keajaiban kosmik, di mana elemen bumi berubah menjadi galaksi mini. Sangat estetik untuk video *ambient* atau sinema artistik.\n* **Platform Terbaik:** Luma Dream Machine / Runway Gen-3\n* **Prompt Bahasa Inggris:**\n  &gt; **[Camera]** Drone shot, slow descending spiral, majestic scale.\n  &gt; **[Scene]** A lone traveler walking across a vast, desolate salt flat at sunset, mirroring the orange and purple sky.\n  &gt; **[VFX/Action]** As the traveler takes a step, the salt crystals on the ground transform into glowing stardust and micro-galaxies. Swirls of colorful nebula gas and glowing constellations rise from their footprints, enveloping the character in a living, breathing Milky Way vortex. Cinematic color grading, National Geographic meets Interstellar style, hyper-detailed particle effects.\n\n---\n\n### 💡 Tips Eksekusi untuk Produksi Besok:\n1. **Gunakan Pengaturan Gerak (Motion Control):** Jika menggunakan Runway, atur *Camera Motion* ke arah **&quot;Orbit&quot;** untuk Prompt 1, dan **&quot;Zoom In&quot;** yang lambat untuk Prompt 2.\n2. **Negative Prompt (jika ada):** Masukkan kata kunci negatif seperti: *blurry, low quality, deformed, jerky movement, bad physics*.\n3. **Upscaling:** Karena efek partikel dan cairan (VFX) sangat detail, pastikan untuk merender ulang hasilnya menggunakan fitur *upscaler* bawaan aplikasi jika terasa kurang tajam.\n```\n```\n```"
-    }
-  },
-  "sasi_family_sync": {
-    "mode": "LIVE_MBUR_BOT_FAMILY_3000",
-    "live_online": true,
-    "sessions_synced": [
-      "malam_20"
-    ]
-  },
-  "health_susi_sync": {
-    "mode": "LIVE_BRIDGE_8766",
-    "bridge_online": true,
-    "record_count": 101,
-    "latest_date": "2026-12-05",
-    "latest_bb": "99.15",
-    "latest_steps": "-"
-  }
+  ]
 }

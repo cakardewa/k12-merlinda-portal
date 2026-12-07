@@ -1,16 +1,16 @@
-# Konteks Modul: Smart Home - TT45
+# Konteks Modul: Smart Home & Kelistrikan Studio (TT45)
 
 - **ID Modul:** `smart-home-tt45`
-- **Kategori:** Infrastruktur & IoT
+- **Kategori:** Infrastruktur Studio
 - **Status:** AKTIF
-- **Jadwal Pembaruan:** Live / Berkala
-- **Sinkronisasi Terakhir:** 07 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
+- **Sinkronisasi Terakhir:** 07 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/smart_home_tt45.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Smart Home - TT45\smart_home_tt45.html`
 
 ## Ringkasan Konteks
 
-Pemantauan daya dan perangkat Smart Life, Tuya, serta Sonoff melalui bridge lokal. Sakelar utama Sonoff POWR316 tetap menyala sebagai jalur listrik utama studio.
+Pemantauan daya sesaat (Watt) perangkat Smart Life, Tuya, dan Sonoff pada jaringan Mercusys/Tailscale. Sakelar utama Sonoff POWR316 wajib tetap menyala.
 
 ## Catatan Keamanan Perangkat TT45
 

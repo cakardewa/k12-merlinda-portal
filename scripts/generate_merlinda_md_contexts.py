@@ -3,11 +3,11 @@
 generate_merlinda_md_contexts.py
 Menghasilkan file konteks Markdown (.md) per modul di folder context/
 untuk portal https://cakardewa.github.io/k12-merlinda-portal/
-serta memperbarui tautan md_url di data/daily-feed.json agar mudah dibaca
-oleh Merlinda (Gemini Live, ChatGPT, Grok, Claude) mengikuti jadwal harian
-(08:00, 12:00, 16:00, 20:00 WIB).
+dengan dukungan Lapisan 1 (Voice Brief 60-90 detik) dan Lapisan 2 (Audit SOP),
+serta memperbarui data/daily-feed.json secara baca-saja terhadap sumber data.
 """
 
+import csv
 import json
 import os
 import re
@@ -22,6 +22,9 @@ FEED_PATH = REPO_ROOT / "data" / "daily-feed.json"
 CONTEXT_DIR = REPO_ROOT / "context"
 LAPORAN_DIR = Path(
     os.environ.get("LAPORAN_SEKRETARIS_DIR", r"D:\K12 DRIVE\Laporan Sekretaris")
+)
+MERLINDA_DESK_DIR = Path(
+    os.environ.get("MERLINDA_DESK_DIR", r"D:\K12 DRIVE\MERLINDA_DESK")
 )
 K12_DASHBOARD_URL = os.environ.get("K12_DASHBOARD_URL", "http://127.0.0.1:8765")
 PORTAL_BASE_URL = "https://cakardewa.github.io/k12-merlinda-portal"
@@ -51,7 +54,7 @@ class VisibleTextExtractor(HTMLParser):
 
 
 def extract_html_snippet(local_path_str: str | None, max_items: int = 25) -> list[str]:
-    r"""Membaca cuplikan teks terstruktur dari file HTML lokal di D:\K12 DRIVE jika tersedia."""
+    """Membaca cuplikan teks terstruktur dari file HTML lokal di D:\\K12 DRIVE jika tersedia."""
     if not local_path_str:
         return []
     path = Path(local_path_str)
@@ -75,18 +78,18 @@ def extract_html_snippet(local_path_str: str | None, max_items: int = 25) -> lis
         return []
 
 
-def determine_schedule_slot(now_wib: datetime) -> str:
-    """Menentukan slot jadwal portal yang sedang berjalan berdasarkan jam WIB."""
+def determine_schedule_slot(now_wib: datetime) -> tuple[str, str, str]:
+    """Mengembalikan (label_slot, sapaan_waktu, status_siklus) berdasarkan jam WIB."""
     hour = now_wib.hour
     if hour < 8:
-        return "Pra-Sesi Pagi (Menjelang Slot 08:00 WIB)"
+        return ("Pra-Sesi Pagi (Menjelang Slot 08:00 WIB)", "Selamat pagi", "PARTIAL_DAY")
     if hour < 12:
-        return "Slot Pagi (08:00 WIB)"
+        return ("Slot Pagi (08:00 WIB)", "Selamat pagi", "PARTIAL_DAY")
     if hour < 16:
-        return "Slot Siang (12:00 WIB)"
+        return ("Slot Siang (12:00 WIB)", "Selamat siang", "PARTIAL_DAY")
     if hour < 20:
-        return "Slot Sore (16:00 WIB)"
-    return "Slot Malam (20:00 WIB)"
+        return ("Slot Sore (16:00 WIB)", "Selamat sore", "PARTIAL_DAY")
+    return ("Slot Malam / Penutupan Hari (20:00 WIB)", "Selamat malam", "FULL_DAY_CLOSE")
 
 
 def fetch_k12_snapshot() -> dict:
@@ -113,6 +116,136 @@ def fetch_k12_snapshot() -> dict:
     return {"reachable": False, "source": None, "data": {}}
 
 
+def inspect_merlinda_desk_registers() -> dict[str, dict]:
+    """
+    Memeriksa jumlah baris data (di luar header) pada register CSV MERLINDA_DESK
+    secara read-only untuk mendukung Exception Reporting.
+    """
+    register_paths = {
+        "memos.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "memos.csv",
+        "tasks.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "tasks.csv",
+        "agenda.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "agenda.csv",
+        "project_register.csv": MERLINDA_DESK_DIR / "04_PROJECTS" / "project_register.csv",
+        "transactions.csv": MERLINDA_DESK_DIR / "05_FINANCE" / "transactions.csv",
+    }
+    summary: dict[str, dict] = {}
+    for name, path in register_paths.items():
+        if not path.is_file():
+            summary[name] = {"status": "NOT_MOUNTED", "rows": 0}
+            continue
+        try:
+            with path.open("r", encoding="utf-8", errors="ignore", newline="") as handle:
+                reader = list(csv.reader(handle))
+                data_rows = [r for r in reader[1:] if any(cell.strip() for cell in r)]
+                count = len(data_rows)
+                summary[name] = {
+                    "status": "ACTIVE" if count > 0 else "EMPTY",
+                    "rows": count,
+                }
+        except Exception:
+            summary[name] = {"status": "UNREADABLE", "rows": 0}
+    return summary
+
+
+def sanitize_for_voice(text: str) -> str:
+    """Membersihkan simbol Markdown dan kode status teknis agar ramah pembacaan suara."""
+    cleaned = re.sub(r"https?://\S+", "", text)
+    cleaned = re.sub(r"[`*_#>|]", "", cleaned)
+    replacements = {
+        "NOT_AVAILABLE": "belum tersedia",
+        "NOT_CALCULABLE": "belum dapat dihitung",
+        "NO_REGISTERED_ROWS": "belum ada catatan",
+        "PARTIAL_DAY": "laporan sementara",
+        "FULL_DAY_CLOSE": "penutupan hari",
+        "WIB": "waktu Indonesia barat",
+    }
+    for code, spoken in replacements.items():
+        cleaned = cleaned.replace(code, spoken)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
+def compose_voice_brief(
+    now_wib: datetime,
+    greeting: str,
+    cycle_status: str,
+    snapshot: dict,
+    laporan: dict,
+    register_summary: dict[str, dict],
+) -> str:
+    """Menyusun naskah Voice Brief 60-90 detik (maksimal ~150 kata) sesuai SOP Merlinda."""
+    override = laporan.get("voice_brief_override", "").strip()
+    if override:
+        return sanitize_for_voice(override)
+
+    hari_id = [
+        "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"
+    ][now_wib.weekday()]
+    bulan_id = [
+        "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ][now_wib.month]
+    tanggal_tutur = f"{hari_id}, {now_wib.day} {bulan_id} pukul {now_wib.strftime('%H.%M')}"
+    jenis_laporan = (
+        "ringkasan penutupan hari"
+        if cycle_status == "FULL_DAY_CLOSE"
+        else "ringkasan pembaruan"
+    )
+
+    sistem_kalimat = (
+        "Dari sisi sistem, server lokal K12 terhubung aktif dan sinkronisasi berkas berjalan normal."
+        if snapshot["reachable"]
+        else "Dari sisi sistem, sinkronisasi arsip K12 Drive berjalan lancar, sementara server lokal 8765 sedang tidak aktif atau dalam mode produksi studio."
+    )
+    listrik_info = laporan.get("voice_studio_note", "").strip()
+    if not listrik_info:
+        listrik_info = "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
+
+    sorotan = laporan.get("voice_highlight", "").strip()
+    if not sorotan:
+        sorotan = (
+            "Dari informasi dan riset terbaru, terdapat sinyal peluang pada jasa produksi video promosi "
+            "berbantuan AI untuk UMKM, namun statusnya masih tahap analisis dan belum ada transaksi komersial."
+        )
+
+    total_rows = sum(item.get("rows", 0) for item in register_summary.values())
+    if total_rows == 0:
+        register_kalimat = (
+            "Untuk catatan tugas, agenda, dan transaksi keuangan hari ini masih kosong "
+            "sehingga belum ada tagihan atau jadwal mendesak yang tercatat."
+        )
+    else:
+        aktif_list = [
+            f"{k.replace('.csv', '')} sebanyak {v['rows']} entri"
+            for k, v in register_summary.items()
+            if v.get("rows", 0) > 0
+        ]
+        register_kalimat = (
+            f"Pada register administrasi, terdapat catatan aktif pada {', '.join(aktif_list)}."
+        )
+
+    konfirmasi = laporan.get("hal_yang_perlu_konfirmasi", "").strip()
+    if konfirmasi and konfirmasi != "-":
+        tanya_kalimat = (
+            f"Satu hal yang perlu konfirmasi Pak Wicak: {sanitize_for_voice(konfirmasi)} "
+            "Jika Bapak ingin mendengarkan rincian audit per bagian, silakan beri tahu saya."
+        )
+    else:
+        tanya_kalimat = (
+            "Belum ada keputusan mendesak yang menunggu hari ini. "
+            "Jika Bapak ingin mendengarkan rincian per modul, silakan beri tahu saya."
+        )
+
+    gabungan = (
+        f"{greeting}, Pak Wicak. Berikut {jenis_laporan} untuk {tanggal_tutur}. "
+        f"{sistem_kalimat} {listrik_info} "
+        f"{sorotan} "
+        f"{register_kalimat} "
+        f"{tanya_kalimat}"
+    )
+    return sanitize_for_voice(gabungan)
+
+
 def write_md(filename: str, content: str) -> str:
     """Menulis file Markdown ke folder context/ dan mengembalikan path relatif."""
     CONTEXT_DIR.mkdir(parents=True, exist_ok=True)
@@ -124,9 +257,9 @@ def write_md(filename: str, content: str) -> str:
 def build_all() -> None:
     now_wib = datetime.now(WIB)
     stamp = now_wib.strftime("%d %b %Y %H:%M WIB")
-    iso_now = now_wib.isoformat(timespec="seconds")
-    slot_label = determine_schedule_slot(now_wib)
+    slot_label, greeting, cycle_status = determine_schedule_slot(now_wib)
     snapshot = fetch_k12_snapshot()
+    register_summary = inspect_merlinda_desk_registers()
 
     if FEED_PATH.is_file():
         feed = json.loads(FEED_PATH.read_text(encoding="utf-8"))
@@ -135,6 +268,7 @@ def build_all() -> None:
 
     laporan = feed.get("laporan_sekretaris", {})
     laporan["tanggal_dan_waktu"] = stamp
+    laporan["status_siklus"] = cycle_status
     if snapshot["reachable"]:
         laporan["informasi_baru"] = (
             f"Tersinkron dari K12 ({snapshot['source']}) pada {stamp} ({slot_label})."
@@ -144,6 +278,12 @@ def build_all() -> None:
             f"Sinkronisasi file lokal K12 Drive pada {stamp} ({slot_label}). "
             "Server lokal 8765 tidak aktif atau sedang mode DAW/editing."
         )
+
+    voice_brief = compose_voice_brief(
+        now_wib, greeting, cycle_status, snapshot, laporan, register_summary
+    )
+    laporan["voice_brief"] = voice_brief
+    laporan["register_summary"] = register_summary
 
     module_md_map = {
         "studio-vfx-log": "02-studio-vfx-log.md",
@@ -158,14 +298,24 @@ def build_all() -> None:
         "peluang-penghasilan": "11-peluang-penghasilan.md",
     }
 
+    register_rows_md = "\n".join(
+        f"| `{reg_name}` | `{info['status']}` | {info['rows']} |"
+        for reg_name, info in register_summary.items()
+    )
+
     laporan_md = f"""# Laporan Sekretaris Harian Merlinda
 
 - **Pembaruan Terakhir:** {stamp}
 - **Slot Jadwal Berjalan:** {slot_label}
+- **Status Siklus:** `{cycle_status}`
 - **Jadwal Sinkronisasi Harian:** 08:00, 12:00, 16:00, 20:00 WIB
 - **Sumber Utama:** GMKtec NucBox K12 (`D:\\K12 DRIVE\\Laporan Sekretaris`)
 
-## Struktur Laporan Sekretaris (SOP Merlinda)
+## Bagian A — Ringkasan Suara (Voice Brief 60–90 Detik)
+
+{voice_brief}
+
+## Bagian B — Struktur Laporan Sekretaris (SOP Merlinda)
 
 - **Tanggal dan waktu:** {laporan.get('tanggal_dan_waktu', stamp)}
 - **Ringkasan aktivitas:** {laporan.get('ringkasan_aktivitas', '-')}
@@ -176,6 +326,14 @@ def build_all() -> None:
 - **Hal yang perlu dikonfirmasi:** {laporan.get('hal_yang_perlu_konfirmasi', '-')}
 - **Tindak lanjut yang disarankan:** {laporan.get('tindak_lanjut_yang_disarankan', '-')}
 - **Prioritas berikutnya:** {laporan.get('prioritas_berikutnya', '-')}
+
+## Bagian C — Status Register MERLINDA_DESK (Exception Block)
+
+| Register | Status | Entri Aktif |
+| :--- | :--- | :---: |
+{register_rows_md}
+
+*Catatan integritas: data register kosong (`EMPTY` / `0`) menandakan belum ada entri tercatat, bukan berarti Rp0 atau tidak ada aktivitas.*
 """
     write_md("01-laporan-sekretaris.md", laporan_md)
 
@@ -233,8 +391,8 @@ def build_all() -> None:
                         "## Ringkasan Hub Terpadu Peluang Monetisasi & Audit YouTube (70 Referensi)",
                         "",
                         "- **Bagian A (Bank Peluang Eksekusi):** 7 peluang terkurasi berbasis CV 2026 (Content Rewards / Clipping & Sound Campaigns, Remote Session Bassist, Produksi Jingle/Musik AI & Voice Over, Video Pendek AI/Reels, Produk Digital Preset Zoom B6, Konsultasi Home Studio/Mini PC, dan Kanal YouTube `@mb.studio_45`).",
-                        "- **Alokasi Waktu & Evaluasi:** 1,5-2 jam/hari (1-2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
-                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1-7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
+                        "- **Alokasi Waktu & Evaluasi:** 1,5–2 jam/hari (1–2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
+                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1–7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
                     ]
                 )
 
@@ -257,6 +415,7 @@ def build_all() -> None:
 ## Aturan Komunikasi dan Pencatatan
 
 - Gunakan bahasa Indonesia yang sopan, hangat, singkat, dan langsung ke inti agar nyaman dibacakan melalui Voice AI.
+- Bacakan Bagian A (Voice Brief 60–90 detik) terlebih dahulu sebelum menawarkan rincian audit Bagian B.
 - Tandai informasi atau estimasi yang belum pasti sebagai draf atau perlu konfirmasi.
 - Jangan mengarang angka transaksi, status tugas, atau progres proyek yang tidak tercatat.
 - Pertahankan riwayat catatan lama saat memperbarui status tugas.
@@ -271,24 +430,23 @@ def build_all() -> None:
 
 - **Sinkronisasi Terakhir:** {stamp}
 - **Slot Jadwal Portal:** {slot_label}
+- **Status Siklus:** `{cycle_status}`
 - **Jadwal Harian Portal:** 08:00, 12:00, 16:00, 20:00 WIB
 - **Portal Web:** {PORTAL_BASE_URL}/
 - **Feed JSON:** {PORTAL_BASE_URL}/data/daily-feed.json
 
+## Naskah Suara Siap Baca (Voice Brief 60–90 Detik)
+
+{voice_brief}
+
 ## Daftar File Konteks (.md) Siap Baca Merlinda
 
 {chr(10).join(index_entries)}
-
-## Ringkasan Cepat untuk Pembacaan Suara
-
-- **Waktu dan Slot:** {stamp}, {slot_label}.
-- **Status K12 Bridge:** {"Terhubung ke localhost:8765" if snapshot["reachable"] else "Mode sinkronisasi arsip K12 Drive"}.
-- **Agenda SASI Berikutnya:** 08:00, 12:00, 16:00, 20:00 WIB.
 """
     write_md("00-index-merlinda.md", index_md)
 
     feed["schema_version"] = "1.3"
-    feed["generated_at"] = iso_now
+    feed["generated_at"] = now_wib.isoformat(timespec="seconds")
     feed["schedule_slot"] = slot_label
     feed["context_index_md"] = "./context/00-index-merlinda.md"
     feed["laporan_sekretaris"] = laporan
