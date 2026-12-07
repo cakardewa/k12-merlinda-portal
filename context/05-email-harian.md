@@ -4,7 +4,7 @@
 - **Kategori:** Komunikasi
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** Harian
-- **Sinkronisasi Terakhir:** 06 Dec 2026 20:05 WIB (Slot Malam (20:00 WIB))
+- **Sinkronisasi Terakhir:** 07 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.github.io/ringkasan-harian/latest-inbox.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Ringkasan Harian\latest-inbox.html`
 
@@ -14,28 +14,28 @@ Rekap pesan masuk 24 jam terakhir agar hal penting mudah dipantau tanpa harus me
 
 ## Cuplikan Data Lokal Terbaru dari K12 Drive
 
-- Ringkasan Email Harian — 2026-12-06
+- Ringkasan Email Harian — 2026-12-07
 - Ringkasan Email Harian
-- Edisi 2026-12-06 • Terdeteksi 21 email (24 jam) • Mesin: Gemini API (gemini-3.5-flash-lite)
-- Kotak masuk didominasi oleh pemberitahuan keamanan login, pembaruan layanan AI, dan beberapa penawaran promo produk digital.
+- Edisi 2026-12-07 • Terdeteksi 5 email (24 jam) • Mesin: Gemini API (gemini-3.5-flash-lite)
+- Kotak masuk 24 jam terakhir didominasi oleh informasi pembaruan akun, notifikasi media sosial, dan penawaran promo.
 - Prioritas
 - Keuangan
 - Keamanan
 - Informasi
 - Promo
-- Prioritas & Tindak Lanjut
 - Discord
-- microsleeper. sent you a message
-- Anda menerima pesan baru di Discord yang perlu ditinjau.
+- You missed messages in JAZ ~ Jump A Zombie
+- Pemberitahuan pesan yang terlewat di server Discord; periksa aplikasi jika ingin membaca obrolan.
+- Plugin Alliance
+- Today's 4 Deals Are Too Good to Miss.
+- Penawaran diskon plugin audio dengan kode voucher eksklusif; kunjungi situs mereka jika tertarik membeli.
+- Prioritas & Tindak Lanjut
+- Arnie Cole
+- The question I'm asking myself after several friends died
+- Email reflektif pribadi mengenai kematian dan kehidupan; baca jika ingin mengetahui renungan lengkapnya.
 - Keamanan Akun
 - Google
-- Anda membagikan beberapa data Akun Google kepada ai-video-maker-1ed1d.firebaseapp.com
-- Pemberitahuan pembagian data Akun Google untuk login pihak ketiga; tidak ada tindakan mendesak.
-- Xiaomi Corporation
-- Xiaomi Account verification
-- Permintaan verifikasi akun Xiaomi Anda.
-- Anda membagikan beberapa data Akun Google kepada composio.dev
-- Pemberitahuan pembagian data Akun Google ke composio.dev.
-- Pemberitahuan lanjutan terkait pembagian data Akun Google ke composio.dev.
-- Anda membagikan beberapa data Akun Google kepada Dropbox
-- Pemberitahuan pembagian data Akun Google untuk integrasi Dropbox.
+- Anda membagikan beberapa data Akun Google kepada MacroDroid
+- Informasi pembagian data akun ke aplikasi pihak ketiga; tidak ada tindakan mendesak yang diperlukan saat ini.
+- Grok
+- Liverpool 3-0 Chelsea meltdown
