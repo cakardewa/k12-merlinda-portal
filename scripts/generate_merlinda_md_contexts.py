@@ -1,14 +1,12 @@
-﻿#!/usr/bin/env python3
-r"""
-generate_merlinda_md_contexts.py
-Menghasilkan file konteks Markdown (.md) per modul di folder context/
+#!/usr/bin/env python3
+"""
+generate_merlinda_md_contexts.py (v2.1 — Dukungan 7 Jabatan Terjadwal Merlinda)
+Menghasilkan file konteks Markdown (.md) per modul dan per 7 jabatan Merlinda di folder context/
 untuk portal https://cakardewa.github.io/k12-merlinda-portal/
 bersumber dari FOLDER KERJA Merlinda Sekretaris Pribadi:
   1. D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK (Utama)
   2. C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK (Mirror)
-dengan dukungan Lapisan 1 (Voice Brief 60-90 detik), Lapisan 2 (Audit SOP 9 Bagian),
-dan Bagian C (Status Register MERLINDA_DESK).
-r"""
+"""
 
 import csv
 import json
@@ -137,7 +135,7 @@ def fetch_k12_snapshot() -> dict:
     ):
         try:
             req = urllib.request.Request(
-                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/2.0"}
+                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/2.1"}
             )
             with urllib.request.urlopen(req, timeout=4) as resp:
                 raw = resp.read().decode("utf-8", errors="ignore")
@@ -193,10 +191,136 @@ def inspect_merlinda_desk_registers(desk_dir: Path) -> dict[str, dict]:
     return summary
 
 
+def find_latest_file(folder: Path, patterns: list[str]) -> Path | None:
+    """Mencari berkas terbaru berdasarkan daftar pola glob di folder target."""
+    if not folder.is_dir():
+        return None
+    matches: list[Path] = []
+    for pat in patterns:
+        matches.extend(p for p in folder.glob(pat) if p.is_file())
+    if not matches:
+        return None
+    return max(matches, key=lambda p: p.stat().st_mtime)
+
+
+def extract_voice_brief_from_md(md_path: Path) -> str:
+    """Mengekstrak isi Bagian A (Voice Brief) dari file laporan jabatan jika ada."""
+    try:
+        text = md_path.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(
+            r"##\s*Bagian A[^\n]*\n+(.*?)(?=\n---|\n##\s*Bagian B|\Z)",
+            text,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+        if m:
+            body = m.group(1).strip()
+            lines = [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.strip().startswith(">")]
+            if lines:
+                return " ".join(lines)
+    except Exception:
+        pass
+    return ""
+
+
+def inspect_seven_roles(desk_dir: Path) -> list[dict]:
+    """
+    Memindai laporan terbaru dari 7 Jabatan Merlinda di 06_DAILY_REPORTS/
+    serta jadwal tugas di 01_SOP_AND_RULES/JADWAL_7_JABATAN/.
+    """
+    reports_dir = desk_dir / "06_DAILY_REPORTS"
+    roles_spec = [
+        {
+            "no": 1,
+            "role": "Berita",
+            "schedule": "07:45, 15:00, 19:00 WIB",
+            "patterns": ["Laporan_Berita_Harian_*.md"],
+            "prompt_file": "01_JADWAL_BERITA_3X_HARIAN.md",
+        },
+        {
+            "no": 2,
+            "role": "Produksi",
+            "schedule": "08:00 & 19:00 WIB",
+            "patterns": ["Laporan_Produksi_Harian_*.md", "active_studio_vfx_log.md"],
+            "prompt_file": "02_JADWAL_PRODUKSI_2X_HARIAN.md",
+        },
+        {
+            "no": 3,
+            "role": "Head Manager",
+            "schedule": "08:15, 12:15, 16:15, 20:15 WIB",
+            "patterns": ["Laporan_Operasional_HeadManager_*.md", "Laporan_Harian_*_Merlinda_*.md"],
+            "prompt_file": "03_JADWAL_HEAD_MANAGER_4X_HARIAN.md",
+        },
+        {
+            "no": 4,
+            "role": "Riset",
+            "schedule": "11:00 WIB",
+            "patterns": ["Laporan_Riset_Harian_*.md"],
+            "prompt_file": "04_JADWAL_RISET_1100_WIB.md",
+        },
+        {
+            "no": 5,
+            "role": "Pengembangan",
+            "schedule": "17:00 WIB (Mingguan: Sabtu 16:00)",
+            "patterns": ["Laporan_Pengembangan_Harian_*.md"],
+            "prompt_file": "05_JADWAL_PENGEMBANGAN_1700_WIB.md",
+        },
+        {
+            "no": 6,
+            "role": "Keuangan",
+            "schedule": "19:30 WIB (Mingguan: Minggu 18:30)",
+            "patterns": ["Laporan_Keuangan_Harian_*.md"],
+            "prompt_file": "06_JADWAL_KEUANGAN_1930_WIB.md",
+        },
+        {
+            "no": 7,
+            "role": "CEO",
+            "schedule": "20:30 WIB (Mingguan: Minggu 19:30)",
+            "patterns": ["Laporan_CEO_Harian_*.md", "Laporan_CEO_Harian_*.json"],
+            "prompt_file": "07_JADWAL_CEO_2030_WIB.md",
+        },
+    ]
+
+    results: list[dict] = []
+    for spec in roles_spec:
+        latest = find_latest_file(reports_dir, spec["patterns"])
+        if latest:
+            mtime_wib = datetime.fromtimestamp(latest.stat().st_mtime, tz=WIB).strftime("%d %b %Y %H:%M WIB")
+            voice_excerpt = extract_voice_brief_from_md(latest) if latest.suffix.lower() == ".md" else ""
+            snippets = extract_html_snippet(str(latest), max_items=12)
+            results.append(
+                {
+                    "no": spec["no"],
+                    "role": spec["role"],
+                    "schedule": spec["schedule"],
+                    "status": "AVAILABLE",
+                    "latest_file": latest.name,
+                    "updated_at": mtime_wib,
+                    "prompt_file": spec["prompt_file"],
+                    "voice_excerpt": voice_excerpt,
+                    "snippets": snippets,
+                }
+            )
+        else:
+            results.append(
+                {
+                    "no": spec["no"],
+                    "role": spec["role"],
+                    "schedule": spec["schedule"],
+                    "status": "MISSING",
+                    "latest_file": "-",
+                    "updated_at": "-",
+                    "prompt_file": spec["prompt_file"],
+                    "voice_excerpt": "",
+                    "snippets": [],
+                }
+            )
+    return results
+
+
 def sanitize_for_voice(text: str) -> str:
     """Membersihkan simbol Markdown dan kode status teknis agar ramah pembacaan suara."""
     cleaned = re.sub(r"https?://\S+", "", text)
-    cleaned = re.sub(r"[`\*_\#>|]", "", cleaned)
+    cleaned = re.sub(r"[`\*\_\#\>\|]", "", cleaned)
     replacements = {
         "NOT_AVAILABLE": "belum tersedia",
         "NOT_CALCULABLE": "belum dapat dihitung",
@@ -219,6 +343,7 @@ def compose_voice_brief(
     laporan: dict,
     register_summary: dict[str, dict],
     tt45_snap: dict,
+    roles_status: list[dict],
 ) -> str:
     """Menyusun naskah Voice Brief 60-90 detik (maksimal ~150 kata) sesuai SOP Merlinda."""
     override = laporan.get("voice_brief_override", "").strip()
@@ -251,11 +376,14 @@ def compose_voice_brief(
     else:
         listrik_info = laporan.get("voice_studio_note", "").strip() or "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
 
+    avail_count = sum(1 for r in roles_status if r["status"] == "AVAILABLE")
+    roles_kalimat = f"Dari tujuh jabatan Merlinda, {avail_count} berkas laporan divisi sudah tersedia di folder kerja."
+
     sorotan = laporan.get("voice_highlight", "").strip()
     if not sorotan:
         sorotan = (
-            "Dari informasi dan riset terbaru, terdapat sinyal peluang pada jasa produksi video promosi "
-            "berbantuan AI untuk UMKM, namun statusnya masih tahap analisis dan belum ada transaksi komersial."
+            "Sorotan utama masih pada validasi jasa produksi video promosi berbantuan AI untuk UMKM, "
+            "dan seluruh usulan divisi masih berstatus draf tanpa transaksi komersial baru."
         )
 
     total_rows = sum(item.get("rows", 0) for item in register_summary.values())
@@ -283,12 +411,12 @@ def compose_voice_brief(
     else:
         tanya_kalimat = (
             "Belum ada keputusan mendesak yang menunggu hari ini. "
-            "Jika Bapak ingin mendengarkan rincian per modul, silakan beri tahu saya."
+            "Jika Bapak ingin mendengarkan rincian per jabatan atau modul, silakan beri tahu saya."
         )
 
     gabungan = (
         f"{greeting}, Pak Wicak. Berikut {jenis_laporan} untuk {tanggal_tutur}. "
-        f"{sistem_kalimat} {listrik_info} "
+        f"{sistem_kalimat} {listrik_info} {roles_kalimat} "
         f"{sorotan} "
         f"{register_kalimat} "
         f"{tanya_kalimat}"
@@ -313,11 +441,12 @@ def build_all() -> None:
     register_summary = inspect_merlinda_desk_registers(desk_dir)
     bridge_manifest = read_desk_json(desk_dir, "00_CONTROL_CENTER/bridge_manifest.json")
     tt45_snap = read_desk_json(desk_dir, "09_SYSTEM_INTEGRATIONS/tt45_live_snapshot.json")
+    roles_status = inspect_seven_roles(desk_dir)
 
     if FEED_PATH.is_file():
         feed = json.loads(FEED_PATH.read_text(encoding="utf-8"))
     else:
-        feed = {"schema_version": "2.0", "active_modules": [], "static_modules": []}
+        feed = {"schema_version": "2.1", "active_modules": [], "static_modules": []}
 
     laporan = feed.get("laporan_sekretaris", {})
     laporan["tanggal_dan_waktu"] = stamp
@@ -342,10 +471,21 @@ def build_all() -> None:
         )
 
     voice_brief = compose_voice_brief(
-        now_wib, greeting, cycle_status, snapshot, laporan, register_summary, tt45_snap
+        now_wib, greeting, cycle_status, snapshot, laporan, register_summary, tt45_snap, roles_status
     )
     laporan["voice_brief"] = voice_brief
     laporan["register_summary"] = register_summary
+    laporan["seven_roles_status"] = [
+        {
+            "no": r["no"],
+            "role": r["role"],
+            "schedule": r["schedule"],
+            "status": r["status"],
+            "latest_file": r["latest_file"],
+            "updated_at": r["updated_at"],
+        }
+        for r in roles_status
+    ]
 
     module_md_map = {
         "studio-vfx-log": "02-studio-vfx-log.md",
@@ -365,6 +505,11 @@ def build_all() -> None:
         for reg_name, info in register_summary.items()
     )
 
+    roles_rows_md = "\n".join(
+        f"| {r['no']} | **{r['role']}** | {r['schedule']} | `{r['status']}` | `{r['latest_file']}` | {r['updated_at']} |"
+        for r in roles_status
+    )
+
     laporan_md = f"""# Laporan Sekretaris Harian Merlinda
 
 - **Pembaruan Terakhir:** {stamp}
@@ -375,34 +520,82 @@ def build_all() -> None:
 - **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
 - **Status Mirroring:** `{mirror_mode}`
 
-## Bagian A â€” Ringkasan Suara (Voice Brief 60â€“90 Detik)
+## Bagian A — Ringkasan Suara (Voice Brief 60–90 Detik)
 
 {voice_brief}
 
-## Bagian B â€” Struktur Laporan Sekretaris (SOP Merlinda)
+## Bagian B — Struktur Laporan Sekretaris (SOP Merlinda)
 
 - **Tanggal dan waktu:** {laporan.get('tanggal_dan_waktu', stamp)}
 - **Ringkasan aktivitas:** {laporan.get('ringkasan_aktivitas', '-')}
 - **Informasi baru:** {laporan.get('informasi_baru', '-')}
-- **Agenda mendatang:** {laporan.get('agenda_mendatang', 'Jadwal SASI WhatsApp Feed: 08:00, 12:00, 16:00, 20:00 WIB.')}
+- **Agenda mendatang:** {laporan.get('agenda_mendatang', 'Pipeline 7 Jabatan Merlinda & SASI WhatsApp Feed (07:45 – 20:30 WIB).')}
 - **Progres proyek:** {laporan.get('progres_proyek', '-')}
 - **Pekerjaan yang tertunda:** {laporan.get('pekerjaan_yang_tertunda', '-')}
 - **Hal yang perlu dikonfirmasi:** {laporan.get('hal_yang_perlu_konfirmasi', '-')}
 - **Tindak lanjut yang disarankan:** {laporan.get('tindak_lanjut_yang_disarankan', '-')}
 - **Prioritas berikutnya:** {laporan.get('prioritas_berikutnya', '-')}
 
-## Bagian C â€” Status Register MERLINDA_DESK (Exception Block)
+## Bagian C — Status Register MERLINDA_DESK & Pipeline 7 Jabatan
+
+### 1. Status Register CSV (Exception Block)
 
 | Register | Status | Entri Aktif |
 | :--- | :--- | :---: |
 {register_rows_md}
 
 *Catatan integritas: data register kosong (`EMPTY` / `0`) menandakan register terhubung namun belum ada entri tercatat, bukan berarti Rp0 atau tidak ada aktivitas.*
-r"""
+
+### 2. Status Ketersediaan Laporan 7 Jabatan Merlinda
+
+| No | Jabatan | Jadwal Baku (WIB) | Status | Berkas Terbaru di `06_DAILY_REPORTS` | Pembaruan |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+{roles_rows_md}
+"""
     write_md("01-laporan-sekretaris.md", laporan_md)
 
+    # File konteks baru khusus 7 Jabatan Merlinda: context/13-laporan-7-jabatan.md
+    roles_sections: list[str] = [
+        "# Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)",
+        "",
+        f"- **Sinkronisasi Terakhir:** {stamp} ({slot_label})",
+        f"- **Sumber Laporan Harian:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS`",
+        f"- **Direktori Instruksi Jadwal:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\01_SOP_AND_RULES\\JADWAL_7_JABATAN`",
+        "",
+        "## Peta Jadwal & Ketersediaan Laporan",
+        "",
+        "| No | Jabatan | Jadwal Baku (WIB) | Status | Berkas Terbaru | Prompt Jadwal |",
+        "| :---: | :--- | :--- | :---: | :--- | :--- |",
+    ]
+    for r in roles_status:
+        roles_sections.append(
+            f"| {r['no']} | **{r['role']}** | {r['schedule']} | `{r['status']}` | `{r['latest_file']}` | `{r['prompt_file']}` |"
+        )
+
+    for r in roles_status:
+        roles_sections.extend(
+            [
+                "",
+                f"## {r['no']}. Divisi / Jabatan: {r['role']} ({r['schedule']})",
+                "",
+                f"- **Status Berkas:** `{r['status']}` (`{r['latest_file']}`)",
+                f"- **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/{r['prompt_file']}`",
+            ]
+        )
+        if r["voice_excerpt"]:
+            roles_sections.extend(["", "**Ringkasan Suara (Bagian A):**", f"> {r['voice_excerpt']}"])
+        elif r["snippets"]:
+            roles_sections.extend(["", "**Cuplikan Isi Terbaca:**"])
+            for s in r["snippets"][:6]:
+                roles_sections.append(f"- {s}")
+        else:
+            roles_sections.append("- *Belum ada berkas laporan harian pada folder `06_DAILY_REPORTS/`.*")
+
+    write_md("13-laporan-7-jabatan.md", "\n".join(roles_sections))
+
     index_entries: list[str] = [
-        f"- [01 - Laporan Sekretaris Harian (Voice-Ready)]({PORTAL_BASE_URL}/context/01-laporan-sekretaris.md)"
+        f"- [01 - Laporan Sekretaris Harian (Voice-Ready)]({PORTAL_BASE_URL}/context/01-laporan-sekretaris.md)",
+        f"- [13 - Konsolidasi 7 Jabatan Merlinda (Berita, Riset, Produksi, Pengembangan, Keuangan, Head Manager, CEO)]({PORTAL_BASE_URL}/context/13-laporan-7-jabatan.md)",
     ]
 
     for section_key in ("active_modules", "static_modules"):
@@ -412,7 +605,6 @@ r"""
             mod["md_url"] = f"./context/{md_filename}"
             full_md_url = f"{PORTAL_BASE_URL}/context/{md_filename}"
 
-            # Normalisasi path lama D:\K12 DRIVE\MERLINDA_DESK -> D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK
             lp = mod.get("local_path", "")
             if lp.startswith(r"D:\K12 DRIVE\MERLINDA_DESK"):
                 lp = lp.replace(
@@ -420,7 +612,7 @@ r"""
                     r"D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK",
                     1,
                 )
-                mod["local_path"] = lp
+            mod["local_path"] = lp
 
             local_snippets = extract_html_snippet(lp)
             lines = [
@@ -465,8 +657,8 @@ r"""
                         "## Ringkasan Hub Terpadu Peluang Monetisasi & Audit YouTube (70 Referensi)",
                         "",
                         "- **Bagian A (Bank Peluang Eksekusi):** 7 peluang terkurasi berbasis CV 2026 (Content Rewards / Clipping & Sound Campaigns, Remote Session Bassist, Produksi Jingle/Musik AI & Voice Over, Video Pendek AI/Reels, Produk Digital Preset Zoom B6, Konsultasi Home Studio/Mini PC, dan Kanal YouTube `@mb.studio_45`).",
-                        "- **Alokasi Waktu & Evaluasi:** 1,5â€“2 jam/hari (1â€“2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
-                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1â€“7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
+                        "- **Alokasi Waktu & Evaluasi:** 1,5–2 jam/hari (1–2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
+                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1–7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
                     ]
                 )
 
@@ -486,17 +678,17 @@ r"""
 - **Sapaan Pengguna:** Pak Wicak
 - **Folder Kerja Utama:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK`
 - **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
-- **Peran Utama:** Sekretaris pribadi berbasis suara dan teks untuk mencatat memo, memantau progres proyek, menyampaikan laporan terjadwal, serta menjaga disiplin waktu tanpa mengambil alih implementasi proyek secara sepihak.
+- **Peran Utama:** Sekretaris pribadi berbasis suara dan teks untuk mencatat memo, memantau progres proyek, menyampaikan laporan terjadwal lintas 7 jabatan (`Berita`, `Riset`, `Produksi`, `Pengembangan`, `Keuangan`, `Head Manager`, `CEO`), serta menjaga disiplin waktu.
 
 ## Aturan Komunikasi dan Pencatatan
 
 - Gunakan bahasa Indonesia yang sopan, hangat, singkat, dan langsung ke inti agar nyaman dibacakan melalui Voice AI.
-- Bacakan Bagian A (Voice Brief 60â€“90 detik) terlebih dahulu sebelum menawarkan rincian audit Bagian B.
+- Bacakan Bagian A (Voice Brief 60–90 detik) terlebih dahulu sebelum menawarkan rincian audit Bagian B.
 - Tandai informasi atau estimasi yang belum pasti sebagai draf atau perlu konfirmasi.
 - Jangan mengarang angka transaksi, status tugas, atau progres proyek yang tidak tercatat.
 - Pertahankan riwayat catatan lama saat memperbarui status tugas.
 - Jangan mengeksekusi transaksi keuangan, perubahan file, atau perintah eksternal tanpa persetujuan Pak Wicak.
-r"""
+"""
     write_md("12-sop-merlinda-ringkas.md", sop_md)
     index_entries.append(
         f"- [12 - Ringkasan SOP Sekretaris Merlinda]({PORTAL_BASE_URL}/context/12-sop-merlinda-ringkas.md)"
@@ -514,17 +706,17 @@ r"""
 - **Portal Web:** {PORTAL_BASE_URL}/
 - **Feed JSON:** {PORTAL_BASE_URL}/data/daily-feed.json
 
-## Naskah Suara Siap Baca (Voice Brief 60â€“90 Detik)
+## Naskah Suara Siap Baca (Voice Brief 60–90 Detik)
 
 {voice_brief}
 
 ## Daftar File Konteks (.md) Siap Baca Merlinda
 
 {chr(10).join(index_entries)}
-r"""
+"""
     write_md("00-index-merlinda.md", index_md)
 
-    feed["schema_version"] = "2.0"
+    feed["schema_version"] = "2.1"
     feed["generated_at"] = now_wib.isoformat(timespec="seconds")
     feed["schedule_slot"] = slot_label
     feed["working_folders"] = {
@@ -533,6 +725,7 @@ r"""
         "mirror_status": mirror_mode,
     }
     feed["context_index_md"] = "./context/00-index-merlinda.md"
+    feed["seven_roles_index_md"] = "./context/13-laporan-7-jabatan.md"
     feed["laporan_sekretaris"] = laporan
 
     FEED_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -545,9 +738,8 @@ r"""
             laporan_md, encoding="utf-8"
         )
 
-    print(f"[OK] Konteks .md & daily-feed.json diperbarui pada {stamp} ({slot_label}) | {mirror_mode}")
+    print(f"[OK] Konteks .md (termasuk 13-laporan-7-jabatan.md) & daily-feed.json diperbarui pada {stamp} ({slot_label}) | {mirror_mode}")
 
 
 if __name__ == "__main__":
     build_all()
-
