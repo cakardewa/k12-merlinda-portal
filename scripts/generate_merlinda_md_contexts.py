@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""
+﻿#!/usr/bin/env python3
+r"""
 generate_merlinda_md_contexts.py
 Menghasilkan file konteks Markdown (.md) per modul di folder context/
 untuk portal https://cakardewa.github.io/k12-merlinda-portal/
@@ -8,7 +8,7 @@ bersumber dari FOLDER KERJA Merlinda Sekretaris Pribadi:
   2. C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK (Mirror)
 dengan dukungan Lapisan 1 (Voice Brief 60-90 detik), Lapisan 2 (Audit SOP 9 Bagian),
 dan Bagian C (Status Register MERLINDA_DESK).
-"""
+r"""
 
 import csv
 import json
@@ -375,11 +375,11 @@ def build_all() -> None:
 - **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
 - **Status Mirroring:** `{mirror_mode}`
 
-## Bagian A — Ringkasan Suara (Voice Brief 60–90 Detik)
+## Bagian A â€” Ringkasan Suara (Voice Brief 60â€“90 Detik)
 
 {voice_brief}
 
-## Bagian B — Struktur Laporan Sekretaris (SOP Merlinda)
+## Bagian B â€” Struktur Laporan Sekretaris (SOP Merlinda)
 
 - **Tanggal dan waktu:** {laporan.get('tanggal_dan_waktu', stamp)}
 - **Ringkasan aktivitas:** {laporan.get('ringkasan_aktivitas', '-')}
@@ -391,14 +391,14 @@ def build_all() -> None:
 - **Tindak lanjut yang disarankan:** {laporan.get('tindak_lanjut_yang_disarankan', '-')}
 - **Prioritas berikutnya:** {laporan.get('prioritas_berikutnya', '-')}
 
-## Bagian C — Status Register MERLINDA_DESK (Exception Block)
+## Bagian C â€” Status Register MERLINDA_DESK (Exception Block)
 
 | Register | Status | Entri Aktif |
 | :--- | :--- | :---: |
 {register_rows_md}
 
 *Catatan integritas: data register kosong (`EMPTY` / `0`) menandakan register terhubung namun belum ada entri tercatat, bukan berarti Rp0 atau tidak ada aktivitas.*
-"""
+r"""
     write_md("01-laporan-sekretaris.md", laporan_md)
 
     index_entries: list[str] = [
@@ -465,8 +465,8 @@ def build_all() -> None:
                         "## Ringkasan Hub Terpadu Peluang Monetisasi & Audit YouTube (70 Referensi)",
                         "",
                         "- **Bagian A (Bank Peluang Eksekusi):** 7 peluang terkurasi berbasis CV 2026 (Content Rewards / Clipping & Sound Campaigns, Remote Session Bassist, Produksi Jingle/Musik AI & Voice Over, Video Pendek AI/Reels, Produk Digital Preset Zoom B6, Konsultasi Home Studio/Mini PC, dan Kanal YouTube `@mb.studio_45`).",
-                        "- **Alokasi Waktu & Evaluasi:** 1,5–2 jam/hari (1–2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
-                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1–7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
+                        "- **Alokasi Waktu & Evaluasi:** 1,5â€“2 jam/hari (1â€“2 blok fokus tanpa burnout), siklus evaluasi setiap 14 hari.",
+                        "- **Bagian B (Brankas Audit 70 Video YouTube Batch 1â€“7 + Referensi Tambahan):** 28 Valid & Siap Eksekusi (40%), 33 Valid dengan Catatan (47%), dan 9 Skip/Tidak Realistis (13%).",
                     ]
                 )
 
@@ -491,12 +491,12 @@ def build_all() -> None:
 ## Aturan Komunikasi dan Pencatatan
 
 - Gunakan bahasa Indonesia yang sopan, hangat, singkat, dan langsung ke inti agar nyaman dibacakan melalui Voice AI.
-- Bacakan Bagian A (Voice Brief 60–90 detik) terlebih dahulu sebelum menawarkan rincian audit Bagian B.
+- Bacakan Bagian A (Voice Brief 60â€“90 detik) terlebih dahulu sebelum menawarkan rincian audit Bagian B.
 - Tandai informasi atau estimasi yang belum pasti sebagai draf atau perlu konfirmasi.
 - Jangan mengarang angka transaksi, status tugas, atau progres proyek yang tidak tercatat.
 - Pertahankan riwayat catatan lama saat memperbarui status tugas.
 - Jangan mengeksekusi transaksi keuangan, perubahan file, atau perintah eksternal tanpa persetujuan Pak Wicak.
-"""
+r"""
     write_md("12-sop-merlinda-ringkas.md", sop_md)
     index_entries.append(
         f"- [12 - Ringkasan SOP Sekretaris Merlinda]({PORTAL_BASE_URL}/context/12-sop-merlinda-ringkas.md)"
@@ -514,14 +514,14 @@ def build_all() -> None:
 - **Portal Web:** {PORTAL_BASE_URL}/
 - **Feed JSON:** {PORTAL_BASE_URL}/data/daily-feed.json
 
-## Naskah Suara Siap Baca (Voice Brief 60–90 Detik)
+## Naskah Suara Siap Baca (Voice Brief 60â€“90 Detik)
 
 {voice_brief}
 
 ## Daftar File Konteks (.md) Siap Baca Merlinda
 
 {chr(10).join(index_entries)}
-"""
+r"""
     write_md("00-index-merlinda.md", index_md)
 
     feed["schema_version"] = "2.0"
@@ -550,3 +550,4 @@ def build_all() -> None:
 
 if __name__ == "__main__":
     build_all()
+
