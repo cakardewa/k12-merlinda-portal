@@ -1,16 +1,26 @@
-param(
+﻿param(
     [switch]$IncludeStatic
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $RepoDir = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoDir
-
-Get-ChildItem -Path (Join-Path $RepoDir "scripts") -Filter "*.ps1" -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
 
 $K12Drive = "D:\K12 DRIVE"
 $ModulesDir = Join-Path $RepoDir "modules"
 New-Item -ItemType Directory -Force -Path $ModulesDir | Out-Null
+
+# 0. Jalankan sinkronisasi MERLINDA_DESK <-> Dropbox jika skrip tersedia
+$DeskSyncCandidates = @(
+    "D:\K12_SCRIPTS_LOCAL\sync_active_to_merlinda_desk.py",
+    "$K12Drive\Laporan Sekretaris\MERLINDA_DESK\09_SYSTEM_INTEGRATIONS\sync_active_to_merlinda_desk.py"
+)
+foreach ($candidate in $DeskSyncCandidates) {
+    if (Test-Path $candidate) {
+        python $candidate
+        break
+    }
+}
 
 # 1. Salin modul AKTIF harian dari K12 Drive
 $ActiveCopies = @(
@@ -38,19 +48,21 @@ if ($IncludeStatic) {
     }
 }
 
-# 3. Jalankan generator konteks Markdown (.md) + pembaruan daily-feed.json
+# 3. Jalankan generator konteks Markdown (.md) + pembaruan daily-feed.json dari MERLINDA_DESK
 if (Test-Path ".\scripts\generate_merlinda_md_contexts.py") {
     python .\scripts\generate_merlinda_md_contexts.py
 }
 
-# 4. Stage dan push perubahan ke GitHub Pages
-git add index.html data/daily-feed.json context/ modules/ scripts/
+# 4. Tarik perubahan remote terlebih dahulu agar tidak konflik, lalu push ke GitHub Pages
+git add index.html data/daily-feed.json context/ modules/ scripts/ DEPLOY_MERLINDA_PORTAL.ps1 README.md
 $status = git status --porcelain
 if ($status) {
     $ts = Get-Date -Format "yyyy-MM-dd HH:mm"
-    git commit -m "Sync portal & konteks .md Merlinda ($ts WIB)"
+    git commit -m "Sync MERLINDA_DESK & portal Merlinda ($ts WIB)"
+    git pull --rebase origin main
     git push origin main
-    Write-Host "[OK] Sinkronisasi portal & konteks .md berhasil dipush ke GitHub Pages."
+    Write-Host "[OK] Sinkronisasi MERLINDA_DESK & portal berhasil dipush ke GitHub Pages."
 } else {
     Write-Host "[INFO] Tidak ada perubahan baru untuk dipush."
 }
+

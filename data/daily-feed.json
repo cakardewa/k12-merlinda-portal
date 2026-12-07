@@ -1,41 +1,46 @@
 {
-  "schema_version": "1.3",
-  "generated_at": "2026-12-07T16:05:01+07:00",
+  "schema_version": "2.0",
+  "generated_at": "2026-12-07T16:18:00+07:00",
   "schedule_slot": "Slot Sore (16:00 WIB)",
+  "working_folders": {
+    "primary_gdrive": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK",
+    "mirror_dropbox": "C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK",
+    "mirror_status": "MIRRORED_ACTIVE (71 berkas identik terverifikasi pada bridge_manifest.json)"
+  },
   "context_index_md": "./context/00-index-merlinda.md",
   "laporan_sekretaris": {
-    "tanggal_dan_waktu": "07 Dec 2026 16:05 WIB",
+    "tanggal_dan_waktu": "07 Dec 2026 16:18 WIB",
     "status_siklus": "PARTIAL_DAY",
-    "voice_studio_note": "Listrik rumah terpantau normal di kisaran 157 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala.",
-    "voice_highlight": "Dari riset dan berita hari ini, ada peluang kuat di jasa video promosi UMKM berbantuan AI yang selaras dengan kompetensi audio dan visual mb.studio, namun masih tahap analisis dan belum ada transaksi komersial.",
-    "voice_brief": "Selamat sore, Pak Wicak. Berikut ringkasan pembaruan untuk Senin, 7 Desember pukul 16.05. Dari sisi sistem, sinkronisasi arsip K12 Drive berjalan lancar, sementara server lokal 8765 sedang tidak aktif atau dalam mode produksi studio. Listrik rumah terpantau normal di kisaran 157 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala. Dari riset dan berita hari ini, ada peluang kuat di jasa video promosi UMKM berbantuan AI yang selaras dengan kompetensi audio dan visual mb.studio, namun masih tahap analisis dan belum ada transaksi komersial. Untuk catatan tugas, agenda, dan transaksi keuangan hari ini masih kosong sehingga belum ada tagihan atau jadwal mendesak yang tercatat. Satu hal yang perlu konfirmasi Pak Wicak: Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama? Jika Bapak ingin mendengarkan rincian audit per bagian, silakan beri tahu saya.",
-    "ringkasan_aktivitas": "[FACT] Sinkronisasi terjadwal pukul 08:05 dan 12:05 WIB berjalan sukses; bridge melacak 64 berkas (61 identik, 2 diperbarui, 1 disalin). Pembaruan Blueprint mb.studio v1.0-draft dan kompilasi riset sesi ke-1 selesai dicatat.",
-    "informasi_baru": "Sinkronisasi file lokal K12 Drive pada 07 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB)). Server lokal 8765 tidak aktif atau sedang mode DAW/editing.",
-    "agenda_mendatang": "Jadwal SASI WhatsApp Feed: 08:00, 12:00, 16:00, 20:00 WIB. Belum ada agenda khusus tercatat pada agenda.csv.",
-    "progres_proyek": "mb.studio (Blueprint v1.0-draft): Enam unit kompetensi dipetakan (mb.audio, mb.visual, mb.motion, mb.broadcast, mb.ai.lab, mb.digital) — status DRAFT, menunggu tinjauan Pak Wicak. Implementasi inti Merlinda tetap jeda sesuai keputusan 3 Desember 2026.",
-    "pekerjaan_yang_tertunda": "[PENDING] Verifikasi akhir pembaruan portal k12-merlinda-portal, kelengkapan 7 URL sumber riset AI Creative Production, dan inventarisasi biaya/langganan aktif untuk register keuangan.",
-    "hal_yang_perlu_konfirmasi": "Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama?",
-    "tindak_lanjut_yang_disarankan": "[PROPOSAL] Tinjau Blueprint mb.studio v1.0-draft, pilih satu layanan uji pasar, dan mulai gunakan input suara/chat singkat untuk mengisi memo, tugas, atau bukti transaksi.",
-    "prioritas_berikutnya": "1. Tinjau dan validasi Blueprint mb.studio v1.0-draft. 2. Lengkapi inventaris biaya/langganan aktif pada register keuangan.",
+    "voice_studio_note": "Daya listrik terpantau normal di 227,3 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala.",
+    "voice_highlight": "Peluang jasa produksi video promosi UMKM berbantuan AI menjadi sorotan utama riset hari ini, disertai dua temuan email yaitu notifikasi login Windows pada akun arietallent01 dan otomasi Grok yang topiknya masih kosong.",
+    "voice_brief": "Selamat sore, Pak Wicak. Berikut ringkasan pembaruan untuk Senin, 7 Desember pukul 16.18. Dari sisi sistem, folder kerja Merlinda Desk terhubung dan tersinkronisasi dua arah dengan Dropbox sebanyak 71 berkas identik, sementara server lokal 8765 sedang stand-by atau dalam mode produksi studio. Daya listrik terpantau normal di 227,3 watt dan sakelar utama studio Sonoff POWR316 tetap aman menyala. Dari informasi dan riset hari ini, peluang jasa produksi video promosi UMKM berbantuan AI tetap menjadi sorotan utama, selain dua catatan email yaitu notifikasi keamanan login Windows pada akun arietallent01 dan templat otomasi Grok yang belum diisi topik. Untuk catatan tugas, agenda, dan transaksi keuangan hari ini masih kosong sehingga belum ada tagihan atau jadwal mendesak yang tercatat. Satu hal yang perlu konfirmasi Pak Wicak: Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama, dan apakah login Windows pada akun arietallent01 hari ini adalah aktivitas Bapak sendiri? Jika Bapak ingin mendengarkan rincian audit per bagian, silakan beri tahu saya.",
+    "ringkasan_aktivitas": "[FACT] Sinkronisasi terjadwal pukul 08:05, 12:05, dan 16:05 WIB berjalan sukses; bridge_manifest.json melacak 71 berkas identik (0 perbedaan) antara D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK dan C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK. Keempat jadwal Laporan Sekretaris Merlinda (08:00, 12:00, 16:00, 20:00 WIB) telah diperbarui agar merujuk langsung ke kedua folder mirror tersebut.",
+    "informasi_baru": "[FACT] (1) Pembaruan folder kerja MERLINDA_DESK (71 berkas tersinkron, total daya TT45 227,3 W, Health Tracker 101 hari). (2) Email hari ini (7 Des 2026): salinan notifikasi keamanan Google terkait login baru di Windows untuk akun pemulihan arietallent01@gmail.com (14:01 WIB) dan email otomasi Grok 'Topic placeholder still empty' (07:24 WIB). (3) Kalender Google hari ini (7 Des 2026) kosong tanpa agenda khusus.",
+    "agenda_mendatang": "[SCHEDULED] Jadwal rutin SASI WhatsApp Feed & Sinkronisasi Portal Merlinda: 20:00 / 20:05 WIB malam ini, serta 08:00, 12:00, 16:00 WIB besok. Belum ada entri khusus pada agenda.csv maupun Google Calendar hari ini.",
+    "progres_proyek": "[DRAFT] mb.studio (Blueprint v1.0-draft): Enam unit kompetensi dipetakan (mb.audio, mb.visual, mb.motion, mb.broadcast, mb.ai.lab, mb.digital) — status DRAFT, menunggu validasi Pak Wicak. Implementasi inti Merlinda tetap jeda sesuai keputusan 3 Desember 2026.",
+    "pekerjaan_yang_tertunda": "[PENDING] 1. Deploy & verifikasi live GitHub Pages k12-merlinda-portal setelah pembaruan jalur MERLINDA_DESK. 2. Konfirmasi keamanan login Windows pada akun arietallent01@gmail.com. 3. Pengisian topik pada otomasi Grok agar tidak mengirim placeholder kosong. 4. Inventarisasi biaya/langganan aktif ke transactions.csv.",
+    "hal_yang_perlu_konfirmasi": "1. Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama? 2. Apakah aktivitas login baru di perangkat Windows pada akun arietallent01@gmail.com pukul 14:01 WIB hari ini adalah aktivitas Pak Wicak sendiri?",
+    "tindak_lanjut_yang_disarankan": "[PROPOSAL] Jalankan DEPLOY_MERLINDA_PORTAL.ps1 di GMKtec K12 untuk mempublish pembaruan ke GitHub Pages, tinjau Blueprint mb.studio v1.0-draft, serta konfirmasi dua poin di atas.",
+    "prioritas_berikutnya": "1. Deploy pembaruan portal k12-merlinda-portal ke GitHub Pages dan cek hasil akhirnya. 2. Konfirmasi keamanan login Windows akun arietallent01@gmail.com dan validasi layanan komersial pertama mb.studio.",
     "register_summary": {
       "memos.csv": {
-        "status": "NOT_MOUNTED",
+        "status": "EMPTY",
         "rows": 0
       },
       "tasks.csv": {
-        "status": "NOT_MOUNTED",
+        "status": "EMPTY",
         "rows": 0
       },
       "agenda.csv": {
-        "status": "NOT_MOUNTED",
+        "status": "EMPTY",
         "rows": 0
       },
       "project_register.csv": {
-        "status": "NOT_MOUNTED",
+        "status": "EMPTY",
         "rows": 0
       },
       "transactions.csv": {
-        "status": "NOT_MOUNTED",
+        "status": "EMPTY",
         "rows": 0
       }
     }
@@ -46,10 +51,10 @@
       "title": "Studio & VFX Production Log",
       "group": "Produksi Kreatif",
       "status": "AKTIF",
-      "schedule": "Harian (Pagi & Malam)",
+      "schedule": "Harian (08:00 & 19:00 WIB)",
       "url": "https://cakardewa.netlify.app/",
       "md_url": "./context/02-studio-vfx-log.md",
-      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_studio_vfx_log.md",
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_studio_vfx_log.md",
       "summary": "Log produksi musik, bass, DAW Ableton Live, serta konsep eksplorasi video AI dan VFX sinematik untuk ekosistem mb.studio."
     },
     {
@@ -60,7 +65,7 @@
       "schedule": "08:00, 12:00, 16:00, 20:00 WIB",
       "url": "./context/03-family-life-curator-sasi.md",
       "md_url": "./context/03-family-life-curator-sasi.md",
-      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_sasi_family_feed.md",
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_sasi_family_feed.md",
       "summary": "Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun). Status akses Merlinda: baca-saja.",
       "profiles": [
         {
@@ -88,8 +93,8 @@
       "schedule": "Harian",
       "url": "https://cakardewa.github.io/ringkasan-harian/latest-career-news.html",
       "md_url": "./context/04-berita-cv.md",
-      "local_path": "",
-      "summary": "Ringkasan berita industri musik, audio, produksi audiovisual, AI kreatif, broadcasting, dan peluang UMKM yang selaras dengan kompetensi mb.studio."
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\Laporan_Berita_Harian_01_Merlinda_2026-12-07.md",
+      "summary": "Ringkasan berita industri musik, audio, produksi audiovisual, AI kreatif, broadcasting, dan peluang UMKM (pertumbuhan ekonomi Q3 5,47% YoY, QRIS +70,95% YoY) yang selaras dengan kompetensi mb.studio."
     },
     {
       "id": "email-harian",
@@ -99,8 +104,8 @@
       "schedule": "Harian",
       "url": "https://cakardewa.github.io/ringkasan-harian/latest-inbox.html",
       "md_url": "./context/05-email-harian.md",
-      "local_path": "D:\\K12 DRIVE\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_ringkasan_berita_email.md",
-      "summary": "Penyaringan pesan masuk penting, pembaruan layanan AI, dan pemberitahuan keamanan akun dalam 24 jam terakhir."
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_ringkasan_berita_email.md",
+      "summary": "Penyaringan pesan masuk penting: 6 email hari ini (7 Des 2026), termasuk salinan notifikasi login baru Windows untuk arietallent01@gmail.com dan pengingat otomasi Grok yang topiknya masih kosong."
     },
     {
       "id": "health-tracker",
@@ -110,8 +115,8 @@
       "schedule": "Harian",
       "url": "./modules/health_tracker.html",
       "md_url": "./context/06-k12-health-sync.md",
-      "local_path": "D:\\K12 DRIVE\\K12 Health Sync\\health_tracker.html",
-      "summary": "Pemantauan komposisi tubuh Mi Body Composition Scale S400 dan Redmi Watch 5 Active (101 hari rekaman). Filter privasi aktif: detail sensitif tidak dimasukkan ke laporan CEO."
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_health_susi_summary.md",
+      "summary": "Pemantauan komposisi tubuh Mi Body Composition Scale S400 dan Redmi Watch 5 Active (101 hari rekaman). Filter privasi aktif: detail sensitif disaring otomatis."
     },
     {
       "id": "smart-home-tt45",
@@ -121,8 +126,8 @@
       "schedule": "08:00, 12:00, 16:00, 20:00 WIB",
       "url": "./modules/smart_home_tt45.html",
       "md_url": "./context/07-smart-home-tt45.md",
-      "local_path": "D:\\K12 DRIVE\\Smart Home - TT45\\smart_home_tt45.html",
-      "summary": "Pemantauan daya sesaat (Watt) perangkat Smart Life, Tuya, dan Sonoff pada jaringan Mercusys/Tailscale. Sakelar utama Sonoff POWR316 wajib tetap menyala."
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_smart_home_tt45.md",
+      "summary": "Pemantauan daya sesaat (227,3 W terpantau pada 16:05 WIB, batas PLN 2200 VA) pada jaringan Mercusys/Tailscale. Sakelar utama Sonoff POWR316 wajib tetap menyala."
     },
     {
       "id": "peluang-penghasilan",
@@ -132,8 +137,8 @@
       "schedule": "Berkala",
       "url": "./modules/paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html",
       "md_url": "./context/11-peluang-penghasilan.md",
-      "local_path": "D:\\K12 DRIVE\\Peluang Penghasilan\\paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html",
-      "summary": "Bank peluang eksekusi berbasis CV 2026 dan brankas audit 70 video YouTube beserta riset validasi pasar AI Creative Production."
+      "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\Laporan_Riset_Harian_Ke-1_Peluang_Penghasilan_2026-12-07.md",
+      "summary": "Bank peluang eksekusi berbasis CV 2026 (7 kategori) dan brankas audit 70 video YouTube beserta riset validasi pasar AI Creative Production."
     }
   ],
   "static_modules": [

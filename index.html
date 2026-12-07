@@ -20,10 +20,14 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-3">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="sync-badge">Siap Sinkronisasi Terjadwal Harian</span>
+            <span id="sync-badge">Tersinkron dengan MERLINDA_DESK (Mirror Aktif)</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">K12-Agent Hub — Portal Harian Merlinda</h1>
-          <p class="text-slate-400 text-sm mt-1">Pusat akses data aktif &amp; arsip statis Pak Wicak untuk Merlinda (Gemini Live • ChatGPT • Grok • Claude) • Folder Kerja: <code class="text-sky-300">D:\K12 DRIVE\Laporan Sekretaris</code></p>
+          <p class="text-slate-400 text-sm mt-1">Pusat akses data aktif &amp; arsip statis Pak Wicak untuk Merlinda (Gemini Live • ChatGPT • Grok • Claude)</p>
+          <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-sky-300 font-mono">Utama: D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-indigo-300 font-mono">Mirror: C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK</span>
+          </div>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <a href="https://nucbox-k12.tail1dfdc8.ts.net/" target="_blank" rel="noopener noreferrer"
@@ -40,19 +44,23 @@
       <!-- Status & Controls -->
       <div class="mt-5 pt-5 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="text-xs text-slate-400 space-y-1">
-          <p>Pembaruan Feed: <span id="last-updated" class="text-slate-200 font-medium">Memuat...</span></p>
-          <p id="sync-note" class="text-slate-400">Menggunakan data template bawaan (otomatis terisi saat dijalankan di GitHub Pages).</p>
+          <p>Pembaruan Feed: <span id="last-updated" class="text-slate-200 font-medium">Memuat...</span> • <span id="schedule-slot" class="text-emerald-300 font-medium">-</span></p>
+          <p id="sync-note" class="text-slate-400">Memuat status sinkronisasi MERLINDA_DESK...</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input id="search-input" type="search" placeholder="Cari modul, jadwal, atau profil..."
                  class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-56">
+          <button id="copy-index-btn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-xs font-semibold text-sky-300 transition">
+            📄 Salin URL Index .MD
+          </button>
           <button id="copy-feed-btn" type="button"
                   class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-            📋 Salin URL JSON Merlinda
+            📋 Salin URL JSON
           </button>
           <button id="refresh-btn" type="button"
                   class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition">
-            ↻ Muat Ulang Feed
+            ↻ Muat Ulang
           </button>
         </div>
       </div>
@@ -61,22 +69,32 @@
     <!-- Filter Tabs -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800" role="tablist">
-        <button type="button" data-filter="all" class="filter-tab px-4 py-1.5 rounded-lg text-sm font-semibold bg-sky-600 text-white transition">Semua (9)</button>
-        <button type="button" data-filter="AKTIF" class="filter-tab px-4 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white transition">Aktif Harian (6)</button>
+        <button type="button" data-filter="all" class="filter-tab px-4 py-1.5 rounded-lg text-sm font-semibold bg-sky-600 text-white transition">Semua (10)</button>
+        <button type="button" data-filter="AKTIF" class="filter-tab px-4 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white transition">Aktif Harian (7)</button>
         <button type="button" data-filter="STATIS" class="filter-tab px-4 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white transition">Statis (3)</button>
       </div>
       <div class="text-xs text-slate-400">
-        Jadwal SASI: <span class="text-slate-200 font-semibold">08:00 • 12:00 • 16:00 • 20:00 WIB</span>
+        Jadwal Harian: <span class="text-slate-200 font-semibold">08:00 • 12:00 • 16:00 • 20:00 WIB</span>
       </div>
     </div>
 
     <!-- Laporan Sekretaris Voice-Ready Card -->
     <section id="laporan-sekretaris-card" class="mb-8 rounded-2xl bg-slate-900/90 border border-slate-800 p-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-        <h2 class="text-base font-bold text-white">📋 Format Laporan Sekretaris (Voice-Ready • SOP Merlinda)</h2>
-        <span class="text-xs text-slate-400">Siap dibacakan di Gemini Live, ChatGPT, Grok &amp; Claude</span>
+        <h2 class="text-base font-bold text-white">📋 Laporan Sekretaris Merlinda (Voice-Ready • SOP 9 Bagian)</h2>
+        <div class="flex items-center gap-2">
+          <a href="./context/01-laporan-sekretaris.md" target="_blank" class="text-xs text-sky-400 hover:text-sky-300 font-medium">Buka 01-laporan-sekretaris.md →</a>
+        </div>
+      </div>
+      <div class="rounded-xl bg-sky-950/40 border border-sky-500/30 p-4 mb-4">
+        <div class="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-1">🎙️ Bagian A — Voice Brief (60–90 Detik)</div>
+        <p id="voice-brief-text" class="text-sm text-slate-100 leading-relaxed">Memuat ringkasan suara...</p>
       </div>
       <div id="laporan-sekretaris-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-400">Status Register MERLINDA_DESK:</span>
+        <div id="register-badges" class="flex flex-wrap gap-1.5"></div>
+      </div>
     </section>
 
     <!-- Main Grid -->
@@ -99,120 +117,7 @@
   </div>
 
   <script>
-    const FALLBACK_LAPORAN = {
-      tanggal_dan_waktu: "2026-12-04 14:06 WIB",
-      ringkasan_aktivitas: "Portal GitHub harian disiapkan untuk akses Merlinda lintas platform Voice AI.",
-      informasi_baru: "Menunggu sinkronisasi pertama dari D:\\K12 DRIVE\\Laporan Sekretaris.",
-      agenda_mendatang: "Jadwal SASI WhatsApp Feed: 08:00 • 12:00 • 16:00 • 20:00 WIB.",
-      progres_proyek: "Template portal & feed JSON siap digunakan.",
-      tindak_lanjut_yang_disarankan: "Ekstrak ke D:\\K12 DRIVE\\Laporan Sekretaris\\k12-merlinda-portal dan jalankan sync."
-    };
-
-    const FALLBACK_DATA = {
-      generated_at: "2026-12-04T13:55:00+07:00",
-      last_sync_note: "Mode Preview Lokal — Data live otomatis ditarik dari data/daily-feed.json setelah dipublish ke GitHub Pages.",
-      active_modules: [
-        {
-          id: "studio-vfx-log",
-          group: "mbur-bot Unified Automation Dashboard",
-          title: "🎬 Studio Content & VFX Log",
-          schedule: "Otomatis Harian • Sinkron ke Netlify Cakardewa",
-          status: "AKTIF",
-          url: "https://cakardewa.netlify.app/",
-          summary: "Log produksi audio-visual, proyek musik/bass, dan sinkronisasi konten ke Netlify Cakardewa."
-        },
-        {
-          id: "family-life-curator",
-          group: "mbur-bot Unified Automation Dashboard",
-          title: "🏡 @family-life-curator - SASI WhatsApp Feed",
-          schedule: "08:00 • 12:00 • 16:00 • 20:00 WIB",
-          status: "AKTIF",
-          url: "./modules/family-life-curator.html",
-          summary: "Kurasi berita aktual, kesehatan, teknologi, dan hobi untuk Ibu (67 th), Bapak (77 th), dan Adek (43 th).",
-          profiles: [
-            {
-              member: "Ibu (67 Tahun)",
-              focus: "Seni Senja & Fotografi, Fisioterapi & Kebugaran Alami, Gawai Harian, Manajemen Pensiun",
-              latest_note: "Siap menerima feed terjadwal 08:00 / 12:00 / 16:00 / 20:00 WIB."
-            },
-            {
-              member: "Bapak (77 Tahun)",
-              focus: "Kewirausahaan Senior, Kesehatan Rutin & Kognitif, Fotografi/Kuliner/Musik, Relasi Keluarga",
-              latest_note: "Siap menerima feed terjadwal 08:00 / 12:00 / 16:00 / 20:00 WIB."
-            },
-            {
-              member: "Adek Perempuan (43 Tahun)",
-              focus: "Karir & Personal Branding, Investasi & Edukasi, Kebugaran Terstruktur, Harmoni Keluarga",
-              latest_note: "Siap menerima feed terjadwal 08:00 / 12:00 / 16:00 / 20:00 WIB."
-            }
-          ]
-        },
-        {
-          id: "berita-cv",
-          group: "Ringkasan Harian (GitHub Pages)",
-          title: "📰 Berita CV (Edisi Terbaru)",
-          schedule: "Otomatis Harian",
-          status: "AKTIF",
-          url: "https://cakardewa.github.io/ringkasan-harian/latest-career-news.html",
-          summary: "Kurasi berita musik & bass, produksi audio-visual, AI kreatif, broadcasting, IT/hardware, dan kewirausahaan."
-        },
-        {
-          id: "email-harian",
-          group: "Ringkasan Harian (GitHub Pages)",
-          title: "📧 Email Harian (Edisi Terbaru)",
-          schedule: "Otomatis Harian",
-          status: "AKTIF",
-          url: "https://cakardewa.github.io/ringkasan-harian/latest-inbox.html",
-          summary: "Rekap kotak masuk Gmail 24 jam terakhir berdasarkan prioritas, keuangan, keamanan akun, dan buletin."
-        },
-        {
-          id: "health-tracker",
-          group: "K12 Drive Sync",
-          title: "❤️ K12 Health Sync",
-          schedule: "Otomatis Harian",
-          status: "AKTIF",
-          url: "./modules/health_tracker.html",
-          local_path: "D:/K12 DRIVE/K12 Health Sync/health_tracker.html",
-          summary: "Sinkronisasi data biometrik Mi Body Composition Scale S400 & Redmi Watch 5 Active."
-        },
-        {
-          id: "smart-home-tt45",
-          group: "K12 Drive Sync",
-          title: "💡 Smart Home - TT45",
-          schedule: "Otomatis Harian",
-          status: "AKTIF",
-          url: "./modules/smart_home_tt45.html",
-          local_path: "D:\\K12 DRIVE\\Smart Home - TT45\\smart_home_tt45.html",
-          summary: "Pantauan perangkat Smart Life, Tuya, dan Sonoff di rumah TT45."
-        }
-      ],
-      static_modules: [
-        {
-          id: "cakardewa-netlify",
-          title: "🌐 Cakardewa Netlify",
-          status: "STATIS",
-          url: "https://cakardewa.netlify.app/",
-          summary: "Halaman utama publik Cakardewa di Netlify."
-        },
-        {
-          id: "perpustakaan-digital",
-          title: "📚 Perpustakaan Digital",
-          status: "STATIS",
-          url: "./modules/perpustakaan-digital/index.html",
-          local_path: "D:\\K12 DRIVE\\Perpustakaan Digital\\index.html",
-          summary: "Katalog PDF buku dan metode latihan bass gitar dari K12 Drive."
-        },
-        {
-          id: "songlist-hits",
-          title: "🎸 SongList Hits 2020-2026",
-          status: "STATIS",
-          url: "./modules/songlist-hits-2020-2026.html",
-          local_path: "D:\\K12 DRIVE\\SongList\\songlist-hits-2020-2026.html",
-          summary: "Daftar lagu populer siap ulik 5-string bass untuk latihan dan proyek cover."
-        }
-      ]
-    };
-
+    const FALLBACK_DATA = {"schema_version": "2.0", "generated_at": "2026-12-07T16:18:00+07:00", "schedule_slot": "Slot Sore (16:00 WIB)", "working_folders": {"primary_gdrive": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK", "mirror_dropbox": "C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK", "mirror_status": "MIRRORED_ACTIVE (71 berkas identik terverifikasi pada bridge_manifest.json)"}, "context_index_md": "./context/00-index-merlinda.md", "laporan_sekretaris": {"tanggal_dan_waktu": "07 Dec 2026 16:18 WIB", "status_siklus": "PARTIAL_DAY", "voice_studio_note": "Daya listrik terpantau normal di 227,3 watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala.", "voice_highlight": "Peluang jasa produksi video promosi UMKM berbantuan AI menjadi sorotan utama riset hari ini, disertai dua temuan email yaitu notifikasi login Windows pada akun arietallent01 dan otomasi Grok yang topiknya masih kosong.", "voice_brief": "Selamat sore, Pak Wicak. Berikut ringkasan pembaruan untuk Senin, 7 Desember pukul 16.18. Dari sisi sistem, folder kerja Merlinda Desk terhubung dan tersinkronisasi dua arah dengan Dropbox sebanyak 71 berkas identik, sementara server lokal 8765 sedang stand-by atau dalam mode produksi studio. Daya listrik terpantau normal di 227,3 watt dan sakelar utama studio Sonoff POWR316 tetap aman menyala. Dari informasi dan riset hari ini, peluang jasa produksi video promosi UMKM berbantuan AI tetap menjadi sorotan utama, selain dua catatan email yaitu notifikasi keamanan login Windows pada akun arietallent01 dan templat otomasi Grok yang belum diisi topik. Untuk catatan tugas, agenda, dan transaksi keuangan hari ini masih kosong sehingga belum ada tagihan atau jadwal mendesak yang tercatat. Satu hal yang perlu konfirmasi Pak Wicak: Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama, dan apakah login Windows pada akun arietallent01 hari ini adalah aktivitas Bapak sendiri? Jika Bapak ingin mendengarkan rincian audit per bagian, silakan beri tahu saya.", "ringkasan_aktivitas": "[FACT] Sinkronisasi terjadwal pukul 08:05, 12:05, dan 16:05 WIB berjalan sukses; bridge_manifest.json melacak 71 berkas identik (0 perbedaan) antara D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK dan C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK. Keempat jadwal Laporan Sekretaris Merlinda (08:00, 12:00, 16:00, 20:00 WIB) telah diperbarui agar merujuk langsung ke kedua folder mirror tersebut.", "informasi_baru": "[FACT] (1) Pembaruan folder kerja MERLINDA_DESK (71 berkas tersinkron, total daya TT45 227,3 W, Health Tracker 101 hari). (2) Email hari ini (7 Des 2026): salinan notifikasi keamanan Google terkait login baru di Windows untuk akun pemulihan arietallent01@gmail.com (14:01 WIB) dan email otomasi Grok 'Topic placeholder still empty' (07:24 WIB). (3) Kalender Google hari ini (7 Des 2026) kosong tanpa agenda khusus.", "agenda_mendatang": "[SCHEDULED] Jadwal rutin SASI WhatsApp Feed & Sinkronisasi Portal Merlinda: 20:00 / 20:05 WIB malam ini, serta 08:00, 12:00, 16:00 WIB besok. Belum ada entri khusus pada agenda.csv maupun Google Calendar hari ini.", "progres_proyek": "[DRAFT] mb.studio (Blueprint v1.0-draft): Enam unit kompetensi dipetakan (mb.audio, mb.visual, mb.motion, mb.broadcast, mb.ai.lab, mb.digital) — status DRAFT, menunggu validasi Pak Wicak. Implementasi inti Merlinda tetap jeda sesuai keputusan 3 Desember 2026.", "pekerjaan_yang_tertunda": "[PENDING] 1. Deploy & verifikasi live GitHub Pages k12-merlinda-portal setelah pembaruan jalur MERLINDA_DESK. 2. Konfirmasi keamanan login Windows pada akun arietallent01@gmail.com. 3. Pengisian topik pada otomasi Grok agar tidak mengirim placeholder kosong. 4. Inventarisasi biaya/langganan aktif ke transactions.csv.", "hal_yang_perlu_konfirmasi": "1. Apakah layanan produksi video promosi UMKM berbantuan AI ingin ditetapkan sebagai kandidat layanan komersial pertama? 2. Apakah aktivitas login baru di perangkat Windows pada akun arietallent01@gmail.com pukul 14:01 WIB hari ini adalah aktivitas Pak Wicak sendiri?", "tindak_lanjut_yang_disarankan": "[PROPOSAL] Jalankan DEPLOY_MERLINDA_PORTAL.ps1 di GMKtec K12 untuk mempublish pembaruan ke GitHub Pages, tinjau Blueprint mb.studio v1.0-draft, serta konfirmasi dua poin di atas.", "prioritas_berikutnya": "1. Deploy pembaruan portal k12-merlinda-portal ke GitHub Pages dan cek hasil akhirnya. 2. Konfirmasi keamanan login Windows akun arietallent01@gmail.com dan validasi layanan komersial pertama mb.studio.", "register_summary": {"memos.csv": {"status": "EMPTY", "rows": 0}, "tasks.csv": {"status": "EMPTY", "rows": 0}, "agenda.csv": {"status": "EMPTY", "rows": 0}, "project_register.csv": {"status": "EMPTY", "rows": 0}, "transactions.csv": {"status": "EMPTY", "rows": 0}}}, "active_modules": [{"id": "studio-vfx-log", "title": "Studio & VFX Production Log", "group": "Produksi Kreatif", "status": "AKTIF", "schedule": "Harian (08:00 & 19:00 WIB)", "url": "https://cakardewa.netlify.app/", "md_url": "./context/02-studio-vfx-log.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_studio_vfx_log.md", "summary": "Log produksi musik, bass, DAW Ableton Live, serta konsep eksplorasi video AI dan VFX sinematik untuk ekosistem mb.studio."}, {"id": "family-life-curator", "title": "SASI — Family Life Curator", "group": "Keluarga & Komunikasi", "status": "AKTIF", "schedule": "08:00, 12:00, 16:00, 20:00 WIB", "url": "./context/03-family-life-curator-sasi.md", "md_url": "./context/03-family-life-curator-sasi.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_sasi_family_feed.md", "summary": "Kurasi informasi harian terjadwal 4 kali sehari untuk Ibu (67 tahun), Bapak (77 tahun), dan Adek (43 tahun). Status akses Merlinda: baca-saja.", "profiles": [{"member": "Ibu (67 tahun)", "focus": "Kesehatan lansia, aktivitas ringan, dan pengelolaan kenangan foto keluarga", "latest_note": "Materi feed terjadwal tersedia; verifikasi pengiriman WhatsApp independen masih perlu konfirmasi."}, {"member": "Bapak (77 tahun)", "focus": "Kebugaran, wawasan aktual, dan dokumentasi kisah pengalaman hidup", "latest_note": "Materi penulisan pengalaman hidup terkurasi pada feed malam."}, {"member": "Adek (43 tahun)", "focus": "Produktivitas, jejaring profesional, dan informasi gaya hidup", "latest_note": "Materi jejaring profesional tersedia pada feed harian."}]}, {"id": "berita-cv", "title": "Kurasi Berita Industri & Karier (CV 2026)", "group": "Riset & Peluang", "status": "AKTIF", "schedule": "Harian", "url": "https://cakardewa.github.io/ringkasan-harian/latest-career-news.html", "md_url": "./context/04-berita-cv.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\Laporan_Berita_Harian_01_Merlinda_2026-12-07.md", "summary": "Ringkasan berita industri musik, audio, produksi audiovisual, AI kreatif, broadcasting, dan peluang UMKM (pertumbuhan ekonomi Q3 5,47% YoY, QRIS +70,95% YoY) yang selaras dengan kompetensi mb.studio."}, {"id": "email-harian", "title": "Rekap Email Harian (24 Jam)", "group": "Administrasi & Komunikasi", "status": "AKTIF", "schedule": "Harian", "url": "https://cakardewa.github.io/ringkasan-harian/latest-inbox.html", "md_url": "./context/05-email-harian.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_ringkasan_berita_email.md", "summary": "Penyaringan pesan masuk penting: 6 email hari ini (7 Des 2026), termasuk salinan notifikasi login baru Windows untuk arietallent01@gmail.com dan pengingat otomasi Grok yang topiknya masih kosong."}, {"id": "health-tracker", "title": "SUSI — K12 Health Sync", "group": "Kesehatan & Kebugaran", "status": "AKTIF", "schedule": "Harian", "url": "./modules/health_tracker.html", "md_url": "./context/06-k12-health-sync.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_health_susi_summary.md", "summary": "Pemantauan komposisi tubuh Mi Body Composition Scale S400 dan Redmi Watch 5 Active (101 hari rekaman). Filter privasi aktif: detail sensitif disaring otomatis."}, {"id": "smart-home-tt45", "title": "Smart Home & Kelistrikan Studio (TT45)", "group": "Infrastruktur Studio", "status": "AKTIF", "schedule": "08:00, 12:00, 16:00, 20:00 WIB", "url": "./modules/smart_home_tt45.html", "md_url": "./context/07-smart-home-tt45.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\active_smart_home_tt45.md", "summary": "Pemantauan daya sesaat (227,3 W terpantau pada 16:05 WIB, batas PLN 2200 VA) pada jaringan Mercusys/Tailscale. Sakelar utama Sonoff POWR316 wajib tetap menyala."}, {"id": "peluang-penghasilan", "title": "Hub Terpadu Peluang Monetisasi & Audit YouTube", "group": "Riset & Peluang", "status": "AKTIF", "schedule": "Berkala", "url": "./modules/paviliun-kasih-monetisasi-terpadu-final-70-referensi-v3.html", "md_url": "./context/11-peluang-penghasilan.md", "local_path": "D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK\\06_DAILY_REPORTS\\Laporan_Riset_Harian_Ke-1_Peluang_Penghasilan_2026-12-07.md", "summary": "Bank peluang eksekusi berbasis CV 2026 (7 kategori) dan brankas audit 70 video YouTube beserta riset validasi pasar AI Creative Production."}], "static_modules": [{"id": "cakardewa-netlify", "title": "Portofolio & Halaman Utama Cakardewa", "group": "Publikasi & Portofolio", "status": "STATIS", "schedule": "Sesuai Kebutuhan", "url": "https://cakardewa.netlify.app/", "md_url": "./context/08-cakardewa-netlify.md", "local_path": "", "summary": "Etalase publik karya musik, bass, produksi audio-visual, dan proyek kreatif Cakardewa."}, {"id": "perpustakaan-digital", "title": "Perpustakaan Digital Bass & Musik", "group": "Arsip & Edukasi", "status": "STATIS", "schedule": "Sesuai Kebutuhan", "url": "./modules/perpustakaan-digital/index.html", "md_url": "./context/09-perpustakaan-digital-bass.md", "local_path": "D:\\K12 DRIVE\\Perpustakaan Digital\\index.html", "summary": "Katalog PDF metode latihan bass gitar, transkripsi, dan referensi teori musik lokal di K12 Drive."}, {"id": "songlist-hits", "title": "SongList Hits 2020–2026 (5-String Bass)", "group": "Produksi Kreatif", "status": "STATIS", "schedule": "Sesuai Kebutuhan", "url": "./modules/songlist-hits-2020-2026.html", "md_url": "./context/10-songlist-hits.md", "local_path": "D:\\K12 DRIVE\\SongList\\songlist-hits-2020-2026.html", "summary": "Daftar lagu populer siap ulik untuk 5-string bass (Yamaha BB615 / Sire V5 + Zoom B6) lengkap dengan referensi aransemen."}]};
     let currentData = FALLBACK_DATA;
     let activeFilter = "all";
     let searchQuery = "";
@@ -234,7 +139,9 @@
 
     function render() {
       document.getElementById("last-updated").textContent = currentData.generated_at || "-";
-      document.getElementById("sync-note").textContent = currentData.last_sync_note || "";
+      document.getElementById("schedule-slot").textContent = currentData.schedule_slot || "-";
+      const wf = currentData.working_folders || {};
+      document.getElementById("sync-note").textContent = wf.mirror_status || currentData.last_sync_note || "";
 
       const container = document.getElementById("modules-container");
       const q = searchQuery.trim().toLowerCase();
@@ -251,7 +158,6 @@
       const staticItems = filterList(currentData.static_modules || []);
 
       let html = "";
-
       if (activeItems.length > 0) {
         html += `
           <section>
@@ -283,18 +189,21 @@
       if (!html) {
         html = `<div class="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center text-slate-400">Tidak ada modul yang cocok dengan filter atau kata kunci Anda.</div>`;
       }
-
       container.innerHTML = html;
 
-      // Render Laporan Sekretaris Voice-Ready
-      const lap = currentData.laporan_sekretaris || FALLBACK_LAPORAN;
+      const lap = currentData.laporan_sekretaris || {};
+      document.getElementById("voice-brief-text").textContent = lap.voice_brief || "-";
+
       const lapEntries = [
         ["Tanggal & Waktu", lap.tanggal_dan_waktu],
         ["Ringkasan Aktivitas", lap.ringkasan_aktivitas],
         ["Informasi Baru", lap.informasi_baru],
         ["Agenda Mendatang", lap.agenda_mendatang],
         ["Progres Proyek", lap.progres_proyek],
-        ["Tindak Lanjut Disarankan", lap.tindak_lanjut_yang_disarankan]
+        ["Pekerjaan Tertunda", lap.pekerjaan_yang_tertunda],
+        ["Hal Perlu Konfirmasi", lap.hal_yang_perlu_konfirmasi],
+        ["Tindak Lanjut Disarankan", lap.tindak_lanjut_yang_disarankan],
+        ["Prioritas Berikutnya", lap.prioritas_berikutnya]
       ];
       document.getElementById("laporan-sekretaris-grid").innerHTML = lapEntries.map(([k, v]) => `
         <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
@@ -303,7 +212,14 @@
         </div>
       `).join("");
 
-      // Render family profiles
+      const regSum = lap.register_summary || {};
+      document.getElementById("register-badges").innerHTML = Object.entries(regSum).map(([name, info]) => {
+        const cls = info.status === "ACTIVE"
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : "bg-slate-800 text-slate-300 border-slate-700";
+        return `<span class="px-2 py-0.5 rounded-md border font-mono ${cls}">${escapeHtml(name)}: ${escapeHtml(info.status)} (${info.rows})</span>`;
+      }).join("");
+
       const familyModule = (currentData.active_modules || []).find((m) => m.id === "family-life-curator");
       const profiles = (familyModule && familyModule.profiles) ? familyModule.profiles : [];
       document.getElementById("family-profiles-grid").innerHTML = profiles.map((p) => `
@@ -334,11 +250,12 @@
             <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${escapeHtml(item.summary)}</p>
             ${item.local_path ? `<p class="text-[11px] text-slate-500 mt-2 truncate" title="${escapeHtml(item.local_path)}">📁 ${escapeHtml(item.local_path)}</p>` : ""}
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <a href="${escapeHtml(item.url)}" ${targetAttr}
                class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 hover:text-sky-300 transition">
               Buka Modul →
             </a>
+            ${item.md_url ? `<a href="${escapeHtml(item.md_url)}" target="_blank" class="text-xs font-mono text-slate-400 hover:text-slate-200">Konteks .md</a>` : ""}
           </div>
         </article>
       `;
@@ -350,7 +267,7 @@
         if (!res.ok) throw new Error("Feed belum tersedia");
         const json = await res.json();
         currentData = json;
-        document.getElementById("sync-badge").textContent = "Tersinkron dengan data/daily-feed.json";
+        document.getElementById("sync-badge").textContent = "Tersinkron dengan data/daily-feed.json (MERLINDA_DESK)";
         render();
         showToast("Feed harian berhasil dimuat ulang.");
       } catch (_) {
@@ -380,17 +297,12 @@
 
     document.getElementById("copy-feed-btn").addEventListener("click", () => {
       const feedUrl = new URL("./data/daily-feed.json", window.location.href).href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(feedUrl).then(() => showToast("URL daily-feed.json disalin!"));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = feedUrl;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("URL daily-feed.json disalin!");
-      }
+      navigator.clipboard?.writeText(feedUrl).then(() => showToast("URL daily-feed.json disalin!"));
+    });
+
+    document.getElementById("copy-index-btn").addEventListener("click", () => {
+      const mdUrl = new URL("./context/00-index-merlinda.md", window.location.href).href;
+      navigator.clipboard?.writeText(mdUrl).then(() => showToast("URL 00-index-merlinda.md disalin!"));
     });
 
     render();

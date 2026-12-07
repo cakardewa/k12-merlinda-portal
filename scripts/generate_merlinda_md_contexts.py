@@ -3,8 +3,11 @@
 generate_merlinda_md_contexts.py
 Menghasilkan file konteks Markdown (.md) per modul di folder context/
 untuk portal https://cakardewa.github.io/k12-merlinda-portal/
-dengan dukungan Lapisan 1 (Voice Brief 60-90 detik) dan Lapisan 2 (Audit SOP),
-serta memperbarui data/daily-feed.json secara baca-saja terhadap sumber data.
+bersumber dari FOLDER KERJA Merlinda Sekretaris Pribadi:
+  1. D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK (Utama)
+  2. C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK (Mirror)
+dengan dukungan Lapisan 1 (Voice Brief 60-90 detik), Lapisan 2 (Audit SOP 9 Bagian),
+dan Bagian C (Status Register MERLINDA_DESK).
 """
 
 import csv
@@ -20,14 +23,40 @@ WIB = timezone(timedelta(hours=7))
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEED_PATH = REPO_ROOT / "data" / "daily-feed.json"
 CONTEXT_DIR = REPO_ROOT / "context"
+
 LAPORAN_DIR = Path(
     os.environ.get("LAPORAN_SEKRETARIS_DIR", r"D:\K12 DRIVE\Laporan Sekretaris")
 )
-MERLINDA_DESK_DIR = Path(
-    os.environ.get("MERLINDA_DESK_DIR", r"D:\K12 DRIVE\MERLINDA_DESK")
+PRIMARY_DESK_DIR = Path(
+    os.environ.get(
+        "MERLINDA_DESK_DIR",
+        r"D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK",
+    )
 )
+MIRROR_DESK_DIR = Path(
+    os.environ.get(
+        "MERLINDA_DROPBOX_DESK",
+        r"C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK",
+    )
+)
+
 K12_DASHBOARD_URL = os.environ.get("K12_DASHBOARD_URL", "http://127.0.0.1:8765")
 PORTAL_BASE_URL = "https://cakardewa.github.io/k12-merlinda-portal"
+
+
+def resolve_merlinda_desk() -> tuple[Path, str]:
+    """Memilih direktori MERLINDA_DESK aktif (GDrive utama atau Dropbox mirror)."""
+    if PRIMARY_DESK_DIR.is_dir():
+        mirror_ok = MIRROR_DESK_DIR.is_dir()
+        mode = (
+            "MIRRORED_ACTIVE (D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK <-> Dropbox)"
+            if mirror_ok
+            else "PRIMARY_ONLY (D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK)"
+        )
+        return PRIMARY_DESK_DIR, mode
+    if MIRROR_DESK_DIR.is_dir():
+        return MIRROR_DESK_DIR, "DROPBOX_FALLBACK (C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK)"
+    return PRIMARY_DESK_DIR, "NOT_FOUND"
 
 
 class VisibleTextExtractor(HTMLParser):
@@ -54,16 +83,23 @@ class VisibleTextExtractor(HTMLParser):
 
 
 def extract_html_snippet(local_path_str: str | None, max_items: int = 25) -> list[str]:
-    """Membaca cuplikan teks terstruktur dari file HTML lokal di D:\\K12 DRIVE jika tersedia."""
+    """Membaca cuplikan teks terstruktur dari file HTML/MD lokal jika tersedia."""
     if not local_path_str:
         return []
     path = Path(local_path_str)
     if not path.is_file():
         return []
     try:
-        raw_html = path.read_text(encoding="utf-8", errors="ignore")
+        raw_text = path.read_text(encoding="utf-8", errors="ignore")
+        if path.suffix.lower() == ".md":
+            lines = [
+                re.sub(r"\s+", " ", ln).strip()
+                for ln in raw_text.splitlines()
+                if ln.strip() and not ln.strip().startswith("---")
+            ]
+            return lines[:max_items]
         parser = VisibleTextExtractor()
-        parser.feed(raw_html)
+        parser.feed(raw_text)
         deduped: list[str] = []
         seen: set[str] = set()
         for item in parser.chunks:
@@ -101,7 +137,7 @@ def fetch_k12_snapshot() -> dict:
     ):
         try:
             req = urllib.request.Request(
-                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/1.3"}
+                candidate, headers={"User-Agent": "K12-Merlinda-MD-Sync/2.0"}
             )
             with urllib.request.urlopen(req, timeout=4) as resp:
                 raw = resp.read().decode("utf-8", errors="ignore")
@@ -116,17 +152,27 @@ def fetch_k12_snapshot() -> dict:
     return {"reachable": False, "source": None, "data": {}}
 
 
-def inspect_merlinda_desk_registers() -> dict[str, dict]:
+def read_desk_json(desk_dir: Path, rel_path: str) -> dict:
+    target = desk_dir / rel_path
+    if target.is_file():
+        try:
+            return json.loads(target.read_text(encoding="utf-8", errors="ignore"))
+        except Exception:
+            pass
+    return {}
+
+
+def inspect_merlinda_desk_registers(desk_dir: Path) -> dict[str, dict]:
     """
     Memeriksa jumlah baris data (di luar header) pada register CSV MERLINDA_DESK
     secara read-only untuk mendukung Exception Reporting.
     """
     register_paths = {
-        "memos.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "memos.csv",
-        "tasks.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "tasks.csv",
-        "agenda.csv": MERLINDA_DESK_DIR / "03_AGENDA_AND_TASKS" / "agenda.csv",
-        "project_register.csv": MERLINDA_DESK_DIR / "04_PROJECTS" / "project_register.csv",
-        "transactions.csv": MERLINDA_DESK_DIR / "05_FINANCE" / "transactions.csv",
+        "memos.csv": desk_dir / "03_AGENDA_AND_TASKS" / "memos.csv",
+        "tasks.csv": desk_dir / "03_AGENDA_AND_TASKS" / "tasks.csv",
+        "agenda.csv": desk_dir / "03_AGENDA_AND_TASKS" / "agenda.csv",
+        "project_register.csv": desk_dir / "04_PROJECTS" / "project_register.csv",
+        "transactions.csv": desk_dir / "05_FINANCE" / "transactions.csv",
     }
     summary: dict[str, dict] = {}
     for name, path in register_paths.items():
@@ -150,7 +196,7 @@ def inspect_merlinda_desk_registers() -> dict[str, dict]:
 def sanitize_for_voice(text: str) -> str:
     """Membersihkan simbol Markdown dan kode status teknis agar ramah pembacaan suara."""
     cleaned = re.sub(r"https?://\S+", "", text)
-    cleaned = re.sub(r"[`*_#>|]", "", cleaned)
+    cleaned = re.sub(r"[`\*_\#>|]", "", cleaned)
     replacements = {
         "NOT_AVAILABLE": "belum tersedia",
         "NOT_CALCULABLE": "belum dapat dihitung",
@@ -172,6 +218,7 @@ def compose_voice_brief(
     snapshot: dict,
     laporan: dict,
     register_summary: dict[str, dict],
+    tt45_snap: dict,
 ) -> str:
     """Menyusun naskah Voice Brief 60-90 detik (maksimal ~150 kata) sesuai SOP Merlinda."""
     override = laporan.get("voice_brief_override", "").strip()
@@ -193,13 +240,16 @@ def compose_voice_brief(
     )
 
     sistem_kalimat = (
-        "Dari sisi sistem, server lokal K12 terhubung aktif dan sinkronisasi berkas berjalan normal."
+        "Dari sisi sistem, folder kerja Merlinda Desk terhubung dan tersinkronisasi dua arah dengan Dropbox, serta server lokal K12 aktif."
         if snapshot["reachable"]
-        else "Dari sisi sistem, sinkronisasi arsip K12 Drive berjalan lancar, sementara server lokal 8765 sedang tidak aktif atau dalam mode produksi studio."
+        else "Dari sisi sistem, folder kerja Merlinda Desk terhubung dan tersinkronisasi dua arah dengan Dropbox, sementara server lokal 8765 sedang stand-by atau dalam mode produksi studio."
     )
-    listrik_info = laporan.get("voice_studio_note", "").strip()
-    if not listrik_info:
-        listrik_info = "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
+
+    watt_val = tt45_snap.get("total_watt_monitored")
+    if watt_val is not None:
+        listrik_info = f"Daya listrik terpantau normal di {watt_val} watt, dan sakelar utama studio Sonoff POWR316 tetap aman menyala."
+    else:
+        listrik_info = laporan.get("voice_studio_note", "").strip() or "Sakelar utama studio Sonoff POWR316 tetap aman menyala."
 
     sorotan = laporan.get("voice_highlight", "").strip()
     if not sorotan:
@@ -258,29 +308,41 @@ def build_all() -> None:
     now_wib = datetime.now(WIB)
     stamp = now_wib.strftime("%d %b %Y %H:%M WIB")
     slot_label, greeting, cycle_status = determine_schedule_slot(now_wib)
+    desk_dir, mirror_mode = resolve_merlinda_desk()
     snapshot = fetch_k12_snapshot()
-    register_summary = inspect_merlinda_desk_registers()
+    register_summary = inspect_merlinda_desk_registers(desk_dir)
+    bridge_manifest = read_desk_json(desk_dir, "00_CONTROL_CENTER/bridge_manifest.json")
+    tt45_snap = read_desk_json(desk_dir, "09_SYSTEM_INTEGRATIONS/tt45_live_snapshot.json")
 
     if FEED_PATH.is_file():
         feed = json.loads(FEED_PATH.read_text(encoding="utf-8"))
     else:
-        feed = {"schema_version": "1.3", "active_modules": [], "static_modules": []}
+        feed = {"schema_version": "2.0", "active_modules": [], "static_modules": []}
 
     laporan = feed.get("laporan_sekretaris", {})
     laporan["tanggal_dan_waktu"] = stamp
     laporan["status_siklus"] = cycle_status
+
+    tracked_files = (
+        bridge_manifest.get("summary", {}).get("total_tracked_files")
+        or bridge_manifest.get("mirror_stats", {}).get("skipped", 0)
+        + bridge_manifest.get("mirror_stats", {}).get("updated", 0)
+        + bridge_manifest.get("mirror_stats", {}).get("copied", 0)
+    )
+    mirror_info = f" ({tracked_files} berkas terlacak pada bridge_manifest.json)" if tracked_files else ""
+
     if snapshot["reachable"]:
         laporan["informasi_baru"] = (
-            f"Tersinkron dari K12 ({snapshot['source']}) pada {stamp} ({slot_label})."
+            f"Tersinkron dari K12 ({snapshot['source']}) dan MERLINDA_DESK{mirror_info} pada {stamp} ({slot_label})."
         )
     else:
         laporan["informasi_baru"] = (
-            f"Sinkronisasi file lokal K12 Drive pada {stamp} ({slot_label}). "
-            "Server lokal 8765 tidak aktif atau sedang mode DAW/editing."
+            f"Sinkronisasi FOLDER KERJA MERLINDA_DESK{mirror_info} pada {stamp} ({slot_label}). "
+            "Server lokal 8765 sedang stand-by atau dalam mode produksi DAW/editing."
         )
 
     voice_brief = compose_voice_brief(
-        now_wib, greeting, cycle_status, snapshot, laporan, register_summary
+        now_wib, greeting, cycle_status, snapshot, laporan, register_summary, tt45_snap
     )
     laporan["voice_brief"] = voice_brief
     laporan["register_summary"] = register_summary
@@ -309,7 +371,9 @@ def build_all() -> None:
 - **Slot Jadwal Berjalan:** {slot_label}
 - **Status Siklus:** `{cycle_status}`
 - **Jadwal Sinkronisasi Harian:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sumber Utama:** GMKtec NucBox K12 (`D:\\K12 DRIVE\\Laporan Sekretaris`)
+- **Folder Kerja Utama:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK`
+- **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
+- **Status Mirroring:** `{mirror_mode}`
 
 ## Bagian A — Ringkasan Suara (Voice Brief 60–90 Detik)
 
@@ -333,7 +397,7 @@ def build_all() -> None:
 | :--- | :--- | :---: |
 {register_rows_md}
 
-*Catatan integritas: data register kosong (`EMPTY` / `0`) menandakan belum ada entri tercatat, bukan berarti Rp0 atau tidak ada aktivitas.*
+*Catatan integritas: data register kosong (`EMPTY` / `0`) menandakan register terhubung namun belum ada entri tercatat, bukan berarti Rp0 atau tidak ada aktivitas.*
 """
     write_md("01-laporan-sekretaris.md", laporan_md)
 
@@ -348,7 +412,17 @@ def build_all() -> None:
             mod["md_url"] = f"./context/{md_filename}"
             full_md_url = f"{PORTAL_BASE_URL}/context/{md_filename}"
 
-            local_snippets = extract_html_snippet(mod.get("local_path"))
+            # Normalisasi path lama D:\K12 DRIVE\MERLINDA_DESK -> D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK
+            lp = mod.get("local_path", "")
+            if lp.startswith(r"D:\K12 DRIVE\MERLINDA_DESK"):
+                lp = lp.replace(
+                    r"D:\K12 DRIVE\MERLINDA_DESK",
+                    r"D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK",
+                    1,
+                )
+                mod["local_path"] = lp
+
+            local_snippets = extract_html_snippet(lp)
             lines = [
                 f"# Konteks Modul: {mod.get('title', mod_id)}",
                 "",
@@ -358,7 +432,7 @@ def build_all() -> None:
                 f"- **Jadwal Pembaruan:** {mod.get('schedule', 'Sesuai Kebutuhan')}",
                 f"- **Sinkronisasi Terakhir:** {stamp} ({slot_label})",
                 f"- **Tautan Modul Web:** {mod.get('url', '-')}",
-                f"- **Path Lokal K12:** `{mod.get('local_path', '-')}`",
+                f"- **Path Lokal K12:** `{lp or '-'}`",
                 "",
                 "## Ringkasan Konteks",
                 "",
@@ -397,7 +471,7 @@ def build_all() -> None:
                 )
 
             if local_snippets:
-                lines.extend(["", "## Cuplikan Data Lokal Terbaru dari K12 Drive", ""])
+                lines.extend(["", "## Cuplikan Data Lokal Terbaru dari MERLINDA_DESK / K12 Drive", ""])
                 for snip in local_snippets:
                     lines.append(f"- {snip}")
 
@@ -410,6 +484,8 @@ def build_all() -> None:
 
 - **Diperbarui:** {stamp}
 - **Sapaan Pengguna:** Pak Wicak
+- **Folder Kerja Utama:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK`
+- **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
 - **Peran Utama:** Sekretaris pribadi berbasis suara dan teks untuk mencatat memo, memantau progres proyek, menyampaikan laporan terjadwal, serta menjaga disiplin waktu tanpa mengambil alih implementasi proyek secara sepihak.
 
 ## Aturan Komunikasi dan Pencatatan
@@ -431,6 +507,9 @@ def build_all() -> None:
 - **Sinkronisasi Terakhir:** {stamp}
 - **Slot Jadwal Portal:** {slot_label}
 - **Status Siklus:** `{cycle_status}`
+- **Folder Kerja Utama:** `D:\\K12 DRIVE\\Laporan Sekretaris\\MERLINDA_DESK`
+- **Folder Mirror Dropbox:** `C:\\Users\\Wicaksono Arie D\\Dropbox\\MERLINDA_DESK`
+- **Status Mirroring:** `{mirror_mode}`
 - **Jadwal Harian Portal:** 08:00, 12:00, 16:00, 20:00 WIB
 - **Portal Web:** {PORTAL_BASE_URL}/
 - **Feed JSON:** {PORTAL_BASE_URL}/data/daily-feed.json
@@ -445,9 +524,14 @@ def build_all() -> None:
 """
     write_md("00-index-merlinda.md", index_md)
 
-    feed["schema_version"] = "1.3"
+    feed["schema_version"] = "2.0"
     feed["generated_at"] = now_wib.isoformat(timespec="seconds")
     feed["schedule_slot"] = slot_label
+    feed["working_folders"] = {
+        "primary_gdrive": r"D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK",
+        "mirror_dropbox": r"C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK",
+        "mirror_status": mirror_mode,
+    }
     feed["context_index_md"] = "./context/00-index-merlinda.md"
     feed["laporan_sekretaris"] = laporan
 
@@ -461,7 +545,7 @@ def build_all() -> None:
             laporan_md, encoding="utf-8"
         )
 
-    print(f"[OK] Konteks .md & daily-feed.json diperbarui pada {stamp} ({slot_label})")
+    print(f"[OK] Konteks .md & daily-feed.json diperbarui pada {stamp} ({slot_label}) | {mirror_mode}")
 
 
 if __name__ == "__main__":

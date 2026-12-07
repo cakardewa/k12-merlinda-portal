@@ -4,9 +4,9 @@
 - **Kategori:** Keluarga & Komunikasi
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sinkronisasi Terakhir:** 07 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 07 Dec 2026 16:18 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./context/03-family-life-curator-sasi.md
-- **Path Lokal K12:** `D:\K12 DRIVE\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
+- **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\active_sasi_family_feed.md`
 
 ## Ringkasan Konteks
 
