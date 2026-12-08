@@ -4,7 +4,7 @@
 - **Kategori:** Riset & Peluang
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** Harian
-- **Sinkronisasi Terakhir:** 08 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- **Sinkronisasi Terakhir:** 08 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.github.io/ringkasan-harian/latest-career-news.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\Laporan_Berita_Harian_01_Merlinda_2026-12-07.md`
 
