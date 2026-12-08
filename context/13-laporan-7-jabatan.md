@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 08 Dec 2026 02:30 WIB (Pra-Sesi Pagi (Menjelang Slot 08:00 WIB))
+- **Sinkronisasi Terakhir:** 08 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
