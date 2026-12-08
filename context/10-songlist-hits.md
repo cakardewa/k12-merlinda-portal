@@ -4,7 +4,7 @@
 - **Kategori:** Produksi Kreatif
 - **Status:** STATIS
 - **Jadwal Pembaruan:** Sesuai Kebutuhan
-- **Sinkronisasi Terakhir:** 08 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 08 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
 - **Tautan Modul Web:** ./modules/songlist-hits-2020-2026.html
 - **Path Lokal K12:** `D:\K12 DRIVE\SongList\songlist-hits-2020-2026.html`
 
