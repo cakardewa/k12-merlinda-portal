@@ -4,7 +4,7 @@
 - **Kategori:** Infrastruktur Studio
 - **Status:** AKTIF
 - **Jadwal Pembaruan:** 08:00, 12:00, 16:00, 20:00 WIB
-- **Sinkronisasi Terakhir:** 09 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 09 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
 - **Tautan Modul Web:** ./modules/smart_home_tt45.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS\active_smart_home_tt45.md`
 
@@ -20,10 +20,10 @@ Pemantauan daya sesaat (227,3 W terpantau pada 16:05 WIB, batas PLN 2200 VA) pad
 ## Cuplikan Data Lokal Terbaru dari MERLINDA_DESK / K12 Drive
 
 - # Ringkasan Data Smart Home TT45 & Kelistrikan Studio
-- - **Sinkronisasi Terakhir:** 09 Dec 2026 12:05 WIB
+- - **Sinkronisasi Terakhir:** 09 Dec 2026 19:05 WIB
 - - **Status TT45 Bridge:** TERHUBUNG LIVE (http://192.168.0.113:8090/api/status)
 - - **Batas Daya PLN Rumah:** 2200 VA
-- - **Total Daya Terpantau:** 235.1 W (Studio POWR316: 0.0 W)
+- - **Total Daya Terpantau:** 213.9 W (Studio POWR316: 0.0 W)
 - ## Aturan Mutlak Keselamatan Studio
 - - **Sonoff POWR316 (Mbur - Studio)** adalah sumber listrik pusat studio dan GMKtec K12. **DILARANG mematikan atau menyarankan pemadaman sakelar ini.**
 - - Infrastruktur jaringan menggunakan **Mercusys + Tailscale** (tanpa perangkat TP-Link).
