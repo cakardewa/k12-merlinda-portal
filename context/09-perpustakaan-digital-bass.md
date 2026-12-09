@@ -4,7 +4,7 @@
 - **Kategori:** Arsip & Edukasi
 - **Status:** STATIS
 - **Jadwal Pembaruan:** Sesuai Kebutuhan
-- **Sinkronisasi Terakhir:** 09 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- **Sinkronisasi Terakhir:** 09 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 - **Tautan Modul Web:** ./modules/perpustakaan-digital/index.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Perpustakaan Digital\index.html`
 
