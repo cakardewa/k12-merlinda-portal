@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 10 Dec 2026 19:47 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 10 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -13,7 +13,7 @@
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-1_2026-12-08.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
 | 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-10_Final_1710.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-10.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
-| 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-09_FINAL.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
+| 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-10.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-09.json` | `07_JADWAL_CEO_2030_WIB.md` |
 
 ## 1. Divisi / Jabatan: Berita (07:45, 15:00, 19:00 WIB)
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 10 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- - **Sinkronisasi Terakhir:** 10 Dec 2026 19:47 WIB (Slot Sore (16:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -63,11 +63,11 @@
 
 ## 6. Divisi / Jabatan: Keuangan (19:30 WIB (Mingguan: Minggu 18:30))
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Keuangan_Harian_2026-12-09_FINAL.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Keuangan_Harian_2026-12-10.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/06_JADWAL_KEUANGAN_1930_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Selamat malam, Pak Wicak. Audit hari ini menunjukkan register transaksi masih hanya berisi header, sehingga posisi kas belum dapat dihitung dan bukan berarti nol. Tidak ada transaksi baru yang dapat diklasifikasikan sebagai aktual atau menunggu bukti. Proposal layanan video modular masih menunggu validasi pasar dan persetujuan, jadi belum menjadi belanja maupun pemasukan. Invoice internet Indosat HiFi 75 Mbps, AI dan software, serta pulsa atau SIM belum ditemukan; tanggal jatuh tempo terdekat belum dapat dipastikan. Snapshot TT45 pukul 20.05 mencatat daya total 75,6 watt. POWR316 terbaca nol watt dan perangkat offline pada snapshot, sehingga perlu verifikasi lokal tanpa menyentuh sakelar utama. Tidak ada pembayaran atau pembelian yang dilakukan.
+> Selamat malam, Pak Wicak. Register transaksi masih hanya berisi header, jadi posisi kas belum dapat dihitung dan bukan berarti nol. Tidak ada transaksi baru yang bisa diklasifikasikan sebagai aktual atau menunggu bukti. Ringkasan email tersinkron pukul 19.05, tetapi isi rekap sekretaris terakhir diperbarui pukul 16.05 dan belum memuat invoice atau jatuh tempo yang dapat diverifikasi. Pencarian Dropbox untuk Indosat HiFi, langganan AI/software, dan pulsa atau SIM juga belum menemukan bukti tagihan. TT45 pada snapshot 19.05 menunjukkan daya sesaat 156,8 watt. Telemetri POWR316 masih nol watt dan offline, sehingga status fisik sakelar tidak dapat dipastikan dari jarak jauh. Sakelar utama wajib tetap menyala normal. Proposal video UMKM masih tahap validasi, bukan belanja atau pendapatan. Tidak ada pembayaran atau pembelian yang dilakukan.
 
 ## 7. Divisi / Jabatan: CEO (20:30 WIB (Mingguan: Minggu 19:30))
 
