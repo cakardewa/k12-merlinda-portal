@@ -4,7 +4,7 @@
 - **Kategori:** Publikasi & Portofolio
 - **Status:** STATIS
 - **Jadwal Pembaruan:** Sesuai Kebutuhan
-- **Sinkronisasi Terakhir:** 10 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- **Sinkronisasi Terakhir:** 11 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 - **Tautan Modul Web:** https://cakardewa.netlify.app/
 - **Path Lokal K12:** `-`
 
