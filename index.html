@@ -129,6 +129,24 @@
       setTimeout(() => el.classList.add("opacity-0"), 2400);
     }
 
+    function cleanDisplayText(rawStr) {
+      if (!rawStr) return "";
+      let text = String(rawStr)
+        // Hapus blok YAML frontmatter standar (--- ... ---)
+        .replace(/^\s*---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/g, "")
+        // Hapus sisa metadata teknis yang menyatu di awal paragraf sebelum sapaan Pak Wicak
+        .replace(/^(?:---\s*)?(?:jabatan|persona|sesi|tanggal|waktu_wib|target_estafet|status_laporan|status_eksekusi|kode_tugas|mode|status_kelayakan|timezone|zona_waktu|waktu_pemeriksaan_aktual_wib|waktu_pemeriksaan|status_kas|status_ai_lokal_k12|jumlah_keputusan_pending|jumlah_berita|status_ketepatan)\s*:.*?(?=(?:Pagi|Selamat\s+(?:pagi|siang|sore|malam)|Halo),?\s*Pak\s*Wicak)/is, "")
+        // Hapus tanda pemisah sisa di awal kalimat
+        .replace(/^[\s—–-]+/, "")
+        // Hapus simbol Markdown bold/italic/code
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/\*(.*?)\*/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+      return text;
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -149,7 +167,7 @@
       const filterList = (list) => list.filter((item) => {
         if (activeFilter !== "all" && item.status !== activeFilter) return false;
         if (!q) return true;
-        return [item.title, item.group, item.summary, item.schedule, item.local_path]
+        return [item.title, item.group, cleanDisplayText(item.summary), item.schedule, item.local_path]
           .filter(Boolean)
           .some((v) => v.toLowerCase().includes(q));
       });
@@ -192,18 +210,18 @@
       container.innerHTML = html;
 
       const lap = currentData.laporan_sekretaris || {};
-      document.getElementById("voice-brief-text").textContent = lap.voice_brief || "-";
+      document.getElementById("voice-brief-text").textContent = cleanDisplayText(lap.voice_brief) || "-";
 
       const lapEntries = [
         ["Tanggal & Waktu", lap.tanggal_dan_waktu],
-        ["Ringkasan Aktivitas", lap.ringkasan_aktivitas],
-        ["Informasi Baru", lap.informasi_baru],
-        ["Agenda Mendatang", lap.agenda_mendatang],
-        ["Progres Proyek", lap.progres_proyek],
-        ["Pekerjaan Tertunda", lap.pekerjaan_yang_tertunda],
-        ["Hal Perlu Konfirmasi", lap.hal_yang_perlu_konfirmasi],
-        ["Tindak Lanjut Disarankan", lap.tindak_lanjut_yang_disarankan],
-        ["Prioritas Berikutnya", lap.prioritas_berikutnya]
+        ["Ringkasan Aktivitas", cleanDisplayText(lap.ringkasan_aktivitas)],
+        ["Informasi Baru", cleanDisplayText(lap.informasi_baru)],
+        ["Agenda Mendatang", cleanDisplayText(lap.agenda_mendatang)],
+        ["Progres Proyek", cleanDisplayText(lap.progres_proyek)],
+        ["Pekerjaan Tertunda", cleanDisplayText(lap.pekerjaan_yang_tertunda)],
+        ["Hal Perlu Konfirmasi", cleanDisplayText(lap.hal_yang_perlu_konfirmasi)],
+        ["Tindak Lanjut Disarankan", cleanDisplayText(lap.tindak_lanjut_yang_disarankan)],
+        ["Prioritas Berikutnya", cleanDisplayText(lap.prioritas_berikutnya)]
       ];
       document.getElementById("laporan-sekretaris-grid").innerHTML = lapEntries.map(([k, v]) => `
         <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
@@ -226,7 +244,7 @@
         <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
           <h3 class="font-semibold text-white text-sm">${escapeHtml(p.member)}</h3>
           <p class="text-xs text-sky-300 mt-1">${escapeHtml(p.focus)}</p>
-          <p class="text-xs text-slate-400 mt-2.5 pt-2.5 border-t border-slate-800/80">${escapeHtml(p.latest_note)}</p>
+          <p class="text-xs text-slate-400 mt-2.5 pt-2.5 border-t border-slate-800/80">${escapeHtml(cleanDisplayText(p.latest_note))}</p>
         </div>
       `).join("");
     }
@@ -247,7 +265,7 @@
             </div>
             <h3 class="text-base font-bold text-white leading-snug">${escapeHtml(item.title)}</h3>
             ${item.schedule ? `<p class="text-xs text-sky-300 mt-1 font-medium">⏱ ${escapeHtml(item.schedule)}</p>` : ""}
-            <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${escapeHtml(item.summary)}</p>
+            <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${escapeHtml(cleanDisplayText(item.summary))}</p>
             ${item.local_path ? `<p class="text-[11px] text-slate-500 mt-2 truncate" title="${escapeHtml(item.local_path)}">📁 ${escapeHtml(item.local_path)}</p>` : ""}
           </div>
           <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
