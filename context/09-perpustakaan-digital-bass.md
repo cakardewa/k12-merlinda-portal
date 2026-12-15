@@ -4,7 +4,7 @@
 - **Kategori:** Arsip & Edukasi
 - **Status:** STATIS
 - **Jadwal Pembaruan:** Sesuai Kebutuhan
-- **Sinkronisasi Terakhir:** 14 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- **Sinkronisasi Terakhir:** 15 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 - **Tautan Modul Web:** ./modules/perpustakaan-digital/index.html
 - **Path Lokal K12:** `D:\K12 DRIVE\Perpustakaan Digital\index.html`
 
@@ -14,28 +14,28 @@ Katalog PDF metode latihan bass gitar, transkripsi, dan referensi teori musik lo
 
 ## Cuplikan Data Lokal Terbaru dari MERLINDA_DESK / K12 Drive
 
-- Perpustakaan & Katalog Musik Digital — Bass Gitar Studio
-- MBUR STUDIO ARCHIVE & DIGITAL STORE
+- Perpustakaan Digital Bass & Katalog Musik — MBUR Studio
+- MBUR STUDIO · PERPUSTAKAAN DIGITAL BASS
 - BASS
 - LIBRARY
-- & MUSIC CATALOG
-- Ruang Baca Studio
-- Etalase Toko Digital
-- Kode Akses Member
-- Filter Akses
-- Semua Item
-- Sampel Gratis
-- MODE STUDIO LOKAL · DARK EDITION
-- Arsip Buku Bass, Harmoni & Modul Latihan Studio
-- Kombinasi etalase katalog musik digital dan ruang baca bertema gelap agar nyaman membedah notasi, tangga nada, serta aransemen 4-string & 5-string bass tanpa silau. Sumber
-- BassBooks
-- tetap terlindungi (Read-Only).
+- & MEMBER PORTAL
+- Panduan Pakai
+- Pilihan
+- Akses Umum (Terbatas) • Masuk Member
+- Filter Tingkat Akses
+- Semua (459)
+- Gratis Umum
+- 🔒 STATUS: PENGUNJUNG UMUM (AKSES TERBATAS)
+- Katalog & Perpustakaan Digital Bass Gitar
+- Pengunjung
+- Umum
+- dapat mencari seluruh 459 katalog, membaca sinopsis materi, dan mengunduh gratis rak
+- MUSIC PAPER & Sampel Dasar
+- . Aktivasi
+- Akses Member
+- membuka seluruh 459 PDF teori, harmoni, slap, walking bass, dan transkripsi secara penuh.
+- 🔑 Aktivasi / Daftar Member Full Akses
+- Lihat Koleksi Gratis Umum
+- Cara Penggunaan & Transaksi
 - Total Koleksi
 - Sub-Kategori
-- Akses Gratis
-- Urutkan: Pilar Kategori
-- Judul: A → Z
-- Judul: Z → A
-- Halaman Terbanyak
-- Etalase Grid
-- Daftar Katalog
