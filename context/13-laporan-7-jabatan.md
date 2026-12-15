@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 15 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
+- **Sinkronisasi Terakhir:** 15 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -12,7 +12,7 @@
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
 | 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-15.md` | `04_JADWAL_RISET_1100_WIB.md` |
-| 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-14.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
+| 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-15.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-14.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-14.json` | `07_JADWAL_CEO_2030_WIB.md` |
 
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 15 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- - **Sinkronisasi Terakhir:** 15 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -55,11 +55,11 @@
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Pengembangan_Harian_2026-12-14.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Pengembangan_Harian_2026-12-15.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/05_JADWAL_PENGEMBANGAN_1700_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Selamat sore, Pak Wicak. Keputusan pengembangan hari ini tetap konservatif. Riset 14 Desember berstatus tahan dan tidak memuat temuan yang lolos tag kelayakan untuk dikemas menjadi layanan. Peluang konten F&B Bandung menjelang Ramadan masih sebatas hipotesis; data perilaku konsumen bukan bukti bahwa UMKM bersedia membeli jasa produksi. Produksi juga belum menyerahkan aset dengan status siap portofolio. Tracking bass yang dilaporkan selesai pada 12 Desember belum memiliki raw take dan project yang teridentifikasi, sementara kandidat visual masih draft. Untuk sistem, saya mengusulkan satu perbaikan ringan: checklist verifikasi aset dan QC berbasis file CSV yang dibaca portal secara read-only. Tidak ada instalasi, pengujian berat, atau perubahan daya. K12 tetap SAFE_HOLD karena telemetri terbaru tidak tersedia, dan Sonoff POWR316 tidak disentuh. Semua usulan menunggu validasi dan persetujuan CEO.
+> Selamat sore, Pak Wicak. Sesi hari ini dibatasi oleh ketersediaan sumber. Empat laporan operasional wajib untuk tanggal 15 Desember dan produksi sesi kedua tanggal 14 Desember tidak ditemukan pada lokasi yang diperiksa. Dokumen instruksi jabatan dan Bank Referensi Monetisasi juga belum berhasil ditemukan. Karena itu, saya tidak mengasumsikan adanya temuan riset yang layak dikemas, karya yang siap dipublikasikan, ataupun validasi pasar baru. Keputusan komersial hari ini adalah menahan paket dan harga. Untuk portofolio, tidak ada kandidat yang bisa dinyatakan lolos tanpa bukti master, QC, provenance, hak, izin, dan disclosure. Satu usulan ringan adalah memperjelas daftar bukti aset dan status QC secara read-only, tetapi pelaksanaannya menunggu pemeriksaan struktur portal dan persetujuan. K12 berada pada SAFE_HOLD karena kondisi aktual tidak diketahui. Sonoff POWR316 tidak disentuh.
 
 ## 6. Divisi / Jabatan: Keuangan (19:30 WIB (Mingguan: Minggu 18:30))
 
