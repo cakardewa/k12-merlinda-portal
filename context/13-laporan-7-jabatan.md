@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 15 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
+- **Sinkronisasi Terakhir:** 15 Dec 2026 16:05 WIB (Slot Sore (16:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -11,7 +11,7 @@
 | 1 | **Berita** | 07:45, 15:00, 19:00 WIB | `AVAILABLE` | `Laporan_Berita_Harian_Ke-3_2026-12-08_1600.md` | `01_JADWAL_BERITA_3X_HARIAN.md` |
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
-| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-14.md` | `04_JADWAL_RISET_1100_WIB.md` |
+| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-15.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-14.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-14.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-14.json` | `07_JADWAL_CEO_2030_WIB.md` |
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 15 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
+- - **Sinkronisasi Terakhir:** 15 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -47,11 +47,11 @@
 
 ## 4. Divisi / Jabatan: Riset (11:00 WIB)
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-14.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-15.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/04_JADWAL_RISET_1100_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Pagi, Pak Wicak. Eskalasi utama hari ini adalah menguji kebutuhan produksi foto dan video pendek untuk UMKM F&B Bandung menjelang Ramadan 2027. Riset GrabAds dan NielsenIQ memberi konteks bahwa niat belanja konsumen meningkat, tetapi pilihan makanan dan merek mudah berubah; itu belum membuktikan UMKM akan membeli jasa konten. Penelusuran direktori juga menemukan beberapa penyedia foto produk dan video lokal, sehingga persaingan perlu diperiksa lewat portofolio dan penawaran yang benar-benar terverifikasi. Topik kedua adalah uji teknis Greysound Pro dan MIDI Learn Audizer sebagai alternatif workflow audio tanpa migrasi proyek. Versi terbaru tersedia, tetapi perangkat aktif, performa, dan hak penggunaan komersial belum terverifikasi. Keputusan hari ini ditahan: siapkan validasi dan proof-of-concept privat, tanpa penawaran, pembelian, atau publikasi.
+> Pak Wicak, eskalasi resmi hari ini tersedia dari BRT-1: validasi kebutuhan konten promosi UMKM F&B Bandung menjelang Ramadan 2027. Data GrabAds dan NielsenIQ memberi sinyal bahwa konsumen merencanakan belanja lebih tinggi, tetapi pilihan makanan dan merek tetap mudah berubah. Di Bandung sendiri sudah ada penyedia foto makanan dan video produk dengan layanan yang cukup spesifik; salah satu penyedia mempublikasikan paket foto katalog mulai Rp1,5 juta untuk 20 SKU. Ini membuktikan adanya penawaran jasa, bukan besarnya permintaan atau kemampuan bayar UMKM. Belum ada wawancara calon klien, data transaksi, ataupun aset mb.studio yang lulus QC. Rekomendasi hari ini adalah menahan pengemasan komersial dan meminta Pengembangan menyiapkan validasi non-penjualan serta audit pembeda portofolio.
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
