@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 17 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
+- **Sinkronisasi Terakhir:** 17 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -11,7 +11,7 @@
 | 1 | **Berita** | 07:45, 15:00, 19:00 WIB | `AVAILABLE` | `Laporan_Berita_Harian_Ke-3_2026-12-08_1600.md` | `01_JADWAL_BERITA_3X_HARIAN.md` |
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
-| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-16.md` | `04_JADWAL_RISET_1100_WIB.md` |
+| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-17.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-16.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-16.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-16.json` | `07_JADWAL_CEO_2030_WIB.md` |
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 16 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- - **Sinkronisasi Terakhir:** 17 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -47,11 +47,11 @@
 
 ## 4. Divisi / Jabatan: Riset (11:00 WIB)
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-16.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-17.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/04_JADWAL_RISET_1100_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Pak Wicak, eskalasi utama hari ini adalah validasi jasa konten untuk UMKM F&B Bandung. Bukti terbaru menunjukkan pelaku usaha mendapat edukasi konten digital dan AI, sementara direktori serta situs vendor memperlihatkan layanan foto produk dan video makanan memang ditawarkan di Bandung. Ada harga paket publik, tetapi itu hanya harga penawaran kompetitor, bukan bukti transaksi atau kemampuan bayar pelanggan. Untuk jalur global, Content Rewards memiliki aturan baru yang memberi platform dan brand lisensi luas atas klip yang disetujui, serta biaya kreator dan validasi tayangan yang perlu dihitung. Karena BRT-1 tersedia, topik lokal dapat ditelusuri; namun wawancara calon klien, kapasitas alat aktual, status akun, dan bukti transaksi belum ada. Keputusan hari ini NEEDS_VERIFICATION: Pengembangan boleh menyiapkan prototipe dan matriks pembanding tanpa harga, outreach, pembelian, atau publikasi.
+> Pak Wicak, riset hari ini memprioritaskan validasi jasa konten visual F&B Bandung menjelang Ramadan 2027 dan audit lisensi LANDR Fair Trade AI. Sinyal pasar F&B cukup konkret: ada aktivitas usaha kuliner lokal, tren konsumsi di platform Grab, serta penyedia foto produk Bandung dengan paket publik. Namun semua itu belum membuktikan UMKM membutuhkan jasa eksternal atau bersedia membayar mb.studio. Untuk LANDR, ketentuan terbaru justru penting sebagai pagar: karya yang dibuat dengan AI generatif tidak memenuhi syarat, hak yang diberikan untuk dataset yang sudah diserahkan dapat terus berlaku setelah opt-out, dan hak moral serta hak seluruh kontributor harus dibereskan. Karena inventaris hak katalog, kesiapan teknis studio, dan validasi pembeli belum lengkap, keputusan tetap NEEDS_VERIFICATION. Pengembangan dapat menyiapkan dua prototipe privat dan matriks bukti, tanpa penawaran, pembelian, atau publikasi.
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
