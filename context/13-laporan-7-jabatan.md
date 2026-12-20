@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 20 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
+- **Sinkronisasi Terakhir:** 20 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -11,7 +11,7 @@
 | 1 | **Berita** | 07:45, 15:00, 19:00 WIB | `AVAILABLE` | `Laporan_Berita_Harian_Ke-3_2026-12-08_1600.md` | `01_JADWAL_BERITA_3X_HARIAN.md` |
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
-| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-19.md` | `04_JADWAL_RISET_1100_WIB.md` |
+| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-20.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-19.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-19.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-20.json` | `07_JADWAL_CEO_2030_WIB.md` |
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 19 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- - **Sinkronisasi Terakhir:** 20 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -47,11 +47,11 @@
 
 ## 4. Divisi / Jabatan: Riset (11:00 WIB)
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-19.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-20.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/04_JADWAL_RISET_1100_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Pagi ini ada dua jalur yang perlu dipisahkan. Untuk UMKM kuliner Bandung, data Grab menunjukkan menu familiar tetap kuat, sementara kategori makanan sehat dan beberapa menu viral tumbuh di platform tersebut. Pemantauan pasar Bandung juga menunjukkan pasokan relatif tersedia, tetapi harga bahan tertentu masih tinggi dan berbeda antar-lapak. Ini berguna sebagai konteks ide konten, bukan bukti bahwa UMKM membutuhkan atau bersedia membayar jasa mb.studio. Jalur kedua adalah Lomba Foto Peradilan 2026 yang tenggatnya 22 Desember. Aturannya ketat: foto harus hasil pemotretan sendiri dan karya AI dilarang. Belum ada aset foto yang lolos verifikasi untuk diajukan. Karena bukti permintaan lokal, aset siap pakai, dan hak publikasi belum lengkap, keputusan hari ini NEEDS_VERIFICATION. Pengembangan sebaiknya menyiapkan validasi tanpa penjualan, pembelian, atau publikasi.
+> Eskalasi utama hari ini adalah perubahan aturan BPOM untuk izin penerapan CPPOB bagi usaha pangan olahan. Perubahan ini membuka konteks kebutuhan komunikasi produk dan proses produksi yang lebih jelas, tetapi belum membuktikan UMKM Bandung bersedia membeli jasa kreatif. Data Grab menunjukkan perubahan preferensi kuliner nasional, bukan permintaan lokal untuk fotografi atau video. Topik kedua adalah Lyria 4 di Google Flow Music. Fitur referensi audio dan pengeditan stem berpotensi membantu eksplorasi musik, namun akses akun, hak penggunaan komersial, ekspor, dan batas paket perlu diperiksa langsung. Bank peluang internal menunjukkan kecocokan awal pada produksi audio dan konten kreatif, tetapi status aktif perangkat dan langganan belum dikonfirmasi. Karena BRT-1 tersedia dan dua eskalasi dapat ditelusuri, riset dapat diperdalam; namun data pasar berbayar dan uji teknis aktual belum ada. Keputusan hari ini adalah NEEDS_VERIFICATION, dengan tugas validasi terukur untuk Pengembangan.
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
