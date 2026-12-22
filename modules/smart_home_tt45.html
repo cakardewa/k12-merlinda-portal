@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -170,16 +170,20 @@ async function poll(){
     const matchId=(x.id==='10017b4f7a'||x.device_id==='10017b4f7a')?'powr316':x.id;
     const s=S[matchId]; if(!s)return;
     if(matchId==='powr316'){
-      const hasTel=typeof x.watt==='number'||typeof x.volt==='number'||typeof x.amp==='number';
+      const numOr=(v,fb)=>(v===null||v===undefined||v===''||Number.isNaN(Number(v)))?fb:Number(v);
+      const w=numOr(x.watt,null);
+      const v=numOr(x.volt,null);
+      const a=numOr(x.amp,null);
+      const k=numOr(x.kwh_today,s.kwh);
+      const hasTel=w!==null||v!==null||a!==null;
       powrMeta={source:x.source||(hasTel?'bridge':'eWeLink Web (LAN AES pending)'),telemetryAvailable:Boolean(x.telemetry_available??hasTel)};
       Object.assign(s,{
-        on:true,
-        locked:true,
-        watt:typeof x.watt==='number'?x.watt:0,
-        volt:typeof x.volt==='number'?x.volt:0,
-        amp:typeof x.amp==='number'?x.amp:0,
-        kwh:typeof x.kwh_today==='number'?x.kwh_today:s.kwh,
-        online:true,
+        on:x.on!==undefined?Boolean(x.on):s.on,
+        watt:w!==null?w:0,
+        volt:v!==null?v:0,
+        amp:a!==null?a:0,
+        kwh:k,
+        online:x.online!==false,
         source:powrMeta.source
       });
       pushHist(s);
