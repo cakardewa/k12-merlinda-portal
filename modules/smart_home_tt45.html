@@ -144,8 +144,8 @@ function demoTick(dt){
 
 function getStatusUrls(){
   const urls=[];
-  if(location.port==='8765'&&CONFIG.proxyStatusUrl)urls.push(CONFIG.proxyStatusUrl);
   if(cfg.bridge)urls.push(cfg.bridge.replace(/\/$/,'')+'/api/status');
+  if(location.port==='8765'&&CONFIG.proxyStatusUrl)urls.push(CONFIG.proxyStatusUrl);
   return [...new Set(urls)];
 }
 
