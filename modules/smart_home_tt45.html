@@ -91,6 +91,7 @@ footer{max-width:1100px;margin:24px auto 0;padding:14px 16px;border-top:1px soli
 /* ============ BAGIAN YANG BOLEH KAMU UBAH ============ */
 const CONFIG = {
   bridgeUrl: "http://192.168.0.113:8090", // sesuaikan port dengan yang tertulis di Pengaturan Mini PC
+  proxyStatusUrl: "/api/tt45/status",
   dayaPLN: 2200,
   pollMs: 5000
 };
@@ -108,7 +109,7 @@ const DEVICES = [
  {id:"plug-ac1",   nama:"AC kamar utama (bapak & ibu)", ruang:"PENDINGIN RUANGAN", tipe:"tuya", mode:"pantau", label:800, limit:3520, sim:{w:[450,700],c:90,f:60,sb:8,o:0}},
  {id:"plug-ac2",   nama:"AC kamar dek sakti",           ruang:"PENDINGIN RUANGAN", tipe:"tuya", mode:"pantau", label:800, limit:3520, sim:{w:[400,650],c:80,f:70,sb:8,o:30}},
  {id:"plug-pc",   nama:"Komputer bapak", ruang:"MEJA KERJA - BAPAK", tipe:"tuya", mode:"pantau", label:300, limit:3520, sim:{w:[140,210],c:1,f:0,sb:0,o:0}},
- {id:"powr316",   nama:"POWR316: Mbur - Studio", ruang:"MBUR - STUDIO", tipe:"sonoff", mode:"pantau", label:3500, limit:3500, sim:{w:[120,220],c:1,f:0,sb:0,o:0}}
+ {id:"powr316",   nama:"POWR316: Mbur - Studio", ruang:"MBUR - STUDIO", tipe:"sonoff", deviceId:"10017b4f7a", mode:"pantau", lockedOn:true, ewelinkUrl:"https://web.ewelink.cc", label:3500, limit:3500, sim:{w:[120,220],c:1,f:0,sb:0,o:0}}
 ];
 /* ====================================================== */
 
@@ -116,14 +117,14 @@ const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cfg={bridge:store.get('tt45.bridge',CONFIG.bridgeUrl),tarif:store.get('tt45.tarif',1500)};
 const live=()=>!!cfg.bridge;
-const S={}; let tab='ringkasan', alerts=[], peak=store.get('tt45.peak2',0), rules=store.get('tt45.rules',{}), timer=null, lastErr=null;
+const S={}; let tab='ringkasan', alerts=[], peak=store.get('tt45.peak2',0), rules=store.get('tt45.rules',{}), timer=null, lastErr=null, powrMeta={source:'demo',telemetryAvailable:false};
 const fmt=n=>Math.round(n).toLocaleString('id-ID'), rp=n=>Math.round(n).toLocaleString('id-ID');
 const hoursToday=()=>{const d=new Date();return (d-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/3.6e6};
 
 DEVICES.forEach(d=>{
   const p=d.sim, h=hoursToday();
   const avg=p&&d.demoOn!==false?((p.w[0]+p.w[1])/2*p.c+p.sb*p.f)/(p.c+p.f):0;
-  S[d.id]={on:d.demoOn!==false,watt:0,volt:0,amp:0,kwh:avg*h/1000,online:true,hist:[]};
+  S[d.id]={on:d.lockedOn?true:(d.demoOn!==false),watt:0,volt:0,amp:0,kwh:avg*h/1000,online:true,hist:[],locked:Boolean(d.lockedOn),source:'demo'};
 });
 
 function pushHist(s){s.hist.push(s.watt);if(s.hist.length>60)s.hist.shift()}
@@ -132,6 +133,7 @@ function demoTick(dt){
   const t=Date.now()/1000;
   DEVICES.forEach(d=>{
     const s=S[d.id], p=d.sim;
+    if(d.lockedOn){s.on=true; s.locked=true; s.online=true; s.source='eWeLink Web (terkunci ON)';}
     const run=s.on&&((t+p.o)%(p.c+p.f))<p.c;
     s.watt=s.on?(run?p.w[0]+Math.random()*(p.w[1]-p.w[0]):p.sb):0;
     s.volt=s.on?224+Math.random()*4:0; s.amp=s.volt?s.watt/s.volt:0;
@@ -140,22 +142,66 @@ function demoTick(dt){
   render();
 }
 
+function getStatusUrls(){
+  const urls=[];
+  if(location.port==='8765'&&CONFIG.proxyStatusUrl)urls.push(CONFIG.proxyStatusUrl);
+  if(cfg.bridge)urls.push(cfg.bridge.replace(/\/$/,'')+'/api/status');
+  return [...new Set(urls)];
+}
+
 async function poll(){
-  try{
-    const r=await fetch(cfg.bridge+'/api/status'); const j=await r.json();
-    j.devices.forEach(x=>{const s=S[x.id]; if(!s)return; Object.assign(s,{on:x.on,watt:x.watt,volt:x.volt,amp:x.amp,kwh:x.kwh_today,online:x.online!==false}); pushHist(s)});
-    lastErr=null;
-  }catch(e){lastErr='Jembatan tidak terjangkau. Cek alamat jembatan di Pengaturan.';DEVICES.forEach(d=>S[d.id].online=false)}
+  const urls=getStatusUrls();
+  let j=null, ok=false;
+  for(const u of urls){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      if(!r.ok)continue;
+      j=await r.json();
+      if(j&&Array.isArray(j.devices)){ok=true;break;}
+    }catch(e){}
+  }
+  if(!ok||!j){
+    lastErr='Jembatan tidak terjangkau. Cek alamat jembatan di Pengaturan.';
+    DEVICES.forEach(d=>{const s=S[d.id]; if(d.lockedOn){s.watt=0;s.volt=0;s.amp=0;s.source='tidak ada data, jembatan putus'}else s.online=false;});
+    render();
+    return;
+  }
+  j.devices.forEach(x=>{
+    const matchId=(x.id==='10017b4f7a'||x.device_id==='10017b4f7a')?'powr316':x.id;
+    const s=S[matchId]; if(!s)return;
+    if(matchId==='powr316'){
+      const hasTel=typeof x.watt==='number'||typeof x.volt==='number'||typeof x.amp==='number';
+      powrMeta={source:x.source||(hasTel?'bridge':'eWeLink Web (LAN AES pending)'),telemetryAvailable:Boolean(x.telemetry_available??hasTel)};
+      Object.assign(s,{
+        on:true,
+        locked:true,
+        watt:typeof x.watt==='number'?x.watt:0,
+        volt:typeof x.volt==='number'?x.volt:0,
+        amp:typeof x.amp==='number'?x.amp:0,
+        kwh:typeof x.kwh_today==='number'?x.kwh_today:s.kwh,
+        online:true,
+        source:powrMeta.source
+      });
+      pushHist(s);
+      return;
+    }
+    Object.assign(s,{on:Boolean(x.on),watt:Number(x.watt||0),volt:Number(x.volt||0),amp:Number(x.amp||0),kwh:Number(x.kwh_today??s.kwh),online:x.online!==false});
+    pushHist(s);
+  });
+  lastErr=null;
   render();
 }
 
 async function send(path,body){
   if(!live())return true;
-  try{const r=await fetch(cfg.bridge+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.ok}
+  if(body&&body.id==='powr316')return false;
+  try{const r=await fetch(cfg.bridge.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.ok}
   catch(e){return false}
 }
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',2600)}
 async function setPower(id,on){
+  const dev=DEVICES.find(d=>d.id===id);
+  if(dev&&dev.lockedOn){toast('POWR316 dikunci ON (sakelar utama studio)');return}
   if(!(await send('/api/control',{id,on}))){toast('Perintah gagal dikirim ke jembatan');return}
   S[id].on=on; render();
 }
@@ -196,7 +242,7 @@ function renderSummary(){
    '<p class="safe'+(alerts.length?' bad':'')+'"><i></i>'+(alerts.length?alerts.length+' peringatan perlu dicek':'Semua dalam batas aman')+'</p></div>'+
    '<div class="stats"><div><span>Colokan rumah</span><b style="color:var(--red)">'+fmt(rumah)+' W</b></div><div><span>Mbur - Studio (POWR316)</span><b style="color:var(--red)">'+fmt(st.watt)+' W</b></div>'+
    '<div><span>Energi hari ini</span><b>'+K.toFixed(2)+' kWh</b></div><div><span>Biaya hari ini</span><b>Rp '+rp(K*cfg.tarif)+'</b></div>'+
-   '<div><span>Perkiraan 30 hari</span><b>'+(bulan==null?'menunggu data':'Rp '+rp(bulan))+'</b></div><div><span>Tegangan</span><b style="color:var(--blue)">'+st.volt.toFixed(0)+' V</b></div></div></section>';
+   '<div><span>Perkiraan 30 hari</span><b>'+(bulan==null?'menunggu data':'Rp '+rp(bulan))+'</b></div><div><span>Tegangan</span><b style="color:var(--blue)">'+(st.volt?st.volt.toFixed(0)+' V':'-')+'</b></div></div></section>';
   html+='<p class="genset">Puncak total terpantau: '+fmt(peak)+' W. Patokan awal kapasitas genset: sekitar '+fmt(Math.ceil(peak*1.5/100)*100)+' W (puncak x 1,5, perkiraan kasar; hanya mencakup perangkat yang terpantau dan butuh data berminggu-minggu).</p>';
   html+='<p class="legend"><span><i style="background:var(--red)"></i>Merah = Line (beban: watt, ampere)</span><span><i style="background:var(--blue)"></i>Biru = Netral (tegangan)</span><span><i style="background:linear-gradient(90deg,var(--grn),var(--amb))"></i>Hijau-kuning = Ground (aman)</span></p>';
   const rooms=[...new Set(DEVICES.map(d=>d.ruang))];
@@ -206,13 +252,15 @@ function renderSummary(){
     if(r==='POMPA AIR'){const q=i=>S['plug-pompa'+i], a=(i,t)=>'<span class="ar'+(q(i).watt>40?' on':'')+'">'+t+'<br><b class="fw">'+fmt(q(i).watt)+' W</b></span>', n=t=>'<span class="nd">'+t+'</span>';
       html+='<div class="flow" aria-label="Alur air">'+n('PDAM')+a(1,'Pompa 1')+n('Bak')+a(2,'Pompa 2')+n('Toren Lt.3')+a(3,'Pompa 3')+n('Pipa rumah')+'</div>'}
     ds.forEach(d=>{
-      const s=S[d.id], warn=alerts.some(a=>a.id===d.id&&a.lv==='hi'), lock=d.mode==='pantau';
-      html+='<div class="row'+(warn?' warn':'')+'"><div class="nm"><b>'+d.nama+'</b><span class="tag">'+(d.tipe==='tuya'?'Tuya':'Sonoff')+'</span>'+(lock?'<span class="tag lock">pantau saja</span>':'')+'</div>'+
+      const s=S[d.id], warn=alerts.some(a=>a.id===d.id&&a.lv==='hi'), lock=d.mode==='pantau'||d.lockedOn;
+      const powrLink=d.lockedOn&&d.ewelinkUrl?' · <a href="'+d.ewelinkUrl+'" target="_blank" rel="noopener">eWeLink Web</a>':'';
+      const noteText=(d.note?d.note+' ':'')+(d.lockedOn?'Sakelar utama studio terkunci ON (koneksi referensi: '+s.source+').'+powrLink:'');
+      html+='<div class="row'+(warn?' warn':'')+'"><div class="nm"><b>'+d.nama+'</b><span class="tag">'+(d.tipe==='tuya'?'Tuya':'Sonoff')+'</span>'+(d.lockedOn?'<span class="tag lock">terkunci ON</span>':(lock?'<span class="tag lock">pantau saja</span>':''))+'</div>'+
        ladder(s.watt,d.label)+'<div class="num">'+fmt(s.watt)+' <small>W</small></div>'+
        '<div class="mini"><div><span>Volt</span>'+s.volt.toFixed(0)+'</div><div><span>Ampere</span>'+s.amp.toFixed(2)+'</div><div><span>kWh</span>'+s.kwh.toFixed(2)+'</div></div>'+
        spark(s.hist,d.label)+
        '<button class="pw" data-id="'+d.id+'" aria-pressed="'+s.on+'"'+(lock?' disabled title="Dikunci: perangkat ini hanya dipantau"':'')+'>'+(s.on?'Nyala':'Mati')+'</button>'+
-       (d.note?'<div class="note">'+d.note+'</div>':'')+'</div>';
+       (noteText?'<div class="note">'+noteText+'</div>':'')+'</div>';
     });
   });
   $('#view').innerHTML=html;
@@ -223,7 +271,7 @@ function renderAlerts(){
 }
 
 function renderJadwal(){
-  const ctl=DEVICES.filter(d=>d.mode==='kontrol');
+  const ctl=DEVICES.filter(d=>d.mode==='kontrol'&&!d.lockedOn);
   const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
   let html='<div class="banner">'+(live()?'Jadwal dikirim ke jembatan K12 dan dijalankan di sana.':'Mode demo: jadwal hanya tersimpan di browser ini dan belum menjalankan apa pun.')+' Perangkat yang dikunci "pantau saja" tidak punya jadwal.</div>';
   ctl.forEach(d=>{
@@ -241,7 +289,7 @@ function renderSet(){
   $('#view').innerHTML='<div class="blk"><label>Tarif listrik per kWh (Rp) <input type="number" id="s-tarif" value="'+cfg.tarif+'" style="width:110px"></label><p class="note">Isi sesuai tagihan PLN kamu. Biaya di dashboard hanya perkiraan.</p>'+
    '<label>Alamat jembatan K12 <input type="text" id="s-bridge" placeholder="kosong = mode demo" value="'+cfg.bridge+'"></label><br><button class="btn" id="s-save">Simpan pengaturan</button></div>'+
    '<h2>Daftar perangkat</h2><table><tr><th>Nama</th><th>Ruang</th><th>Jenis</th><th>Mode</th><th>Label watt</th></tr>'+
-   DEVICES.map(d=>'<tr><td>'+d.nama+'</td><td>'+d.ruang+'</td><td>'+(d.tipe==='tuya'?'Colokan Tuya':'Sonoff POWR316')+'</td><td>'+d.mode+'</td><td>'+d.label+' W</td></tr>').join('')+'</table>'+
+   DEVICES.map(d=>'<tr><td>'+d.nama+'</td><td>'+d.ruang+'</td><td>'+(d.tipe==='tuya'?'Colokan Tuya':'Sonoff POWR316 (10017b4f7a)')+'</td><td>'+(d.lockedOn?'terkunci ON':d.mode)+'</td><td>'+d.label+' W</td></tr>').join('')+'</table>'+
    '<p class="note">Menambah colokan: buka file ini, cari bagian DEVICES, salin satu baris perangkat, lalu ganti id, nama, ruang, dan label watt.</p>';
 }
 
