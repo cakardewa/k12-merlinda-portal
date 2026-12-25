@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 25 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
+- **Sinkronisasi Terakhir:** 25 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -11,7 +11,7 @@
 | 1 | **Berita** | 07:45, 15:00, 19:00 WIB | `AVAILABLE` | `Laporan_Berita_Harian_Ke-3_2026-12-08_1600.md` | `01_JADWAL_BERITA_3X_HARIAN.md` |
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
-| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-24.md` | `04_JADWAL_RISET_1100_WIB.md` |
+| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-25.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-24.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-24.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-24.json` | `07_JADWAL_CEO_2030_WIB.md` |
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 24 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- - **Sinkronisasi Terakhir:** 25 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -47,11 +47,11 @@
 
 ## 4. Divisi / Jabatan: Riset (11:00 WIB)
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-24.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-25.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/04_JADWAL_RISET_1100_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Pak Wicak, sesi riset hari ini berstatus parsial karena BRT-1 hari ini serta BRT-2 dan BRT-3 kemarin tidak berhasil ditemukan di folder laporan harian. Karena itu, tidak ada eskalasi operasional yang boleh diasumsikan. Dari catatan CEO kemarin, dua hal yang relevan untuk dipantau adalah hilirisasi kekayaan intelektual ekonomi kreatif dan transparansi konten AI realistis. Sumber resmi menunjukkan kebijakan platform makin menekankan pelabelan AI, sementara arah kebijakan ekonomi kreatif Indonesia mendorong komersialisasi kekayaan intelektual. Namun, keduanya belum membuktikan adanya pembeli atau permintaan jasa di Bandung. Rekomendasi hari ini adalah menahan pengemasan ke Pengembangan sampai bukti permintaan lokal, paket layanan, dan hak komersial seluruh alat produksi yang benar-benar akan dipakai dapat diperiksa. Tidak ada pembelian, outreach, publikasi, atau perubahan konfigurasi yang dilakukan.
+> Pak Wicak, dua prioritas hari ini sudah memiliki dasar input yang jelas. Pertama, acara kuliner Porasa Berjuta Rasa di Pasar Parahyangan pada 29 Desember sampai 3 Januari memberi konsentrasi tenant dan materi visual yang bisa diamati, tetapi belum membuktikan pengelola atau tenant membutuhkan jasa produksi maupun memiliki anggaran. Kedua, Lyria 4 membuka alur co-production musik berbasis stem, sementara ketentuan Suno memperlihatkan bahwa hak komersial bergantung pada tier, jalur unduh, dan jenis remix. Untuk pasar lokal, data ekonomi kreatif Bandung menunjukkan basis usaha yang besar, tetapi tidak mengukur pembelian jasa konten. Untuk pasar global, belum ada bukti order yang diperiksa. Rekomendasi Riset adalah menahan paket dan rate card. Pengembangan dapat menyiapkan audit kompetitor publik, storyboard privat, serta ledger provenance dan lisensi tanpa pembelian, outreach, atau publikasi.
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
