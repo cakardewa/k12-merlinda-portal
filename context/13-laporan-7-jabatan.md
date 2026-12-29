@@ -1,6 +1,6 @@
 # Konsolidasi Laporan 7 Jabatan Merlinda (`mb.studio` & `MERLINDA_DESK`)
 
-- **Sinkronisasi Terakhir:** 29 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
+- **Sinkronisasi Terakhir:** 29 Dec 2026 12:05 WIB (Slot Siang (12:00 WIB))
 - **Sumber Laporan Harian:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\06_DAILY_REPORTS`
 - **Direktori Instruksi Jadwal:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK\01_SOP_AND_RULES\JADWAL_7_JABATAN`
 
@@ -11,7 +11,7 @@
 | 1 | **Berita** | 07:45, 15:00, 19:00 WIB | `AVAILABLE` | `Laporan_Berita_Harian_Ke-3_2026-12-08_1600.md` | `01_JADWAL_BERITA_3X_HARIAN.md` |
 | 2 | **Produksi** | 08:00 & 19:00 WIB | `AVAILABLE` | `active_studio_vfx_log.md` | `02_JADWAL_PRODUKSI_2X_HARIAN.md` |
 | 3 | **Head Manager** | 08:15, 12:15, 16:15, 20:15 WIB | `AVAILABLE` | `Laporan_Operasional_HeadManager_Ke-4_2026-12-10.md` | `03_JADWAL_HEAD_MANAGER_4X_HARIAN.md` |
-| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-28.md` | `04_JADWAL_RISET_1100_WIB.md` |
+| 4 | **Riset** | 11:00 WIB | `AVAILABLE` | `Laporan_Riset_Harian_2026-12-29.md` | `04_JADWAL_RISET_1100_WIB.md` |
 | 5 | **Pengembangan** | 17:00 WIB (Mingguan: Sabtu 16:00) | `AVAILABLE` | `Laporan_Pengembangan_Harian_2026-12-28.md` | `05_JADWAL_PENGEMBANGAN_1700_WIB.md` |
 | 6 | **Keuangan** | 19:30 WIB (Mingguan: Minggu 18:30) | `AVAILABLE` | `Laporan_Keuangan_Harian_2026-12-28.md` | `06_JADWAL_KEUANGAN_1930_WIB.md` |
 | 7 | **CEO** | 20:30 WIB (Mingguan: Minggu 19:30) | `AVAILABLE` | `Laporan_CEO_Harian_2026-12-28.json` | `07_JADWAL_CEO_2030_WIB.md` |
@@ -35,7 +35,7 @@
 - - **Kategori:** Produksi Kreatif
 - - **Status:** AKTIF
 - - **Jadwal Pembaruan:** Harian (08:00 & 19:00 WIB)
-- - **Sinkronisasi Terakhir:** 28 Dec 2026 20:05 WIB (Slot Malam / Penutupan Hari (20:00 WIB))
+- - **Sinkronisasi Terakhir:** 29 Dec 2026 08:05 WIB (Slot Pagi (08:00 WIB))
 
 ## 3. Divisi / Jabatan: Head Manager (08:15, 12:15, 16:15, 20:15 WIB)
 
@@ -47,11 +47,11 @@
 
 ## 4. Divisi / Jabatan: Riset (11:00 WIB)
 
-- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-28.md`)
+- **Status Berkas:** `AVAILABLE` (`Laporan_Riset_Harian_2026-12-29.md`)
 - **Acuan Prompt Terjadwal:** `01_SOP_AND_RULES/JADWAL_7_JABATAN/04_JADWAL_RISET_1100_WIB.md`
 
 **Ringkasan Suara (Bagian A):**
-> Pak Wicak, tiga input Berita untuk sesi ini berhasil dibaca dan seluruhnya berstatus FINAL. Eskalasi utama adalah validasi peluang dokumentasi tenant pada Gebyar Kuliner Porasa Berjuta Rasa di Pasar Parahyangan, yang berlangsung mulai besok hingga 3 Januari. Acara dan jumlah menu telah diberitakan, tetapi belum ada bukti tenant membutuhkan jasa mb.studio, memiliki anggaran, atau memberi izin produksi. Prioritas kedua adalah tata kelola metadata dan deklarasi musik AI. LMKN melaporkan distribusi royalti 2026 sebesar Rp179,3 miliar dan menyoroti masalah metadata serta kontribusi manusia; YouTube menyediakan deklarasi Fully, Partly, atau No Gen AI bagi mitra musik. FOTO Bali Festival juga masih membuka pendaftaran, tetapi tidak menyediakan artist fee dan karya fotografi tidak boleh sepenuhnya dihasilkan AI. Rekomendasi tetap NEEDS_VERIFICATION. Pengembangan pukul 17:00 dapat menyiapkan checklist dan simulasi internal tanpa outreach, pembelian, atau publikasi.
+> Pak Wicak, dua prioritas hari ini adalah peluang dokumentasi tenant Gebyar Kuliner Porasa di Pasar Parahyangan dan penilaian EOI konsultan konten Penabulu yang tenggatnya besok sore. Porasa berlangsung mulai hari ini sampai 3 Januari, tetapi izin kru eksternal, kebutuhan tenant, pembayar, dan anggaran belum terbukti; jam operasional juga berbeda antara dua pengumuman. EOI Penabulu memiliki ruang lingkup dan syarat individu yang cukup berat, termasuk kerja hibrida di Ragunan selama dua belas bulan, pengalaman kampanye isu gender, serta portofolio bermetrik. Kecocokan dan kapasitas studio belum terdokumentasi, sehingga jangan mengirim aplikasi otomatis. Audit lisensi menemukan dokumentasi resmi Suno yang memberi hak komersial bersyarat pada tier dan permitted download, sementara YouTube membedakan deklarasi Gen AI dari hak cipta dan monetisasi. Keputusan tetap NEEDS_VERIFICATION; Pengembangan hanya menyiapkan matriks dan pemeriksaan read-only tanpa belanja, outreach, atau publikasi.
 
 ## 5. Divisi / Jabatan: Pengembangan (17:00 WIB (Mingguan: Sabtu 16:00))
 
