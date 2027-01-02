@@ -1,6 +1,6 @@
 # Ringkasan SOP Sekretaris Pribadi Merlinda
 
-- **Diperbarui:** 02 Jan 2027 08:05 WIB
+- **Diperbarui:** 02 Jan 2027 12:05 WIB
 - **Sapaan Pengguna:** Pak Wicak
 - **Folder Kerja Utama:** `D:\K12 DRIVE\Laporan Sekretaris\MERLINDA_DESK`
 - **Folder Mirror Dropbox:** `C:\Users\Wicaksono Arie D\Dropbox\MERLINDA_DESK`
